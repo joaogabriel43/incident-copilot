@@ -33,10 +33,38 @@ public sealed class IncidentEntity
     public SqlVector<float> Embedding { get; set; }
 }
 
+public sealed class AnalysisEntity
+{
+    public Guid Id { get; set; }
+    public DateTimeOffset CreatedAtUtc { get; set; }
+    public string Status { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string? Service { get; set; }
+    public string ResponseJson { get; set; } = "{}";
+    public string Model { get; set; } = string.Empty;
+    public int InputTokens { get; set; }
+    public int OutputTokens { get; set; }
+    public decimal EstimatedCostUsd { get; set; }
+    public long LatencyMs { get; set; }
+}
+
+public sealed class LlmUsageEntity
+{
+    public long Id { get; set; }
+    public DateTimeOffset RecordedAtUtc { get; set; }
+    public string Provider { get; set; } = string.Empty;
+    public string Model { get; set; } = string.Empty;
+    public int InputTokens { get; set; }
+    public int OutputTokens { get; set; }
+    public decimal EstimatedCostUsd { get; set; }
+}
+
 public sealed class CopilotDbContext(DbContextOptions<CopilotDbContext> options) : DbContext(options)
 {
     public DbSet<DiagnosticRunEntity> DiagnosticRuns => Set<DiagnosticRunEntity>();
     public DbSet<IncidentEntity> Incidents => Set<IncidentEntity>();
+    public DbSet<AnalysisEntity> Analyses => Set<AnalysisEntity>();
+    public DbSet<LlmUsageEntity> LlmUsage => Set<LlmUsageEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -66,6 +94,29 @@ public sealed class CopilotDbContext(DbContextOptions<CopilotDbContext> options)
             entity.Property(e => e.TagsJson).HasMaxLength(1000).IsRequired();
             entity.Property(e => e.RelatedDiagnosticsJson).HasMaxLength(1000).IsRequired();
             entity.Property(e => e.Embedding).HasColumnType("vector(768)");
+        });
+
+        modelBuilder.Entity<AnalysisEntity>(entity =>
+        {
+            entity.ToTable("Analyses");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Status).HasMaxLength(32).IsRequired();
+            entity.Property(e => e.Description).HasMaxLength(4000).IsRequired();
+            entity.Property(e => e.Service).HasMaxLength(120);
+            entity.Property(e => e.ResponseJson).IsRequired();
+            entity.Property(e => e.Model).HasMaxLength(120).IsRequired();
+            entity.Property(e => e.EstimatedCostUsd).HasPrecision(18, 6);
+            entity.HasIndex(e => e.CreatedAtUtc);
+        });
+
+        modelBuilder.Entity<LlmUsageEntity>(entity =>
+        {
+            entity.ToTable("LlmUsage");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Provider).HasMaxLength(40).IsRequired();
+            entity.Property(e => e.Model).HasMaxLength(120).IsRequired();
+            entity.Property(e => e.EstimatedCostUsd).HasPrecision(18, 6);
+            entity.HasIndex(e => e.RecordedAtUtc);
         });
     }
 }

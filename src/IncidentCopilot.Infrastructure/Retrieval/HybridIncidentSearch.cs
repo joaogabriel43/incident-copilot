@@ -1,5 +1,6 @@
 using System.Text.Json;
 using IncidentCopilot.Core.Abstractions;
+using IncidentCopilot.Core.Analysis;
 using IncidentCopilot.Core.Contracts;
 using IncidentCopilot.Core.Retrieval;
 using IncidentCopilot.Infrastructure.Persistence;
@@ -12,7 +13,7 @@ namespace IncidentCopilot.Infrastructure.Retrieval;
 public sealed class HybridIncidentSearch(
     Func<CopilotDbContext> dbFactory,
     IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator,
-    string defaultMode = "vector") : IIncidentSearch
+    string defaultMode = "vector") : IIncidentSearch, IIncidentDetailsProvider
 {
     public const string QueryPrefix = "search_query: ";
     public const string DocumentPrefix = "search_document: ";
