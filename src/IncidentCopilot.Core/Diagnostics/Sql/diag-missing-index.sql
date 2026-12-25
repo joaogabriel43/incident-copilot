@@ -16,9 +16,6 @@ WHERE mid.database_id = DB_ID()
       INNER JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
       WHERE i.object_id = mid.object_id
         AND i.is_disabled = 0
-        AND (
-            mid.equality_columns = '[' + c.name + ']'
-            OR mid.equality_columns LIKE '%[' + c.name + ']%'
-        )
+        AND CHARINDEX('[' + c.name + ']', mid.equality_columns) = 1
   )
 ORDER BY ImpactScore DESC;
