@@ -1,0 +1,602 @@
+[
+  {
+    "id": "INC-0001",
+    "title": "Checkout API timeouts caused by open transaction holding inventory lock",
+    "symptoms": "Customers experienced 15-second timeouts during order confirmation while threads piled up waiting on Inventory updates.",
+    "cause": "An abandoned manual update left an exclusive lock on dbo.Inventory ProductId 142 blocking checkout writers.",
+    "causeCode": "blocking",
+    "resolution": "Rolled back the idle open session and added a short lock timeout policy to checkout retry middleware.",
+    "tags": ["checkout", "timeout", "lock", "inventory", "blocking"],
+    "relatedDiagnostics": ["DIAG-BLOCKING", "DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0002",
+    "title": "Order placement stalls during flash sale due to lock chain on popular SKU",
+    "symptoms": "Spike in LCK_M_X waits and rising p99 checkout latency whenever shoppers bought promotional headphones.",
+    "cause": "Concurrent transactions updated the same Inventory row without batching reservation writes, forming a long blocking chain.",
+    "causeCode": "blocking",
+    "resolution": "Shortened transaction scope around Inventory reservation and deferred non-critical audit writes outside the lock.",
+    "tags": ["flash-sale", "latency", "lck_m_x", "inventory", "contention"],
+    "relatedDiagnostics": ["DIAG-BLOCKING", "DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0003",
+    "title": "Warehouse restock batch froze storefront cart reservation",
+    "symptoms": "Cart updates hung for minutes every time the warehouse feed touched stock levels.",
+    "cause": "Bulk restock job held table-level update locks on dbo.Inventory inside a single large transaction.",
+    "causeCode": "blocking",
+    "resolution": "Split restock updates into chunks of 200 SKUs and committed each batch separately.",
+    "tags": ["warehouse", "restock", "freeze", "blocking", "batch"],
+    "relatedDiagnostics": ["DIAG-BLOCKING", "DIAG-JOB-FAILURES"]
+  },
+  {
+    "id": "INC-0004",
+    "title": "Support portal edit blocked automated order fulfillment",
+    "symptoms": "Fulfillment workers stopped draining pending orders for 18 minutes while active session count climbed.",
+    "cause": "Back-office operator ran an uncommitted update on dbo.Orders leaving an active blocker across queued pickups.",
+    "causeCode": "blocking",
+    "resolution": "Terminated the blocking support session and enabled read-only preview queries for operators.",
+    "tags": ["fulfillment", "queue", "orders", "blocker", "session"],
+    "relatedDiagnostics": ["DIAG-BLOCKING"]
+  },
+  {
+    "id": "INC-0005",
+    "title": "Long-running refund script held locks blocking payment webhooks",
+    "symptoms": "Incoming webhook calls queued up and returned HTTP 504 with SQL wait stats showing lock waits.",
+    "cause": "Ad-hoc refund backfill modified thousands of rows in dbo.Payments inside one transaction without paging.",
+    "causeCode": "blocking",
+    "resolution": "Cancelled the script, replayed it in small batches of 100 rows, and verified webhook latency normalized.",
+    "tags": ["webhook", "payments", "refund", "lock-wait", "504"],
+    "relatedDiagnostics": ["DIAG-BLOCKING", "DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0006",
+    "title": "Checkout slowdown traced to blocking session rather than missing index",
+    "symptoms": "API dashboards showed sudden checkout timeouts resembling earlier index regressions, but CPU stayed low.",
+    "cause": "A hung admin transaction on Inventory held exclusive locks while dozens of checkout requests waited.",
+    "causeCode": "blocking",
+    "resolution": "Identified blocker via active session diagnostics and killed the orphaned connection.",
+    "tags": ["checkout", "timeout", "low-cpu", "lock", "blocking"],
+    "relatedDiagnostics": ["DIAG-BLOCKING", "DIAG-MISSING-INDEX"]
+  },
+  {
+    "id": "INC-0007",
+    "title": "Monthly sales report degraded database responsiveness across storefront",
+    "symptoms": "High logical reads and multi-second query durations surfaced right after finance opened the monthly export.",
+    "cause": "Report query wrapped CreatedAt in CONVERT(VARCHAR) preventing index seeks and forcing full scans with MAXDOP 1.",
+    "causeCode": "slow_query",
+    "resolution": "Rewrote predicate to use sargable UTC date range boundaries on CreatedAt.",
+    "tags": ["report", "finance", "cpu", "non-sargable", "scan"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES", "DIAG-MISSING-INDEX"]
+  },
+  {
+    "id": "INC-0008",
+    "title": "Gift-wrap analytics query hammered Orders and OrderItems during peak hours",
+    "symptoms": "Query Store flagged repeated executions averaging over 1800 ms with heavy logical I/O.",
+    "cause": "Analytics endpoint used leading wildcard LIKE '%gift%' combined with LOWER() across unindexed note text.",
+    "causeCode": "slow_query",
+    "resolution": "Moved gift-wrap filtering to a precomputed boolean column populated at order creation.",
+    "tags": ["analytics", "query-store", "wildcard", "io", "slow"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0009",
+    "title": "Catalog search endpoint CPU spiked after adding case-insensitive SKU filter",
+    "symptoms": "Product search p95 climbed from 40 ms to 2.1 seconds with zero blocking sessions present.",
+    "cause": "New ORM LINQ expression emitted UPPER(Name) LIKE '%item%' causing repeated scans of Products.",
+    "causeCode": "slow_query",
+    "resolution": "Removed string conversion wrapper and relied on case-insensitive collation with prefix matching.",
+    "tags": ["catalog", "search", "orm", "p95", "cpu"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0010",
+    "title": "Slow nightly revenue aggregation saturated buffer pool",
+    "symptoms": "Memory churn and prolonged read latency across unrelated endpoints during early morning rollup.",
+    "cause": "Unbounded join across Orders, OrderItems, and Products lacked date filter and spilled hash joins to tempdb.",
+    "causeCode": "slow_query",
+    "resolution": "Added incremental 24-hour date window and scheduled aggregation per partition slice.",
+    "tags": ["aggregation", "tempdb", "buffer-pool", "rollup", "slow"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0011",
+    "title": "Customer order history page crawled after migration dropped secondary index",
+    "symptoms": "Shoppers reported sluggish order history loads and high CPU on read replicas; no lock waits detected.",
+    "cause": "Deployment script accidentally dropped IX_Orders_CustomerId leaving CustomerId lookups scanning all orders.",
+    "causeCode": "missing_index",
+    "resolution": "Recreated IX_Orders_CustomerId covering Status, TotalAmount, and CreatedAt.",
+    "tags": ["history", "customer", "index", "scan", "cpu"],
+    "relatedDiagnostics": ["DIAG-MISSING-INDEX", "DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0012",
+    "title": "Checkout timeouts caused by full table scan on Orders by customer",
+    "symptoms": "API dashboards showed elevated checkout timeouts right after schema refactor, with high CPU and zero blocking.",
+    "cause": "Queries filtering dbo.Orders by CustomerId and Status lacked a covering nonclustered index.",
+    "causeCode": "missing_index",
+    "resolution": "Added IX_Orders_CustomerId INCLUDE (Status, TotalAmount, CreatedAt) eliminating clustered scans.",
+    "tags": ["checkout", "timeout", "high-cpu", "orders", "index"],
+    "relatedDiagnostics": ["DIAG-MISSING-INDEX", "DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0013",
+    "title": "High missing-index impact score after new returns lookup endpoint launched",
+    "symptoms": "Support dashboard searches by CustomerId degraded sharply as table grew past 250k orders.",
+    "cause": "New endpoint bypassed cached view and queried raw Orders without an index matching equality columns.",
+    "causeCode": "missing_index",
+    "resolution": "Created composite index matching equality filter and included displayed columns.",
+    "tags": ["returns", "support", "lookup", "dmv", "missing-index"],
+    "relatedDiagnostics": ["DIAG-MISSING-INDEX"]
+  },
+  {
+    "id": "INC-0014",
+    "title": "Account loyalty widget slow due to unindexed customer order lookup",
+    "symptoms": "Logged-in users saw 4-second spinner when opening loyalty points summary.",
+    "cause": "Loyalty service executed repeated point lookups on Orders filtering CustomerId without a supporting index.",
+    "causeCode": "missing_index",
+    "resolution": "Restored nonclustered index on CustomerId and added short response caching.",
+    "tags": ["loyalty", "widget", "latency", "orders", "index"],
+    "relatedDiagnostics": ["DIAG-MISSING-INDEX", "DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0015",
+    "title": "Payment lookup latency spiked when searching by provider transaction reference",
+    "symptoms": "Reconciliation API slowed from 15 ms to 900 ms per call during dispute investigations.",
+    "cause": "ProviderTransactionId index was disabled during maintenance and never rebuilt.",
+    "causeCode": "missing_index",
+    "resolution": "Rebuilt IX_Payments_ProviderTransactionId and added post-maintenance index verification check.",
+    "tags": ["payments", "dispute", "reconciliation", "disabled-index", "scan"],
+    "relatedDiagnostics": ["DIAG-MISSING-INDEX"]
+  },
+  {
+    "id": "INC-0016",
+    "title": "Database storage surged rapidly after debug audit logging stayed enabled",
+    "symptoms": "Backup duration doubled and reserved disk space jumped sharply over 48 hours without order spike.",
+    "cause": "Verbose debug trace flag wrote full JSON payloads into dbo.AuditEvents on every read request.",
+    "causeCode": "table_growth",
+    "resolution": "Turned off verbose audit mode and archived old DEBUG_DUMP rows to cold storage.",
+    "tags": ["storage", "disk", "audit", "bloat", "logging"],
+    "relatedDiagnostics": ["DIAG-TABLE-GROWTH"]
+  },
+  {
+    "id": "INC-0017",
+    "title": "Backup window overflowed due to runaway ErrorLog retention leak",
+    "symptoms": "Nightly backup job breached SLA and free space alert fired on SQL Server data volume.",
+    "cause": "Retention cleanup stopped pruning ops.ErrorLog while noisy retries filled millions of rows.",
+    "causeCode": "table_growth",
+    "resolution": "Re-enabled chunked retention pruning and throttled duplicate warning writes.",
+    "tags": ["backup", "disk-space", "retention", "errorlog", "growth"],
+    "relatedDiagnostics": ["DIAG-TABLE-GROWTH"]
+  },
+  {
+    "id": "INC-0018",
+    "title": "Unexpected AuditEvents table expansion degraded maintenance window",
+    "symptoms": "TableSizeSnapshots showed over 300% growth on dbo.AuditEvents inside a single day.",
+    "cause": "Feature flag rollout triggered duplicated payload dumps for every cart recalculation.",
+    "causeCode": "table_growth",
+    "resolution": "Reverted feature flag and scheduled staged purge of bloated audit records.",
+    "tags": ["auditevents", "snapshot", "feature-flag", "bloat", "growth"],
+    "relatedDiagnostics": ["DIAG-TABLE-GROWTH", "DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0019",
+    "title": "Rapid disk exhaustion caused by orphaned telemetry rows in staging table",
+    "symptoms": "Storage monitoring projected full disk within 36 hours despite flat storefront traffic.",
+    "cause": "Import staging cleanup skipped failed batches, accumulating gigabytes of raw payloads.",
+    "causeCode": "table_growth",
+    "resolution": "Purged stale import batches and wired automatic cleanup inside finally handler.",
+    "tags": ["disk-full", "staging", "cleanup", "growth", "storage"],
+    "relatedDiagnostics": ["DIAG-TABLE-GROWTH"]
+  },
+  {
+    "id": "INC-0020",
+    "title": "Table size jumped abruptly after retry storm logged full exception stacks",
+    "symptoms": "Reserved megabytes tripled overnight while query latency stayed mostly stable.",
+    "cause": "Unbounded exception serialization inserted 1 KB payloads per failed retry into AuditEvents.",
+    "causeCode": "table_growth",
+    "resolution": "Truncated logged stack traces and deduplicated repeated retry events.",
+    "tags": ["retries", "payload", "reserved-mb", "growth", "logging"],
+    "relatedDiagnostics": ["DIAG-TABLE-GROWTH", "DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0021",
+    "title": "InventorySync routine failed repeatedly overnight causing stale stock display",
+    "symptoms": "Storefront sold out-of-stock items while ops.JobRuns showed consecutive HTTP 503 failures.",
+    "cause": "Warehouse feed endpoint became unavailable and InventorySync lacked circuit breaker backoff.",
+    "causeCode": "job_failure",
+    "resolution": "Added exponential retry with alerting and re-ran InventorySync once feed recovered.",
+    "tags": ["inventorysync", "routine", "cron", "503", "stale-stock"],
+    "relatedDiagnostics": ["DIAG-JOB-FAILURES"]
+  },
+  {
+    "id": "INC-0022",
+    "title": "PaymentReconciliation job stopped running silently after scheduler crash",
+    "symptoms": "No failure alerts arrived, yet finance noticed settlement reports missed last 6 hours.",
+    "cause": "Worker host restarted with PaymentReconciliation schedule disabled, leaving job overdue.",
+    "causeCode": "job_failure",
+    "resolution": "Restarted scheduler worker and added overdue-run monitoring against ops.JobSchedules.",
+    "tags": ["reconciliation", "overdue", "missed-run", "scheduler", "silent"],
+    "relatedDiagnostics": ["DIAG-JOB-FAILURES"]
+  },
+  {
+    "id": "INC-0023",
+    "title": "CatalogIndexer routine aborted on malformed SKU batch merge",
+    "symptoms": "Newly added products never appeared in search after overnight indexing task threw exceptions.",
+    "cause": "Duplicate key violation inside batch merge crashed CatalogIndexer before committing checkpoint.",
+    "causeCode": "job_failure",
+    "resolution": "Sanitized feed input, deduplicated staged SKUs, and resumed CatalogIndexer.",
+    "tags": ["catalogindexer", "merge", "batch", "exception", "job"],
+    "relatedDiagnostics": ["DIAG-JOB-FAILURES", "DIAG-DUPLICATES"]
+  },
+  {
+    "id": "INC-0024",
+    "title": "DailySalesSummary job stuck behind deadlock during morning execution",
+    "symptoms": "Executive dashboard showed yesterday's numbers while JobRuns logged deadlock victim errors.",
+    "cause": "Summary routine collided with concurrent order status updates without retry logic.",
+    "causeCode": "job_failure",
+    "resolution": "Shifted summary run to off-peak slot and added deadlock retry wrapper.",
+    "tags": ["summary", "deadlock", "routine", "failed", "dashboard"],
+    "relatedDiagnostics": ["DIAG-JOB-FAILURES", "DIAG-BLOCKING"]
+  },
+  {
+    "id": "INC-0025",
+    "title": "Store background worker failed silently leaving InventorySync overdue",
+    "symptoms": "No HTTP errors on storefront APIs, but warehouse quantities stopped updating since midnight.",
+    "cause": "Background timer crashed after unhandled null reference in feed parser.",
+    "causeCode": "job_failure",
+    "resolution": "Patched parser null guard and restarted the sync worker service.",
+    "tags": ["worker", "overdue", "inventory", "null-ref", "silent"],
+    "relatedDiagnostics": ["DIAG-JOB-FAILURES"]
+  },
+  {
+    "id": "INC-0026",
+    "title": "Paid orders lacked inventory deductions after partial commit bug",
+    "symptoms": "Operations discovered 14 paid orders shipped without corresponding Sale rows in InventoryMovements.",
+    "cause": "Checkout handler saved Payment as Paid in a separate scope from InventoryMovements insert, dropping movement on transient error.",
+    "causeCode": "stock_payment_mismatch",
+    "resolution": "Wrapped payment confirmation and stock deduction inside a single atomic transaction and backfilled missing movements.",
+    "tags": ["mismatch", "inventory", "payment", "transaction", "oversell"],
+    "relatedDiagnostics": ["DIAG-STOCK-PAYMENT-MISMATCH"]
+  },
+  {
+    "id": "INC-0027",
+    "title": "Cancelled orders still deducted warehouse stock",
+    "symptoms": "Customer cancelled checkout mid-flight yet available inventory dropped permanently.",
+    "cause": "Cancellation handler flipped Order status to Cancelled without skipping queued Sale movement creation.",
+    "causeCode": "stock_payment_mismatch",
+    "resolution": "Added status precondition check before writing Sale movements and issued compensating CancelReturn entries.",
+    "tags": ["cancelled", "stock-leak", "movement", "consistency", "orders"],
+    "relatedDiagnostics": ["DIAG-STOCK-PAYMENT-MISMATCH"]
+  },
+  {
+    "id": "INC-0028",
+    "title": "Overselling incident traced to missing Sale entries on mobile checkout",
+    "symptoms": "Finance counts matched settled payments, but physical inventory counts drifted lower every hour.",
+    "cause": "Mobile API v2 skipped the inventory deduction call when promo discount covered shipping.",
+    "causeCode": "stock_payment_mismatch",
+    "resolution": "Fixed promo branch in checkout service and reconciled affected orders.",
+    "tags": ["mobile", "oversell", "promo", "stock", "mismatch"],
+    "relatedDiagnostics": ["DIAG-STOCK-PAYMENT-MISMATCH"]
+  },
+  {
+    "id": "INC-0029",
+    "title": "Payment captured after order expiration left ledger inconsistent",
+    "symptoms": "Orders appeared Cancelled in portal while Payments showed Paid and no stock movement existed.",
+    "cause": "Late gateway webhook arrived after expiration job cancelled the order without rejecting the capture.",
+    "causeCode": "stock_payment_mismatch",
+    "resolution": "Added idempotent refund trigger for late captures against cancelled orders.",
+    "tags": ["expiration", "late-webhook", "mismatch", "refund", "inventory"],
+    "relatedDiagnostics": ["DIAG-STOCK-PAYMENT-MISMATCH", "DIAG-JOB-FAILURES"]
+  },
+  {
+    "id": "INC-0030",
+    "title": "Refund race condition left phantom stock deductions on cancelled items",
+    "symptoms": "Audit reported cancelled orders retaining Sale movements with no offsetting return record.",
+    "cause": "Concurrent retry wrote the Sale movement milliseconds after cancellation finished.",
+    "causeCode": "stock_payment_mismatch",
+    "resolution": "Enforced optimistic concurrency token on Orders status transitions.",
+    "tags": ["race-condition", "refund", "cancelled", "stock", "consistency"],
+    "relatedDiagnostics": ["DIAG-STOCK-PAYMENT-MISMATCH"]
+  },
+  {
+    "id": "INC-0031",
+    "title": "Duplicate payment rows created after gateway webhook retry storm",
+    "symptoms": "Customers reported double charges and accounting noticed repeated ProviderTransactionId values.",
+    "cause": "Payments table lacked a unique constraint on ProviderTransactionId while webhook handler was non-idempotent.",
+    "causeCode": "duplicate_records",
+    "resolution": "Deduplicated extra rows, added unique index on ProviderTransactionId, and implemented idempotency check.",
+    "tags": ["duplicate", "webhook", "double-charge", "payments", "idempotency"],
+    "relatedDiagnostics": ["DIAG-DUPLICATES"]
+  },
+  {
+    "id": "INC-0032",
+    "title": "Multiple customer accounts registered with identical email addresses",
+    "symptoms": "Login support tickets climbed because shoppers saw missing order history after signing in.",
+    "cause": "Signup flow checked email uniqueness in application code without a unique database constraint, failing under double-submit.",
+    "causeCode": "duplicate_records",
+    "resolution": "Merged duplicate customer records and scheduled unique normalized email constraint rollout.",
+    "tags": ["duplicate", "email", "signup", "race", "customers"],
+    "relatedDiagnostics": ["DIAG-DUPLICATES"]
+  },
+  {
+    "id": "INC-0033",
+    "title": "CSV import created cloned customer profiles across loyalty tiers",
+    "symptoms": "Marketing blast sent two identical promo emails to several gold-tier shoppers.",
+    "cause": "Bulk import matched customers by full name instead of normalized email, inserting duplicates.",
+    "causeCode": "duplicate_records",
+    "resolution": "Switched import upsert key to lower-case trimmed email and merged duplicate profiles.",
+    "tags": ["import", "csv", "cloned", "email", "duplicate"],
+    "relatedDiagnostics": ["DIAG-DUPLICATES"]
+  },
+  {
+    "id": "INC-0034",
+    "title": "Client retry created twin settlement records for single card authorization",
+    "symptoms": "Daily settlement total exceeded gateway payout report due to duplicated transaction references.",
+    "cause": "Timeout on HTTP response triggered automatic retry inserting a second Payment row.",
+    "causeCode": "duplicate_records",
+    "resolution": "Implemented request idempotency keys and alerted on duplicate ProviderTransactionId.",
+    "tags": ["retry", "settlement", "twin", "payments", "duplicate"],
+    "relatedDiagnostics": ["DIAG-DUPLICATES", "DIAG-STOCK-PAYMENT-MISMATCH"]
+  },
+  {
+    "id": "INC-0035",
+    "title": "Duplicate checkout callbacks skewed financial reconciliation report",
+    "symptoms": "Same ProviderTransactionId appeared twice in dbo.Payments for identical OrderId.",
+    "cause": "Load balancer retried POST callback after slow upstream ACK.",
+    "causeCode": "duplicate_records",
+    "resolution": "Added deduplication guard keyed by ProviderTransactionId before insert.",
+    "tags": ["callback", "reconciliation", "duplicate", "txid", "payments"],
+    "relatedDiagnostics": ["DIAG-DUPLICATES"]
+  },
+  {
+    "id": "INC-0036",
+    "title": "Order volume plunged 95% alongside sudden checkout error spike",
+    "symptoms": "Revenue chart flatlined for two hours while ops.ErrorLog recorded hundreds of checkout errors.",
+    "cause": "Faulty routing rule sent checkout traffic to an unconfigured pool causing immediate 502 failures.",
+    "causeCode": "volume_shift",
+    "resolution": "Rolled back ingress routing change and confirmed hourly order count returned to baseline.",
+    "tags": ["volume-drop", "error-spike", "502", "routing", "outage"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0037",
+    "title": "Abrupt drop in completed orders with flat database CPU",
+    "symptoms": "Hourly order intake collapsed below 10% of normal while SQL Server appeared healthy and idle.",
+    "cause": "Edge WAF rule accidentally blocked mobile app User-Agent header during checkout POST.",
+    "causeCode": "volume_shift",
+    "resolution": "Relaxed overly broad WAF signature and watched conversion recover immediately.",
+    "tags": ["waf", "drop", "conversion", "idle-db", "traffic"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0038",
+    "title": "Checkout error rate jumped 40x right after promotional email went out",
+    "symptoms": "ops.ErrorLog flooded with timeout codes and order creation fell dramatically.",
+    "cause": "Rate limiter bucket hit ceiling and rejected legitimate checkout requests.",
+    "causeCode": "volume_shift",
+    "resolution": "Raised checkout rate limit threshold and drained queued retries.",
+    "tags": ["rate-limit", "spike", "errors", "promo", "orders"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0039",
+    "title": "Sudden disappearance of paid orders after timezone config change",
+    "symptoms": "Volume shift alert fired showing near-zero recent orders while error logs spiked.",
+    "cause": "Checkout container started rejecting tokens due to clock skew mismatch with auth issuer.",
+    "causeCode": "volume_shift",
+    "resolution": "Resynchronized host NTP clock and restarted affected pods.",
+    "tags": ["clock-skew", "orders", "spike", "volume", "errors"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0040",
+    "title": "Spike in gateway timeout errors caused sharp fall in storefront sales",
+    "symptoms": "Hundreds of SCENARIO-like timeout rows appeared in ErrorLog within 60 minutes.",
+    "cause": "Payment card processor degraded regionally, collapsing successful checkouts.",
+    "causeCode": "volume_shift",
+    "resolution": "Switched checkout traffic to backup processor until primary recovered.",
+    "tags": ["processor", "timeout", "sales-drop", "errorlog", "spike"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0041",
+    "title": "External payment provider outage caused checkout timeouts",
+    "symptoms": "Checkout latency spiked to 15s and orders timed out, closely resembling database lock incidents.",
+    "cause": "Third-party card acquirer suffered an upstream TLS handshake outage; SQL Server had zero blocking or slow queries.",
+    "causeCode": "external_dependency",
+    "resolution": "Activated failover provider and posted status banner until acquirer recovered.",
+    "tags": ["external", "acquirer", "tls", "checkout", "timeout"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT", "DIAG-BLOCKING"]
+  },
+  {
+    "id": "INC-0042",
+    "title": "Shipping carrier rate API returned HTTP 503 during checkout",
+    "symptoms": "Shoppers could browse catalog normally but checkout stalled at shipping options step.",
+    "cause": "External carrier API suffered regional downtime while internal databases stayed completely healthy.",
+    "causeCode": "external_dependency",
+    "resolution": "Enabled cached fallback flat-rate shipping table.",
+    "tags": ["shipping", "carrier", "503", "external", "fallback"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0043",
+    "title": "Fraud scoring vendor latency dragged down payment approval",
+    "symptoms": "Payment confirmations took 8 seconds per order with clean SQL Server wait statistics.",
+    "cause": "Upstream fraud scoring SaaS experienced queue backlog in US-East.",
+    "causeCode": "external_dependency",
+    "resolution": "Shortened HTTP timeout and fell back to internal velocity checks.",
+    "tags": ["fraud", "vendor", "latency", "external", "payments"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES", "DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0044",
+    "title": "Email receipt provider bounce spike delayed order notifications",
+    "symptoms": "Customers did not receive confirmation emails even though orders were paid and stock deducted.",
+    "cause": "Third-party SMTP relay rotated IP pool and triggered temporary greylisting.",
+    "causeCode": "external_dependency",
+    "resolution": "Switched outbound mailer to secondary relay and re-queued delayed messages.",
+    "tags": ["smtp", "email", "bounce", "external", "receipts"],
+    "relatedDiagnostics": []
+  },
+  {
+    "id": "INC-0045",
+    "title": "CDN invalidation outage served stale product pricing banners",
+    "symptoms": "Old campaign images stayed visible for hours after marketing published updated assets.",
+    "cause": "External CDN control plane failed purge requests globally.",
+    "causeCode": "external_dependency",
+    "resolution": "Versioned asset URLs with content hash query strings.",
+    "tags": ["cdn", "cache", "stale", "external", "banners"],
+    "relatedDiagnostics": []
+  },
+  {
+    "id": "INC-0046",
+    "title": "DNS resolver hiccup broke outgoing warehouse sync calls",
+    "symptoms": "InventorySync failed intermittently with host-not-found exceptions across pods.",
+    "cause": "Upstream ISP DNS resolver dropped lookups for warehouse partner domain.",
+    "causeCode": "external_dependency",
+    "resolution": "Configured secondary DNS resolver and retried failed syncs.",
+    "tags": ["dns", "sync", "external", "network", "partner"],
+    "relatedDiagnostics": ["DIAG-JOB-FAILURES"]
+  },
+  {
+    "id": "INC-0047",
+    "title": "Connection pool exhaustion caused checkout timeouts after config deploy",
+    "symptoms": "API dashboards reported checkout timeouts and 500s right after release; SQL Server showed no blocking or slow queries.",
+    "cause": "Deployment accidentally lowered Max Pool Size from 100 to 5 in production appsettings.",
+    "causeCode": "deployment_config",
+    "resolution": "Reverted connection pool setting and added config schema validation to pipeline.",
+    "tags": ["deploy", "pool-size", "appsettings", "timeout", "checkout"],
+    "relatedDiagnostics": ["DIAG-BLOCKING", "DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0048",
+    "title": "Wrong command timeout configured in API release aborted long reports",
+    "symptoms": "Finance export failed immediately with timeout errors after service upgrade.",
+    "cause": "Environment variable override set SQL CommandTimeout to 1 second in prod.",
+    "causeCode": "deployment_config",
+    "resolution": "Restored default timeout configuration and redeployed container.",
+    "tags": ["config", "timeout", "env-var", "deploy", "report"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0049",
+    "title": "Feature flag typo disabled tax calculation for checkout",
+    "symptoms": "Orders rejected during payment validation due to mismatched tax field.",
+    "cause": "Typo in feature flag JSON toggled TaxEngineV2 off across checkout nodes.",
+    "causeCode": "deployment_config",
+    "resolution": "Corrected feature flag key and added startup validation.",
+    "tags": ["feature-flag", "typo", "tax", "config", "deploy"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0050",
+    "title": "Read replica connection string pointed to primary causing extra load",
+    "symptoms": "Primary SQL CPU climbed steadily after Tuesday release despite normal traffic.",
+    "cause": "Helm values typo pointed analytics read string to primary endpoint.",
+    "causeCode": "deployment_config",
+    "resolution": "Updated connection string target to read replica and verified CPU drop.",
+    "tags": ["connection-string", "replica", "cpu", "deploy", "config"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES"]
+  },
+  {
+    "id": "INC-0051",
+    "title": "TLS certificate expiration blocked mobile checkout requests",
+    "symptoms": "Sudden drop in iOS order traffic with zero server-side SQL errors.",
+    "cause": "API gateway TLS certificate expired before renewal automation ran.",
+    "causeCode": "deployment_config",
+    "resolution": "Rotated certificate manually and enabled 30-day expiry alert.",
+    "tags": ["tls", "certificate", "expired", "ios", "config"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT"]
+  },
+  {
+    "id": "INC-0052",
+    "title": "Misconfigured retry multiplier amplified transient errors into storm",
+    "symptoms": "ErrorLog volume multiplied rapidly during minor network blip.",
+    "cause": "HTTP client retry policy deployed with 10 immediate retries and no jitter.",
+    "causeCode": "deployment_config",
+    "resolution": "Reduced retries to 3 with exponential backoff and jitter.",
+    "tags": ["retry", "backoff", "jitter", "config", "storm"],
+    "relatedDiagnostics": ["DIAG-VOLUME-SHIFT", "DIAG-TABLE-GROWTH"]
+  },
+  {
+    "id": "INC-0053",
+    "title": "Memory leak in image thumbnail worker caused periodic pod restarts",
+    "symptoms": "Product uploads intermittently returned 502 while containers OOM-killed every 40 minutes.",
+    "cause": "Unmanaged bitmap stream was not disposed inside thumbnail resize loop.",
+    "causeCode": "other",
+    "resolution": "Wrapped bitmap allocation in using block and released hotfix.",
+    "tags": ["oom", "memory-leak", "images", "worker", "restart"],
+    "relatedDiagnostics": []
+  },
+  {
+    "id": "INC-0054",
+    "title": "Corrupted browser cookie broke cart state for returning shoppers",
+    "symptoms": "Subset of desktop users saw empty cart immediately after signing in.",
+    "cause": "Legacy serialization format failed to deserialize after cart item schema added nullable coupon field.",
+    "causeCode": "other",
+    "resolution": "Added fallback parser that safely resets incompatible cart cookies.",
+    "tags": ["cookie", "cart", "serialization", "frontend", "browser"],
+    "relatedDiagnostics": []
+  },
+  {
+    "id": "INC-0055",
+    "title": "Search relevance dropped after synonym dictionary file truncated",
+    "symptoms": "Customers searching for sneakers found zero results even though stock was healthy.",
+    "cause": "Empty synonym file accidentally shipped during content publish pipeline.",
+    "causeCode": "other",
+    "resolution": "Restored previous synonym artifact and added non-empty check in publish script.",
+    "tags": ["search", "synonyms", "empty-file", "catalog", "content"],
+    "relatedDiagnostics": []
+  },
+  {
+    "id": "INC-0056",
+    "title": "Disk alert triggered by SQL Server error log rotation disabled",
+    "symptoms": "Drive utilization climbed slowly over months despite flat business table sizes.",
+    "cause": "SQL Server error log grew unchecked without scheduled cycle_errorlog maintenance.",
+    "causeCode": "other",
+    "resolution": "Cycled error log and scheduled weekly rotation.",
+    "tags": ["errorlog", "disk", "rotation", "maintenance", "sql"],
+    "relatedDiagnostics": ["DIAG-TABLE-GROWTH"]
+  },
+  {
+    "id": "INC-0057",
+    "title": "Warehouse scanner app sent malformed UTF-8 SKU barcodes",
+    "symptoms": "Pick-pack stations threw validation errors on newly printed labels.",
+    "cause": "Firmware update on handheld scanners changed barcode encoding prefix.",
+    "causeCode": "other",
+    "resolution": "Rolled back scanner firmware and stripped unexpected control prefix.",
+    "tags": ["scanner", "barcode", "utf8", "warehouse", "firmware"],
+    "relatedDiagnostics": []
+  },
+  {
+    "id": "INC-0058",
+    "title": "Checkout slowdown looked like slow query but stemmed from stale stats",
+    "symptoms": "Order lookup plans regressed to nested loops after massive bulk import.",
+    "cause": "SQL Server kept outdated histogram after 200k rows loaded rapidly, selecting poor plan.",
+    "causeCode": "slow_query",
+    "resolution": "Updated statistics with fullscan on dbo.Orders and query returned to sub-20ms.",
+    "tags": ["stats", "plan-regression", "checkout", "nested-loop", "slow"],
+    "relatedDiagnostics": ["DIAG-SLOW-QUERIES", "DIAG-MISSING-INDEX"]
+  },
+  {
+    "id": "INC-0059",
+    "title": "Duplicate order confirmation emails after queue redelivery",
+    "symptoms": "Shoppers received two identical notifications for one order while Payments remained clean.",
+    "cause": "Message broker redelivered notification event after worker ACK timed out.",
+    "causeCode": "other",
+    "resolution": "Stored sent notification IDs to ensure at-most-once email dispatch.",
+    "tags": ["email", "redelivery", "notification", "queue", "duplicate"],
+    "relatedDiagnostics": ["DIAG-DUPLICATES"]
+  },
+  {
+    "id": "INC-0060",
+    "title": "Background sync stalled due to lock contention against bulk audit purge",
+    "symptoms": "InventorySync timed out while deletion task purged millions of historical rows.",
+    "cause": "Large unbatched DELETE escalated locks across shared table pages blocking sync writes.",
+    "causeCode": "blocking",
+    "resolution": "Switched purge job to 1,000-row batches with brief sleeps between commits.",
+    "tags": ["purge", "lock-escalation", "blocking", "inventorysync", "delete"],
+    "relatedDiagnostics": ["DIAG-BLOCKING", "DIAG-JOB-FAILURES"]
+  }
+]
