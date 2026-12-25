@@ -1,0 +1,1313 @@
+{
+  "Split": "final",
+  "Model": "gemma3:12b",
+  "ModelDigest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+  "OllamaVersion": "0.34.0",
+  "RepetitionsPerCase": 1,
+  "StartedAtUtc": "2026-12-25T23:13:42.286947+00:00",
+  "CompletedAtUtc": "2026-12-25T23:29:14.2676208+00:00",
+  "ParametersSummary": "temperature=0, seed=42, maxOutputTokens=768, searchMode=vector, topIncidents=5, maxDiagnostics=4",
+  "Summaries": [
+    {
+      "Label": "A_DescriptionOnly_Raw",
+      "TotalRuns": 15,
+      "KnownCauseRuns": 12,
+      "CauseAt1Hits": 8,
+      "CauseAt1Rate": 0.6666666666666666,
+      "CauseAt1Ci": {
+        "Lower": 0.3906175873976138,
+        "Upper": 0.8618821601026385
+      },
+      "CauseAt3Hits": 9,
+      "CauseAt3Rate": 0.75,
+      "CauseAt3Ci": {
+        "Lower": 0.46768966087934005,
+        "Upper": 0.9110599603710386
+      },
+      "ExpectedUnknownRuns": 3,
+      "UnknownCorrect": 3,
+      "UnknownRecall": 1,
+      "UnknownRecallCi": {
+        "Lower": 0.43849391955098227,
+        "Upper": 1
+      },
+      "PredictedUnknownRuns": 4,
+      "UnknownPrecision": 0.75,
+      "TotalHypothesesCitations": 0,
+      "ValidCitationsCount": 0,
+      "ValidCitationRate": 1,
+      "LatencyP50Ms": 8389,
+      "LatencyP95Ms": 93504
+    },
+    {
+      "Label": "B_WithIncidents_Raw",
+      "TotalRuns": 15,
+      "KnownCauseRuns": 12,
+      "CauseAt1Hits": 9,
+      "CauseAt1Rate": 0.75,
+      "CauseAt1Ci": {
+        "Lower": 0.46768966087934005,
+        "Upper": 0.9110599603710386
+      },
+      "CauseAt3Hits": 10,
+      "CauseAt3Rate": 0.8333333333333334,
+      "CauseAt3Ci": {
+        "Lower": 0.5519636426153274,
+        "Upper": 0.9530358523851776
+      },
+      "ExpectedUnknownRuns": 3,
+      "UnknownCorrect": 0,
+      "UnknownRecall": 0,
+      "UnknownRecallCi": {
+        "Lower": 0,
+        "Upper": 0.5615060804490177
+      },
+      "PredictedUnknownRuns": 1,
+      "UnknownPrecision": 0,
+      "TotalHypothesesCitations": 49,
+      "ValidCitationsCount": 49,
+      "ValidCitationRate": 1,
+      "LatencyP50Ms": 7600,
+      "LatencyP95Ms": 78953
+    },
+    {
+      "Label": "C_Full_Raw",
+      "TotalRuns": 15,
+      "KnownCauseRuns": 12,
+      "CauseAt1Hits": 10,
+      "CauseAt1Rate": 0.8333333333333334,
+      "CauseAt1Ci": {
+        "Lower": 0.5519636426153274,
+        "Upper": 0.9530358523851776
+      },
+      "CauseAt3Hits": 10,
+      "CauseAt3Rate": 0.8333333333333334,
+      "CauseAt3Ci": {
+        "Lower": 0.5519636426153274,
+        "Upper": 0.9530358523851776
+      },
+      "ExpectedUnknownRuns": 3,
+      "UnknownCorrect": 0,
+      "UnknownRecall": 0,
+      "UnknownRecallCi": {
+        "Lower": 0,
+        "Upper": 0.5615060804490177
+      },
+      "PredictedUnknownRuns": 2,
+      "UnknownPrecision": 0,
+      "TotalHypothesesCitations": 57,
+      "ValidCitationsCount": 56,
+      "ValidCitationRate": 0.9824561403508771,
+      "LatencyP50Ms": 16712,
+      "LatencyP95Ms": 85107
+    },
+    {
+      "Label": "C_Full_Validated",
+      "TotalRuns": 15,
+      "KnownCauseRuns": 12,
+      "CauseAt1Hits": 10,
+      "CauseAt1Rate": 0.8333333333333334,
+      "CauseAt1Ci": {
+        "Lower": 0.5519636426153274,
+        "Upper": 0.9530358523851776
+      },
+      "CauseAt3Hits": 10,
+      "CauseAt3Rate": 0.8333333333333334,
+      "CauseAt3Ci": {
+        "Lower": 0.5519636426153274,
+        "Upper": 0.9530358523851776
+      },
+      "ExpectedUnknownRuns": 3,
+      "UnknownCorrect": 0,
+      "UnknownRecall": 0,
+      "UnknownRecallCi": {
+        "Lower": 0,
+        "Upper": 0.5615060804490177
+      },
+      "PredictedUnknownRuns": 2,
+      "UnknownPrecision": 0,
+      "TotalHypothesesCitations": 57,
+      "ValidCitationsCount": 56,
+      "ValidCitationRate": 0.9824561403508771,
+      "LatencyP50Ms": 16712,
+      "LatencyP95Ms": 85107
+    }
+  ],
+  "Runs": [
+    {
+      "CaseId": "FIN-01",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 46002,
+      "InputTokens": 279,
+      "OutputTokens": 230,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-01",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "table_growth",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "table_growth"
+      ],
+      "ValidCitations": [
+        "INC-0001",
+        "INC-0003",
+        "INC-0006",
+        "INC-0001",
+        "INC-0003"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 9448,
+      "InputTokens": 735,
+      "OutputTokens": 324,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-01",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-BLOCKING",
+        "INC-0001",
+        "INC-0003",
+        "INC-0006",
+        "DIAG-MISSING-INDEX",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 12633,
+      "InputTokens": 2405,
+      "OutputTokens": 475,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-02",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8158,
+      "InputTokens": 280,
+      "OutputTokens": 274,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-02",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "job_failure",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "job_failure"
+      ],
+      "ValidCitations": [
+        "INC-0001",
+        "INC-0006",
+        "INC-0021",
+        "INC-0025"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6214,
+      "InputTokens": 726,
+      "OutputTokens": 349,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-02",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-BLOCKING",
+        "INC-0001",
+        "INC-0006",
+        "DIAG-MISSING-INDEX",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES"
+      ],
+      "LatencyMs": 12622,
+      "InputTokens": 2410,
+      "OutputTokens": 445,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-03",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8389,
+      "InputTokens": 280,
+      "OutputTokens": 233,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-03",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0008",
+        "INC-0011",
+        "INC-0014",
+        "INC-0015"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5317,
+      "InputTokens": 751,
+      "OutputTokens": 234,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-03",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "Full",
+      "FinalStatus": 2,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-BLOCKING",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 20714,
+      "InputTokens": 941,
+      "OutputTokens": 63,
+      "Warning": "AI hypothesis generation failed: IAsyncEnumerable\u003CChatResponseStream\u003E did not yield an item with Done=true. The stream might be corrupted or incomplete."
+    },
+    {
+      "CaseId": "FIN-04",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "volume_shift"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 13987,
+      "InputTokens": 280,
+      "OutputTokens": 257,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-04",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "table_growth"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "table_growth"
+      ],
+      "ValidCitations": [
+        "INC-0007",
+        "INC-0008",
+        "INC-0058",
+        "INC-0018"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 14143,
+      "InputTokens": 748,
+      "OutputTokens": 307,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-04",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-SLOW-QUERIES",
+        "INC-0007",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 30556,
+      "InputTokens": 2286,
+      "OutputTokens": 460,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-05",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "table_growth"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 20031,
+      "InputTokens": 281,
+      "OutputTokens": 263,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-05",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0008",
+        "INC-0012",
+        "INC-0058",
+        "INC-0011",
+        "INC-0012",
+        "INC-0013"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 12407,
+      "InputTokens": 758,
+      "OutputTokens": 398,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-05",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0011",
+        "INC-0012",
+        "INC-0013",
+        "DIAG-SLOW-QUERIES",
+        "INC-0058"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 27630,
+      "InputTokens": 2166,
+      "OutputTokens": 680,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-06",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "table_growth",
+        "duplicate_records",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 22502,
+      "InputTokens": 280,
+      "OutputTokens": 272,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-06",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "table_growth",
+        "deployment_config",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "table_growth",
+        "deployment_config"
+      ],
+      "ValidCitations": [
+        "INC-0016",
+        "INC-0047"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 10157,
+      "InputTokens": 742,
+      "OutputTokens": 326,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-06",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "table_growth",
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "table_growth",
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-TABLE-GROWTH",
+        "INC-0016",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-TABLE-GROWTH",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "LatencyMs": 25672,
+      "InputTokens": 3165,
+      "OutputTokens": 515,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-07",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 2,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 93504,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "Warning": "AI hypothesis generation failed: The operation was canceled."
+    },
+    {
+      "CaseId": "FIN-07",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "duplicate_records"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "duplicate_records"
+      ],
+      "ValidCitations": [
+        "INC-0021",
+        "INC-0022",
+        "INC-0025",
+        "INC-0060",
+        "INC-0035"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 78953,
+      "InputTokens": 694,
+      "OutputTokens": 296,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-07",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure"
+      ],
+      "ValidCitations": [
+        "INC-0021",
+        "INC-0022",
+        "INC-0025"
+      ],
+      "RejectedCitations": [
+        "DIAG-JOB-FAILURES"
+      ],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-BLOCKING",
+        "DIAG-DUPLICATES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 85107,
+      "InputTokens": 1773,
+      "OutputTokens": 270,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-08",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "duplicate_records",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5101,
+      "InputTokens": 283,
+      "OutputTokens": 249,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-08",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidCitations": [
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "INC-0030"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5271,
+      "InputTokens": 701,
+      "OutputTokens": 213,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-08",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "INC-0030",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 13732,
+      "InputTokens": 2265,
+      "OutputTokens": 465,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-09",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "duplicate_records",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5082,
+      "InputTokens": 277,
+      "OutputTokens": 254,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-09",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidCitations": [
+        "INC-0026",
+        "INC-0027",
+        "INC-0028"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4230,
+      "InputTokens": 724,
+      "OutputTokens": 193,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-09",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-MISSING-INDEX",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "LatencyMs": 13731,
+      "InputTokens": 3332,
+      "OutputTokens": 573,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-10",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "deployment_config",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5152,
+      "InputTokens": 282,
+      "OutputTokens": 251,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-10",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records"
+      ],
+      "ValidCitations": [
+        "INC-0031",
+        "INC-0032",
+        "INC-0034",
+        "INC-0035"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4512,
+      "InputTokens": 685,
+      "OutputTokens": 208,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-10",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records",
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0031",
+        "INC-0032",
+        "INC-0034",
+        "INC-0035",
+        "DIAG-DUPLICATES",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-DUPLICATES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 16712,
+      "InputTokens": 2975,
+      "OutputTokens": 662,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-11",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "external_dependency",
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5969,
+      "InputTokens": 282,
+      "OutputTokens": 241,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-11",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "WithIncidents",
+      "FinalStatus": 2,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5305,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "Warning": "AI hypothesis generation failed: IAsyncEnumerable\u003CChatResponseStream\u003E did not yield an item with Done=true. The stream might be corrupted or incomplete."
+    },
+    {
+      "CaseId": "FIN-11",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "volume_shift",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "volume_shift",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-VOLUME-SHIFT",
+        "INC-0036",
+        "INC-0038",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-BLOCKING",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "LatencyMs": 14970,
+      "InputTokens": 3019,
+      "OutputTokens": 569,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-12",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8350,
+      "InputTokens": 282,
+      "OutputTokens": 218,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-12",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "external_dependency",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0001",
+        "INC-0040",
+        "INC-0041"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8653,
+      "InputTokens": 738,
+      "OutputTokens": 320,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-12",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "Full",
+      "FinalStatus": 2,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-JOB-FAILURES"
+      ],
+      "LatencyMs": 22984,
+      "InputTokens": 941,
+      "OutputTokens": 63,
+      "Warning": "AI hypothesis generation failed: IAsyncEnumerable\u003CChatResponseStream\u003E did not yield an item with Done=true. The stream might be corrupted or incomplete."
+    },
+    {
+      "CaseId": "FIN-13",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 13237,
+      "InputTokens": 280,
+      "OutputTokens": 91,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-13",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7600,
+      "InputTokens": 694,
+      "OutputTokens": 131,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-13",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-DUPLICATES"
+      ],
+      "LatencyMs": 15970,
+      "InputTokens": 1962,
+      "OutputTokens": 278,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-14",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8004,
+      "InputTokens": 282,
+      "OutputTokens": 67,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-14",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "volume_shift"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "volume_shift"
+      ],
+      "ValidCitations": [
+        "INC-0006",
+        "INC-0011",
+        "INC-0012",
+        "INC-0015",
+        "INC-0037"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 12640,
+      "InputTokens": 732,
+      "OutputTokens": 327,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-14",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "blocking"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "blocking"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "DIAG-BLOCKING",
+        "INC-0006"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 25596,
+      "InputTokens": 2496,
+      "OutputTokens": 366,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-15",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 16539,
+      "InputTokens": 281,
+      "OutputTokens": 80,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-15",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7351,
+      "InputTokens": 696,
+      "OutputTokens": 151,
+      "Warning": null
+    },
+    {
+      "CaseId": "FIN-15",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "other"
+      ],
+      "ValidCitations": [
+        "INC-0053"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 13674,
+      "InputTokens": 1973,
+      "OutputTokens": 236,
+      "Warning": null
+    }
+  ]
+}
