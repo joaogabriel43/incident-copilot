@@ -302,7 +302,7 @@ public sealed class ShopDbSeeder
 
         for (var d = 14; d >= 0; d--)
         {
-            var capturedAt = now.AddDays(-d);
+            var capturedAt = now.AddDays(-d).AddHours(-1);
             var progress = 1.0 - (d * 0.01);
             snapshots.Rows.Add("dbo.Orders", (long)(orderCount * progress), Math.Round((decimal)(85.0 * progress), 2), capturedAt);
             snapshots.Rows.Add("dbo.AuditEvents", (long)(5000 + (14 - d) * 80), Math.Round((decimal)(2.5 + (14 - d) * 0.05), 2), capturedAt);

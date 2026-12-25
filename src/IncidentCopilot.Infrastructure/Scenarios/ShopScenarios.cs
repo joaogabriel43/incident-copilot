@@ -86,11 +86,12 @@ public sealed class SlowQueriesScenario : IShopScenario
         await conn.OpenAsync(cancellationToken);
 
         const string heavySql = """
-            SELECT COUNT_BIG(1) AS MatchCount, SUM(o.TotalAmount) AS TotalSum
+            SELECT COUNT_BIG(1) AS MatchCount, SUM(o.TotalAmount) AS TotalSum, MAX(p.Sku) AS SampleSku
             FROM dbo.Orders o
             INNER JOIN dbo.OrderItems oi ON oi.OrderId = o.OrderId
+            INNER JOIN dbo.Products p ON p.ProductId = oi.ProductId
             WHERE CONVERT(VARCHAR(30), o.CreatedAt, 120) LIKE '%2026-11%'
-              AND (o.Notes LIKE '%gift%' OR o.Notes LIKE '%express%')
+              AND (LOWER(COALESCE(o.Notes, '')) LIKE '%gift%' OR LOWER(p.Name) LIKE '%item%')
             OPTION (MAXDOP 1);
             """;
 
@@ -207,7 +208,7 @@ public sealed class TableGrowthScenario : IShopScenario
             """;
         await using var cmd = new SqlCommand(snapshotSql, conn);
         cmd.Parameters.AddWithValue("@d1", now.AddHours(-12));
-        cmd.Parameters.AddWithValue("@d0", now.AddMinutes(-5));
+        cmd.Parameters.AddWithValue("@d0", now);
         await cmd.ExecuteNonQueryAsync(cancellationToken);
     }
 
