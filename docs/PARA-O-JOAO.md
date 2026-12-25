@@ -15,7 +15,18 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Alternativa rejeitada:* Semantic Kernel ou Microsoft Agent Framework / loop de tool calling.
    - *Por quê:* o fluxo é linear e previsível; `OllamaSharp` implementa `IChatClient` nativamente e elimina acoplamento.
 
-*(Sprints 1–7 serão preenchidos ao fim de cada sprint.)*
+### Sprint 1 — Loja e Problemas Plantados
+1. **Relógio simulado (`ops.SimulationClock`) para dados e diagnósticos de negócio**
+   - *Alternativa rejeitada:* usar `SYSUTCDATETIME()` em todo o seed e cenários.
+   - *Por quê:* com relógio real, cenários e testes ficariam desatualizados ou não determinísticos com o tempo.
+2. **Cenários idempotentes com faixas de IDs reservadas e backup reversível (`ops.VolumeShiftBackup`)**
+   - *Alternativa rejeitada:* recriar e re-popular `ShopDb` inteiro a cada teste.
+   - *Por quê:* alternar cenários em milissegundos permite testes rápidos e confiáveis contra SQL Server real.
+3. **Um único contêiner SQL Server 2025 compartilhado por coleção serial no Testcontainers**
+   - *Alternativa rejeitada:* subir um contêiner novo por teste ou mockar o banco.
+   - *Por quê:* DMVs, Query Store e bloqueios só existem de verdade no SQL Server, e um contêiner compartilhado mantém o tempo em ~31s dentro dos 8 GB de RAM do Docker.
+
+*(Sprints 2–7 serão preenchidos ao fim de cada sprint.)*
 
 ## 2. 6 Funções Centrais para Você Reescrever à Mão
 
