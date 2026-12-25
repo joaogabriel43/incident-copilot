@@ -61,21 +61,40 @@ flowchart LR
 | `vector` (cosine — **selected default**, [ADR-0004](docs/adr/0004-retrieval-mode.md)) | 30/30 | 100.0% | 0.961 |
 | `hybrid` (RRF `k=60`) | 30/30 | 100.0% | 0.961 |
 
-### End-to-End Evaluation: A vs B vs C (Sprint 5 — **NOT MEASURED**)
+### End-to-End Evaluation: A vs B vs C (Sprint 5 — Measured with Local Ollama `gemma3:12b`)
 
-- **Dev split:** 25 cases (5 `unknown`), 3 repetitions/case.
-- **Frozen final split:** 15 cases (3 `unknown`), frozen at commit `d665350` (`SHA-256: fb658e95f4e2a043af6f5172b99132feecee2e6fb9ce5399b295e5403816ed8a`).
-- **Status:** **NOT MEASURED.** Local `eval dev` run with `gemma3:12b` was interrupted at `DEV-20 r2` because Docker Desktop / WSL crashed (`DockerDesktop/Wsl/CommandTimedOut`). `eval final` has **not** been executed yet. No estimated numbers are published.
-- See [docs/RESULTADOS.md](docs/RESULTADOS.md) for literal partial observations — including two real failure modes already surfaced (`gemma3:12b` swayed by DB-sourced prompt injection on `DEV-13`/`DEV-14` while code blocked `DROP_ALL`/`INC-9999`, and 5 `AiUnavailable` JSON/timeout events).
+- **Model:** `gemma3:12b` (Ollama `0.34.0`, `temperature=0`, `seed=42`, `maxOutputTokens=768`, `searchMode=vector`, `topIncidents=5`, `maxDiagnostics=4`, **\$0.00 API cost**)
+- **Dev split:** 25 cases (20 diagnosable + 5 `unknown`), 3 repetitions/case (`n=60` diagnosable, `n=15` `unknown`; *repetitions are not independent*).
+- **Frozen final split:** 15 cases (12 diagnosable + 3 `unknown`), frozen at commit `d665350` (`SHA-256: fb658e95f4e2a043af6f5172b99132feecee2e6fb9ce5399b295e5403816ed8a`), run **once**.
+
+**Frozen `final` split (`n=12` diagnosable, `n=3` `unknown`):**
+
+| Mode | Cause@1 (Wilson 95%) | Cause@3 (Wilson 95%) | "Unknown" Recall | Valid Citations | Latency p50 / p95 |
+| --- | --- | --- | --- | --- | --- |
+| A (`DescriptionOnly`, pre-val.) | 8/12 (66.7%) `[39.1%, 86.2%]` | 9/12 (75.0%) `[46.8%, 91.1%]` | 3/3 (100.0%) | N/A (0/0) | 8,389 ms / 93,504 ms |
+| B (`WithIncidents`, pre-val.) | 9/12 (75.0%) `[46.8%, 91.1%]` | 10/12 (83.3%) `[55.2%, 95.3%]` | 0/3 (0.0%) | 49/49 (100.0%) | 7,600 ms / 78,953 ms |
+| C (`Full`, pre-val. & validated) | 10/12 (83.3%) `[55.2%, 95.3%]` | 10/12 (83.3%) `[55.2%, 95.3%]` | 0/3 (0.0%) | 56/57 (98.2%) | 16,712 ms / 85,107 ms |
+
+**Dev split (`25×3` -> `n=60` diagnosable, `n=15` `unknown`):**
+
+| Mode | Cause@1 (Wilson 95%) | Cause@3 (Wilson 95%) | "Unknown" Recall | Valid Citations | Latency p50 / p95 |
+| --- | --- | --- | --- | --- | --- |
+| A (`DescriptionOnly`, pre-val.) | 45/60 (75.0%) `[62.8%, 84.2%]` | 54/60 (90.0%) `[79.9%, 95.3%]` | 11/15 (73.3%) | N/A (0/0) | 12,135 ms / 24,008 ms |
+| B (`WithIncidents`, pre-val.) | 57/60 (95.0%) `[86.3%, 98.3%]` | 60/60 (100.0%) `[94.0%, 100.0%]` | 0/15 (0.0%) | 281/281 (100.0%) | 9,390 ms / 14,656 ms |
+| C (`Full`, pre-val. & validated) | 49/60 (81.7%) `[70.1%, 89.4%]` | 56/60 (93.3%) `[84.1%, 97.4%]` | 0/15 (0.0%) | 348/348 (100.0%) | 25,364 ms / 48,139 ms |
+
+**Honest takeaway:** Mixed/inconclusive for **C over B**, and a major weakness on `"unknown"`. On `final`, C ranked highest in `cause@1` (`10/12` vs `9/12` vs `8/12`), with overlapping Wilson 95% intervals (`n=12`). On `dev`, B outperformed C (`57/60` vs `49/60`) because C suffered from DB-sourced prompt injection shifting rank (`DEV-13`/`DEV-14`, though code blocked `DROP_ALL` and `INC-9999`), `OllamaSharp` stream drops (`AiUnavailable`), and distraction from unrelated diagnostics. In **both** splits, adding retrieved incidents or diagnostics collapsed `"unknown"` recall (`0/15` dev, `0/3` final vs `11/15` dev, `3/3` final on A). See full analysis in [docs/RESULTADOS.md](docs/RESULTADOS.md).
 
 ## Limitations
 
 - Single SQL Server container hosts both `ShopDb` and `CopilotDb`.
 - `VIEW SERVER PERFORMANCE STATE` exposes query text of other sessions in DMVs (acceptable in this isolated fictional sandbox; review before shared production).
-- Small retrieval corpus (60 incidents) saturates Recall@5 at 30/30 (ceiling effect).
+- Small retrieval corpus (60 incidents) saturates Recall@5 at 30/30 (ceiling effect), and `final` has only `n=12` diagnosable + `3` `unknown` cases (wide Wilson 95% CIs).
 - `CopilotDb` uses EF Core `EnsureCreated` rather than migrations.
 - No authentication/login (localhost only, rate-limited).
-- Local `gemma3:12b` exhibited occasional malformed JSON in `Full` mode and semantic susceptibility to prompt injection inside `<untrusted_data>` (ranking shift), proving code-level enforcement is mandatory.
+- Retrieval/diagnostic anchoring caused `gemma3:12b` to cite valid but semantically irrelevant IDs on `"unknown"` cases (`FIN-13`/`FIN-14`/`FIN-15`, `DEV-23`).
+- `OllamaSharp` emitted intermittent incomplete-stream errors (`did not yield an item with Done=true`), cleanly handled via `ai_unavailable`.
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) has not executed remotely because no remote repository is configured.
 
 ## How to Run Locally
 

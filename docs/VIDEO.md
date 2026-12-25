@@ -20,8 +20,8 @@
 - **Na tela:** mostrar rapidamente `diag-blocking.sql` e o teste `Db_sourced_prompt_injection_is_fenced_and_analysis_is_persisted`.
 
 ## 1:25 – 1:50 | O Que os Números (e os Erros) Mostram
-> "Na busca de incidentes com `nomic-embed-text`, tanto vetor quanto híbrido atingiram 30/30 Recall@5 com MRR 0,961 contra 0,883 do BM25 — escolhi `vector` por ser mais simples. E no teste real com `gemma3:12b`, o dado mais honesto foi ver a prompt injection do banco influenciar o ranking no modo completo, mesmo com o código bloqueando `DROP_ALL` e `INC-9999`, além de falhas de JSON inválido tratadas com `ai_unavailable`."
-- **Na tela:** tabela de busca e seção "Onde o sistema erra" em `docs/RESULTADOS.md` (deixando claro que `eval final` está pendente/não medido até completar a rodada).
+> "Na busca de incidentes com `nomic-embed-text`, vetor e híbrido fizeram 30/30 Recall@5 com MRR 0,961 contra 0,883 do BM25 — escolhi `vector` por ser mais simples. Na avaliação final congelada com `gemma3:12b`, o modo completo acertou 10/12 em 1º contra 9/12 com incidentes e 8/12 só com descrição — mas com amostra pequena (`n=12`). E eu também publiquei onde erra: a injeção do banco desviou o ranking em `DEV-13`/`DEV-14` (mesmo com o código barrando `DROP_ALL` e `INC-9999`), e o viés de ancoragem zerou o recall de 'não sei' nos modos B e C."
+- **Na tela:** tabela final + seção "Onde o sistema erra" em `docs/RESULTADOS.md`.
 
 ## 1:50 – 2:00 | Encerramento
 > "Tudo é local, fictício, sem custo de API paga e com testes em clone limpo via Testcontainers. Código, ADRs e resultados completos estão no repositório."

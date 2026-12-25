@@ -66,9 +66,9 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
 2. **Reportar `RawRankedCauseCodes` (pré-validação) E saída real pós-validação com Wilson 95%**
    - *Alternativa rejeitada:* mostrar só porcentagem ou comparar modo A pós-validação (que não tem nada citável).
    - *Por quê:* mantém comparação justa A vs B vs C e expõe a incerteza estatística real com `n = 15`.
-3. **Publicar falhas reais observadas e marcar `final` como `NÃO MEDIDO` após queda do Docker**
-   - *Alternativa rejeitada:* estimar ou completar números faltantes.
-   - *Por quê:* integridade científica vem acima de parecer bonito.
+3. **Publicar falhas reais observadas (incluindo queda de recall em `"não sei"` e prompt injection) sem ajustar números**
+   - *Alternativa rejeitada:* esconder casos em que B venceu C no `dev` ou re-rodar o `final` após ver o resultado.
+   - *Por quê:* integridade científica vem acima de parecer bonito; o `final` rodou exatamente uma vez.
 
 ### Sprint 6 — API, Tela e Observabilidade
 1. **`LoopbackGuard` falhando no startup para URLs não-loopback / wildcard**
@@ -82,9 +82,9 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Por quê:* mantém a demonstração simples, offline e coerente com a decisão fechada 2.
 
 ### Sprint 7 — Fechamento
-1. **Documentação honesta separando o que foi medido (`retrieval`) do que está `NÃO MEDIDO` (`eval final`)**
-   - *Alternativa rejeitada:* forjar tags/evidências `sprint-5..7` sem Docker rodando.
-   - *Por quê:* `AGENTS.md` exige clone limpo + Testcontainers passando antes de criar tag.
+1. **Documentação honesta separando claramente evidência forte (segurança, citações, busca) de resultados inconclusivos (`n=12` no `final`)**
+   - *Alternativa rejeitada:* afirmar superioridade estatística sem tamanho de amostra suficiente.
+   - *Por quê:* intervalos de Wilson 95% se sobrepõem amplamente; transparência é diferencial técnico.
 2. **Roteiro de vídeo focado em segurança e erros reais (`DEV-13`/`DEV-14`)**
    - *Alternativa rejeitada:* mostrar só o caminho feliz.
    - *Por quê:* demonstrar uma prompt injection real desviando o ranking enquanto o código bloqueia `DROP_ALL`/`INC-9999` impressiona muito mais em entrevista.
