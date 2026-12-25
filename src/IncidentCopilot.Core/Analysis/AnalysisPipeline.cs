@@ -4,6 +4,7 @@ using IncidentCopilot.Core.Abstractions;
 using IncidentCopilot.Core.Contracts;
 using IncidentCopilot.Core.Diagnostics;
 using IncidentCopilot.Core.Domain;
+using IncidentCopilot.Core.Observability;
 using IncidentCopilot.Core.Retrieval;
 using Microsoft.Extensions.AI;
 
@@ -72,6 +73,9 @@ public sealed class AnalysisPipeline(
         IReadOnlyList<IncidentRecord> retrievedRecords = [];
         if (mode is AnalysisMode.WithIncidents or AnalysisMode.Full)
         {
+            using var searchSpan = IncidentCopilotTelemetry.ActivitySource.StartActivity("analysis.search");
+            searchSpan?.SetTag("analysis.mode", mode.ToString());
+
             similarIncidents = await incidentSearch.SearchAsync(
                 description,
                 _options.SearchMode,
@@ -80,32 +84,48 @@ public sealed class AnalysisPipeline(
 
             var ids = similarIncidents.Select(s => s.Id).ToList();
             retrievedRecords = await incidentDetails.GetByIdsAsync(ids, cancellationToken);
+            searchSpan?.SetTag("search.count", similarIncidents.Count);
         }
 
         // Steps 3-5: plan, validate, and execute diagnostics (Mode C only).
         var executedDiagnostics = new List<DiagnosticExecutionResult>();
         if (mode == AnalysisMode.Full)
         {
-            var planned = await PlanDiagnosticsAsync(
-                description,
-                similarIncidents,
-                retrievedRecords,
-                droppedDiagnostics,
-                warnings,
-                (inTok, outTok) =>
-                {
-                    inputTokens += inTok;
-                    outputTokens += outTok;
-                },
-                cancellationToken);
+            List<(string Id, IReadOnlyDictionary<string, object?> Parameters)> planned;
+            using (var planSpan = IncidentCopilotTelemetry.ActivitySource.StartActivity("analysis.plan"))
+            {
+                planSpan?.SetTag("analysis.mode", mode.ToString());
+                var usedFallback = false;
+                planned = await PlanDiagnosticsAsync(
+                    description,
+                    similarIncidents,
+                    retrievedRecords,
+                    droppedDiagnostics,
+                    warnings,
+                    (inTok, outTok) =>
+                    {
+                        inputTokens += inTok;
+                        outputTokens += outTok;
+                    },
+                    () => usedFallback = true,
+                    cancellationToken);
+                planSpan?.SetTag("plan.selected_count", planned.Count);
+                planSpan?.SetTag("plan.dropped_count", droppedDiagnostics.Count);
+                planSpan?.SetTag("plan.fallback", usedFallback);
+            }
 
             foreach (var choice in planned)
             {
+                using var diagSpan = IncidentCopilotTelemetry.ActivitySource.StartActivity("analysis.diagnostic");
+                diagSpan?.SetTag("diagnostic.id", choice.Id);
                 var result = await diagnosticRunner.RunAsync(
                     choice.Id,
                     choice.Parameters,
                     _options.DiagnosticTimeoutSeconds,
                     cancellationToken);
+                diagSpan?.SetTag("diagnostic.status", result.Status.ToString());
+                diagSpan?.SetTag("diagnostic.row_count", result.RowCount);
+                diagSpan?.SetTag("diagnostic.truncated", result.Truncated);
                 executedDiagnostics.Add(result);
             }
         }
@@ -120,19 +140,26 @@ public sealed class AnalysisPipeline(
 
         HypothesisLlmResponse? llmHypotheses = null;
         string? hypError = null;
-        try
+        using (var hypSpan = IncidentCopilotTelemetry.ActivitySource.StartActivity("analysis.hypothesize"))
         {
-            var response = await CallChatAsync(hypSystem, hypUser, cancellationToken);
-            inputTokens += (int)(response.Usage?.InputTokenCount ?? 0);
-            outputTokens += (int)(response.Usage?.OutputTokenCount ?? 0);
+            hypSpan?.SetTag("analysis.mode", mode.ToString());
+            try
+            {
+                var response = await CallChatAsync(hypSystem, hypUser, cancellationToken);
+                inputTokens += (int)(response.Usage?.InputTokenCount ?? 0);
+                outputTokens += (int)(response.Usage?.OutputTokenCount ?? 0);
 
-            var json = PromptBuilder.StripMarkdownCodeFences(response.Text);
-            llmHypotheses = JsonSerializer.Deserialize<HypothesisLlmResponse>(json, JsonOptions)
-                ?? throw new JsonException("Hypothesis JSON deserialized to null.");
-        }
-        catch (Exception ex)
-        {
-            hypError = ex.Message;
+                var json = PromptBuilder.StripMarkdownCodeFences(response.Text);
+                llmHypotheses = JsonSerializer.Deserialize<HypothesisLlmResponse>(json, JsonOptions)
+                    ?? throw new JsonException("Hypothesis JSON deserialized to null.");
+                hypSpan?.SetTag("hypotheses.raw_count", llmHypotheses.Hypotheses?.Count ?? 0);
+                hypSpan?.SetTag("hypotheses.llm_status", llmHypotheses.Status ?? "unknown");
+            }
+            catch (Exception ex)
+            {
+                hypError = ex.Message;
+                hypSpan?.SetTag("hypotheses.failed", true);
+            }
         }
 
         totalSw.Stop();
@@ -181,7 +208,13 @@ public sealed class AnalysisPipeline(
                 }
             }
 
-            var validation = CitationValidator.Validate(rawDrafts, allowedIds, _options.MaxHypotheses);
+            CitationValidationResult validation;
+            using (var valSpan = IncidentCopilotTelemetry.ActivitySource.StartActivity("analysis.validate"))
+            {
+                validation = CitationValidator.Validate(rawDrafts, allowedIds, _options.MaxHypotheses);
+                valSpan?.SetTag("hypotheses.count", validation.Hypotheses.Count);
+                valSpan?.SetTag("citations.rejected_count", validation.RejectedCitations.Count);
+            }
             var explicitlyUnknown = string.Equals(
                 llmHypotheses.Status,
                 "insufficient_evidence",
@@ -244,6 +277,7 @@ public sealed class AnalysisPipeline(
         List<DroppedDiagnostic> dropped,
         List<string> warnings,
         Action<int, int> addUsage,
+        Action markFallback,
         CancellationToken cancellationToken)
     {
         var (planSystem, planUser) = PromptBuilder.BuildPlannerMessages(description, similarIncidents, _options.MaxDiagnostics);
@@ -260,6 +294,7 @@ public sealed class AnalysisPipeline(
         }
         catch (Exception ex)
         {
+            markFallback();
             warnings.Add($"Diagnostic planner failed ({ex.Message}); falling back to relatedDiagnostics from similar incidents.");
             return BuildFallbackDiagnostics(retrievedRecords);
         }
