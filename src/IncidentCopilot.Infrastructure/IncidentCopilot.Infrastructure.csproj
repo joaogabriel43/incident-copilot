@@ -3,6 +3,9 @@
     <ProjectReference Include="..\IncidentCopilot.Core\IncidentCopilot.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="..\..\db\shop\001-schema.sql" LogicalName="ShopDb.001-schema.sql" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <PackageReference Include="Microsoft.Extensions.AI" />
