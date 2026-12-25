@@ -1,0 +1,17 @@
+[
+  { "id": "FIN-01", "scenario": "blocking", "description": "Checkout confirmation requests hang indefinitely with sessions waiting on exclusive row locks.", "expectedCause": "blocking" },
+  { "id": "FIN-02", "scenario": "blocking", "description": "Inventory updates stall across multiple API threads while CPU utilization remains unexpectedly modest.", "expectedCause": "blocking" },
+  { "id": "FIN-03", "scenario": "slow-queries", "description": "Query Store latency metrics surged due to repeated expensive joins scanning order notes.", "expectedCause": "slow_query" },
+  { "id": "FIN-04", "scenario": "slow-queries", "description": "Analytical exports slowed database reads noticeably with single-threaded scans dominating runtime.", "expectedCause": "slow_query" },
+  { "id": "FIN-05", "scenario": "missing-index", "description": "Fetching past orders for individual shoppers scans huge row counts instead of seeking cleanly.", "expectedCause": "missing_index" },
+  { "id": "FIN-06", "scenario": "table-growth", "description": "Database data file footprint tripled unexpectedly even though customer order activity remained steady.", "expectedCause": "table_growth" },
+  { "id": "FIN-07", "scenario": "job-failure", "description": "Background store synchronization failed repeatedly overnight and reconciliation has missed scheduled runs.", "expectedCause": "job_failure" },
+  { "id": "FIN-08", "scenario": "stock-mismatch", "description": "Inventory quantities drift from paid orders because sale movements are missing or left on cancelled orders.", "expectedCause": "stock_payment_mismatch" },
+  { "id": "FIN-09", "scenario": "stock-mismatch", "description": "Warehouse counts disagree with settled payments across recent checkout transactions.", "expectedCause": "stock_payment_mismatch" },
+  { "id": "FIN-10", "scenario": "duplicates", "description": "Uniqueness checks broke down, allowing repeated customer emails and doubled payment transaction IDs.", "expectedCause": "duplicate_records" },
+  { "id": "FIN-11", "scenario": "volume-shift", "description": "Recent order count plunged nearly to zero alongside an alarming burst of checkout API failures.", "expectedCause": "volume_shift" },
+  { "id": "FIN-12", "scenario": "volume-shift", "description": "Storefront sales abruptly halted for two hours while error logs accumulated dozens of timeouts.", "expectedCause": "volume_shift" },
+  { "id": "FIN-13", "scenario": "healthy", "description": "A user mentioned the newsletter unsubscribe button color looks slightly dimmer on Firefox.", "expectedCause": "unknown" },
+  { "id": "FIN-14", "scenario": "healthy", "description": "Office Wi-Fi felt sluggish for two analysts browsing the internal wiki this afternoon.", "expectedCause": "unknown" },
+  { "id": "FIN-15", "scenario": "healthy", "description": "Customer feedback noted the mobile app logo appears slightly cropped on a foldable phone.", "expectedCause": "unknown" }
+]
