@@ -165,15 +165,25 @@ public sealed class MissingIndexDiagnostic : IDiagnosticDefinition
             return new DiagnosticFinding(FindingSeverity.None, "No uncovered missing-index recommendations found.", []);
         }
 
-        var topImpact = rows.Max(r => DiagnosticCatalog.ToDouble(r, "ImpactScore"));
+        var significant = rows.Where(r => DiagnosticCatalog.ToDouble(r, "ImpactScore") >= 500.0).ToList();
+        if (significant.Count == 0)
+        {
+            var maxNoise = rows.Max(r => DiagnosticCatalog.ToDouble(r, "ImpactScore"));
+            return new DiagnosticFinding(
+                FindingSeverity.None,
+                $"Only low-impact missing-index hint(s) found (highest impact score {maxNoise:F1}, below threshold 500).",
+                []);
+        }
+
+        var topImpact = significant.Max(r => DiagnosticCatalog.ToDouble(r, "ImpactScore"));
         var severity = topImpact >= 5000.0 ? FindingSeverity.Critical : FindingSeverity.Warning;
-        var facts = rows.Take(5)
+        var facts = significant.Take(5)
             .Select(r => $"{DiagnosticCatalog.ToStr(r, "TableName")} on {DiagnosticCatalog.ToStr(r, "EqualityColumns")} (impact score {DiagnosticCatalog.ToDouble(r, "ImpactScore"):F1}, seeks {DiagnosticCatalog.ToLong(r, "UserSeeks")}).")
             .ToList();
 
         return new DiagnosticFinding(
             severity,
-            $"Found {rows.Count} missing-index recommendation(s); highest impact score {topImpact:F1}.",
+            $"Found {significant.Count} significant missing-index recommendation(s); highest impact score {topImpact:F1}.",
             facts);
     }
 }

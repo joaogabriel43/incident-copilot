@@ -98,6 +98,11 @@ public partial class DiagnosticUnitTests
             false);
         Assert.Equal(FindingSeverity.Critical, slowBad.Severity);
 
+        var missingIdxNoise = DiagnosticCatalog.All.Single(d => d.Metadata.Id == "DIAG-MISSING-INDEX").Interpret(
+            [new Dictionary<string, object?> { ["TableName"] = "dbo.Payments", ["EqualityColumns"] = "[Status]", ["ImpactScore"] = 70.4, ["UserSeeks"] = 1 }],
+            false);
+        Assert.Equal(FindingSeverity.None, missingIdxNoise.Severity);
+
         var missingIdx = DiagnosticCatalog.All.Single(d => d.Metadata.Id == "DIAG-MISSING-INDEX").Interpret(
             [new Dictionary<string, object?> { ["TableName"] = "dbo.Orders", ["EqualityColumns"] = "[CustomerId]", ["ImpactScore"] = 8000.0, ["UserSeeks"] = 12 }],
             false);
