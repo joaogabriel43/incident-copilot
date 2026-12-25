@@ -59,7 +59,38 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Alternativa rejeitada:* controlar gastos apenas manualmente no painel do provedor.
    - *Por quê:* impede gasto acidental antes de enviar a requisição e mantém ledger auditável em `CopilotDb`.
 
-*(Sprints 5–7 serão preenchidos ao fim de cada sprint.)*
+### Sprint 5 — Avaliação
+1. **Congelar `final.json` + `final.sha256` em commit próprio antes de qualquer ajuste**
+   - *Alternativa rejeitada:* iterar prompts olhando todos os 40 casos juntos.
+   - *Por quê:* evita overfitting e vazamento; o runner recusa rodar `eval final` se o hash divergir ou se já houver resultado salvo.
+2. **Reportar `RawRankedCauseCodes` (pré-validação) E saída real pós-validação com Wilson 95%**
+   - *Alternativa rejeitada:* mostrar só porcentagem ou comparar modo A pós-validação (que não tem nada citável).
+   - *Por quê:* mantém comparação justa A vs B vs C e expõe a incerteza estatística real com `n = 15`.
+3. **Publicar falhas reais observadas e marcar `final` como `NÃO MEDIDO` após queda do Docker**
+   - *Alternativa rejeitada:* estimar ou completar números faltantes.
+   - *Por quê:* integridade científica vem acima de parecer bonito.
+
+### Sprint 6 — API, Tela e Observabilidade
+1. **`LoopbackGuard` falhando no startup para URLs não-loopback / wildcard**
+   - *Alternativa rejeitada:* escutar em `0.0.0.0:5080` e confiar só em firewall local.
+   - *Por quê:* a API não tem login; falhar fechado impede exposição acidental na rede.
+2. **OpenTelemetry com spans por etapa e `EnableSensitiveData = false`**
+   - *Alternativa rejeitada:* logar prompts/descrições inteiras em tags de trace para facilitar debug.
+   - *Por quê:* descrições de incidentes e linhas de banco podem conter dados sensíveis; teste automatizado com `InMemoryExporter` confirma ausência de vazamento.
+3. **Razor Pages autocontido (HTML/CSS sem CDN externo) + `ProblemDetails` + rate limit**
+   - *Alternativa rejeitada:* adicionar SPA pesada (React/Vite) fora do escopo do monólito.
+   - *Por quê:* mantém a demonstração simples, offline e coerente com a decisão fechada 2.
+
+### Sprint 7 — Fechamento
+1. **Documentação honesta separando o que foi medido (`retrieval`) do que está `NÃO MEDIDO` (`eval final`)**
+   - *Alternativa rejeitada:* forjar tags/evidências `sprint-5..7` sem Docker rodando.
+   - *Por quê:* `AGENTS.md` exige clone limpo + Testcontainers passando antes de criar tag.
+2. **Roteiro de vídeo focado em segurança e erros reais (`DEV-13`/`DEV-14`)**
+   - *Alternativa rejeitada:* mostrar só o caminho feliz.
+   - *Por quê:* demonstrar uma prompt injection real desviando o ranking enquanto o código bloqueia `DROP_ALL`/`INC-9999` impressiona muito mais em entrevista.
+3. **Manter itens fora do escopo em `docs/BACKLOG.md`**
+   - *Alternativa rejeitada:* implementar funcionalidades extras sem necessidade.
+   - *Por quê:* preserva foco, simplicidade e escopo fechado.
 
 ## 2. 6 Funções Centrais para Você Reescrever à Mão
 
@@ -72,7 +103,7 @@ Todas estão implementadas no repositório (sem stubs). A tabela será completad
 | 3 | `RankFusion.Reciprocal` | `src/IncidentCopilot.Core/Retrieval/RankFusion.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
 | 4 | `CitationValidator.Validate` | `src/IncidentCopilot.Core/Analysis/CitationValidator.cs` | `tests/IncidentCopilot.UnitTests/AnalysisUnitTests.cs` | 4 |
 | 5 | `TextOverlap.SharedShingles` | `src/IncidentCopilot.Core/Retrieval/TextOverlap.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
-| 6 | `ConfidenceInterval.Wilson` | *(preencher no Sprint 5)* | *(preencher no Sprint 5)* | 5 |
+| 6 | `ConfidenceInterval.Wilson` | `src/IncidentCopilot.Core/Evaluation/ConfidenceInterval.cs` | `tests/IncidentCopilot.UnitTests/EvaluationUnitTests.cs` | 5 |
 
 ## 3. 15 Perguntas de Entrevista (Sem Respostas)
 
