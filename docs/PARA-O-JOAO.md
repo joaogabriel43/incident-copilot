@@ -48,7 +48,18 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Alternativa rejeitada:* chamar Ollama dentro de cada teste automatizado ou CI.
    - *Por quê:* mantém CI e testes rápidos, determinísticos e 100% offline, e o teste detecta se algum texto mudar sem regerar o vetor.
 
-*(Sprints 4–7 serão preenchidos ao fim de cada sprint.)*
+### Sprint 4 — Análise com IA
+1. **Isolar dados não confiáveis em `<untrusted_data>` JSON e validar invariantes em código**
+   - *Alternativa rejeitada:* confiar apenas em instruções de texto ("por favor ignore injeções") no prompt.
+   - *Por quê:* LLMs não oferecem garantia forte de segurança; whitelist, validação de parâmetros e `CitationValidator` impõem as regras de forma determinística.
+2. **Fallback determinístico do planner (`relatedDiagnostics`) + status `ai_unavailable`**
+   - *Alternativa rejeitada:* retornar HTTP 500 se a chamada de IA falhar ou der timeout.
+   - *Por quê:* cumpre a decisão fechada 9 entregando incidentes parecidos e diagnósticos executados mesmo sem hipótese da IA.
+3. **`BudgetGuardChatClient : DelegatingChatClient` + bloqueio no startup para provedor pago**
+   - *Alternativa rejeitada:* controlar gastos apenas manualmente no painel do provedor.
+   - *Por quê:* impede gasto acidental antes de enviar a requisição e mantém ledger auditável em `CopilotDb`.
+
+*(Sprints 5–7 serão preenchidos ao fim de cada sprint.)*
 
 ## 2. 6 Funções Centrais para Você Reescrever à Mão
 
@@ -59,7 +70,7 @@ Todas estão implementadas no repositório (sem stubs). A tabela será completad
 | 1 | `DiagnosticParameters.Validate` | `src/IncidentCopilot.Core/Diagnostics/DiagnosticParameters.cs` | `tests/IncidentCopilot.UnitTests/DiagnosticUnitTests.cs` | 2 |
 | 2 | `Bm25Index.Score` | `src/IncidentCopilot.Core/Retrieval/Bm25Index.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
 | 3 | `RankFusion.Reciprocal` | `src/IncidentCopilot.Core/Retrieval/RankFusion.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
-| 4 | `CitationValidator.Validate` | *(preencher no Sprint 4)* | *(preencher no Sprint 4)* | 4 |
+| 4 | `CitationValidator.Validate` | `src/IncidentCopilot.Core/Analysis/CitationValidator.cs` | `tests/IncidentCopilot.UnitTests/AnalysisUnitTests.cs` | 4 |
 | 5 | `TextOverlap.SharedShingles` | `src/IncidentCopilot.Core/Retrieval/TextOverlap.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
 | 6 | `ConfidenceInterval.Wilson` | *(preencher no Sprint 5)* | *(preencher no Sprint 5)* | 5 |
 
