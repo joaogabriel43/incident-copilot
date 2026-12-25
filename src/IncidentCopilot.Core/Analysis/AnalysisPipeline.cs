@@ -1,0 +1,358 @@
+using System.Diagnostics;
+using System.Text.Json;
+using IncidentCopilot.Core.Abstractions;
+using IncidentCopilot.Core.Contracts;
+using IncidentCopilot.Core.Diagnostics;
+using IncidentCopilot.Core.Domain;
+using IncidentCopilot.Core.Retrieval;
+using Microsoft.Extensions.AI;
+
+namespace IncidentCopilot.Core.Analysis;
+
+public interface IIncidentDetailsProvider
+{
+    Task<IReadOnlyList<IncidentRecord>> GetByIdsAsync(
+        IReadOnlyList<string> ids,
+        CancellationToken cancellationToken = default);
+}
+
+public sealed record AnalysisPipelineOptions(
+    string SearchMode = "vector",
+    int TopIncidents = 5,
+    int MaxDiagnostics = 4,
+    int MaxHypotheses = 3,
+    int LlmTimeoutSeconds = 60,
+    int DiagnosticTimeoutSeconds = 5,
+    string ModelName = "configured-model",
+    float Temperature = 0f,
+    long Seed = 42,
+    int MaxOutputTokens = 1024);
+
+public sealed class AnalysisPipeline(
+    IIncidentSearch incidentSearch,
+    IIncidentDetailsProvider incidentDetails,
+    IDiagnosticRunner diagnosticRunner,
+    IChatClient chatClient,
+    IAnalysisStore? analysisStore = null,
+    AnalysisPipelineOptions? options = null)
+{
+    public const int MinDescriptionLength = 20;
+    public const int MaxDescriptionLength = 4000;
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
+    private readonly AnalysisPipelineOptions _options = options ?? new AnalysisPipelineOptions();
+
+    public async Task<AnalysisResponse> AnalyzeAsync(
+        AnalysisRequest request,
+        AnalysisMode mode = AnalysisMode.Full,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var description = (request.Description ?? string.Empty).Trim();
+        if (description.Length < MinDescriptionLength || description.Length > MaxDescriptionLength)
+        {
+            throw new ArgumentException(
+                $"Description length must be between {MinDescriptionLength} and {MaxDescriptionLength} characters.",
+                nameof(request));
+        }
+
+        var totalSw = Stopwatch.StartNew();
+        var analysisId = Guid.NewGuid();
+        var warnings = new List<string>();
+        var droppedDiagnostics = new List<DroppedDiagnostic>();
+        var inputTokens = 0;
+        var outputTokens = 0;
+
+        // Step 2: retrieve similar incidents (Modes B and C).
+        IReadOnlyList<SimilarIncidentResult> similarIncidents = [];
+        IReadOnlyList<IncidentRecord> retrievedRecords = [];
+        if (mode is AnalysisMode.WithIncidents or AnalysisMode.Full)
+        {
+            similarIncidents = await incidentSearch.SearchAsync(
+                description,
+                _options.SearchMode,
+                _options.TopIncidents,
+                cancellationToken);
+
+            var ids = similarIncidents.Select(s => s.Id).ToList();
+            retrievedRecords = await incidentDetails.GetByIdsAsync(ids, cancellationToken);
+        }
+
+        // Steps 3-5: plan, validate, and execute diagnostics (Mode C only).
+        var executedDiagnostics = new List<DiagnosticExecutionResult>();
+        if (mode == AnalysisMode.Full)
+        {
+            var planned = await PlanDiagnosticsAsync(
+                description,
+                similarIncidents,
+                retrievedRecords,
+                droppedDiagnostics,
+                warnings,
+                (inTok, outTok) =>
+                {
+                    inputTokens += inTok;
+                    outputTokens += outTok;
+                },
+                cancellationToken);
+
+            foreach (var choice in planned)
+            {
+                var result = await diagnosticRunner.RunAsync(
+                    choice.Id,
+                    choice.Parameters,
+                    _options.DiagnosticTimeoutSeconds,
+                    cancellationToken);
+                executedDiagnostics.Add(result);
+            }
+        }
+
+        // Step 6: generate hypotheses (or explicit unknown).
+        var (hypSystem, hypUser) = PromptBuilder.BuildHypothesisMessages(
+            mode,
+            description,
+            retrievedRecords,
+            executedDiagnostics,
+            _options.MaxHypotheses);
+
+        HypothesisLlmResponse? llmHypotheses = null;
+        string? hypError = null;
+        try
+        {
+            var response = await CallChatAsync(hypSystem, hypUser, cancellationToken);
+            inputTokens += (int)(response.Usage?.InputTokenCount ?? 0);
+            outputTokens += (int)(response.Usage?.OutputTokenCount ?? 0);
+
+            var json = PromptBuilder.StripMarkdownCodeFences(response.Text);
+            llmHypotheses = JsonSerializer.Deserialize<HypothesisLlmResponse>(json, JsonOptions)
+                ?? throw new JsonException("Hypothesis JSON deserialized to null.");
+        }
+        catch (Exception ex)
+        {
+            hypError = ex.Message;
+        }
+
+        totalSw.Stop();
+        var usage = new AnalysisUsage(
+            Model: _options.ModelName,
+            InputTokens: inputTokens,
+            OutputTokens: outputTokens,
+            EstimatedCostUsd: 0m,
+            LatencyMs: totalSw.ElapsedMilliseconds);
+
+        AnalysisResponse finalResponse;
+        if (llmHypotheses is null)
+        {
+            warnings.Add($"AI hypothesis generation failed: {hypError}");
+            finalResponse = new AnalysisResponse(
+                AnalysisId: analysisId,
+                Status: AnalysisStatus.AiUnavailable,
+                Warning: string.Join(" | ", warnings),
+                SimilarIncidents: similarIncidents,
+                Diagnostics: executedDiagnostics,
+                Hypotheses: [],
+                Unknown: null,
+                RejectedCitations: [],
+                DroppedDiagnostics: droppedDiagnostics,
+                Usage: usage,
+                RawRankedCauseCodes: []);
+        }
+        else
+        {
+            var rawDrafts = llmHypotheses.Hypotheses ?? [];
+            var rawCauseCodes = rawDrafts
+                .Select(h => CauseCodeExtensions.TryParseSnakeCase(h.CauseCode, out var c) ? c.ToSnakeCase() : CauseCode.Other.ToSnakeCase())
+                .Take(_options.MaxHypotheses)
+                .ToList();
+
+            var allowedIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var inc in similarIncidents)
+            {
+                allowedIds.Add(inc.Id);
+            }
+            foreach (var diag in executedDiagnostics)
+            {
+                if (diag.Status is DiagnosticRunStatus.Ok or DiagnosticRunStatus.RowLimit)
+                {
+                    allowedIds.Add(diag.Id);
+                }
+            }
+
+            var validation = CitationValidator.Validate(rawDrafts, allowedIds, _options.MaxHypotheses);
+            var explicitlyUnknown = string.Equals(
+                llmHypotheses.Status,
+                "insufficient_evidence",
+                StringComparison.OrdinalIgnoreCase);
+
+            if (explicitlyUnknown || validation.Hypotheses.Count == 0)
+            {
+                var reason = llmHypotheses.Unknown?.Reason;
+                if (string.IsNullOrWhiteSpace(reason))
+                {
+                    reason = validation.Hypotheses.Count == 0 && rawDrafts.Count > 0
+                        ? "All candidate hypotheses were dropped because they lacked valid evidence citations from this analysis."
+                        : "Available evidence is insufficient to determine a root cause.";
+                }
+
+                var missing = llmHypotheses.Unknown?.Missing ?? ["Additional telemetry, logs, or confirming diagnostic signals."];
+
+                finalResponse = new AnalysisResponse(
+                    AnalysisId: analysisId,
+                    Status: AnalysisStatus.InsufficientEvidence,
+                    Warning: warnings.Count > 0 ? string.Join(" | ", warnings) : null,
+                    SimilarIncidents: similarIncidents,
+                    Diagnostics: executedDiagnostics,
+                    Hypotheses: [],
+                    Unknown: new UnknownReason(reason, missing),
+                    RejectedCitations: validation.RejectedCitations,
+                    DroppedDiagnostics: droppedDiagnostics,
+                    Usage: usage,
+                    RawRankedCauseCodes: rawCauseCodes);
+            }
+            else
+            {
+                finalResponse = new AnalysisResponse(
+                    AnalysisId: analysisId,
+                    Status: AnalysisStatus.Hypotheses,
+                    Warning: warnings.Count > 0 ? string.Join(" | ", warnings) : null,
+                    SimilarIncidents: similarIncidents,
+                    Diagnostics: executedDiagnostics,
+                    Hypotheses: validation.Hypotheses,
+                    Unknown: null,
+                    RejectedCitations: validation.RejectedCitations,
+                    DroppedDiagnostics: droppedDiagnostics,
+                    Usage: usage,
+                    RawRankedCauseCodes: rawCauseCodes);
+            }
+        }
+
+        if (analysisStore is not null && mode == AnalysisMode.Full)
+        {
+            await analysisStore.SaveAsync(finalResponse, request, cancellationToken);
+        }
+
+        return finalResponse;
+    }
+
+    private async Task<List<(string Id, IReadOnlyDictionary<string, object?> Parameters)>> PlanDiagnosticsAsync(
+        string description,
+        IReadOnlyList<SimilarIncidentResult> similarIncidents,
+        IReadOnlyList<IncidentRecord> retrievedRecords,
+        List<DroppedDiagnostic> dropped,
+        List<string> warnings,
+        Action<int, int> addUsage,
+        CancellationToken cancellationToken)
+    {
+        var (planSystem, planUser) = PromptBuilder.BuildPlannerMessages(description, similarIncidents, _options.MaxDiagnostics);
+
+        PlannerLlmResponse? planned = null;
+        try
+        {
+            var response = await CallChatAsync(planSystem, planUser, cancellationToken);
+            addUsage((int)(response.Usage?.InputTokenCount ?? 0), (int)(response.Usage?.OutputTokenCount ?? 0));
+
+            var json = PromptBuilder.StripMarkdownCodeFences(response.Text);
+            planned = JsonSerializer.Deserialize<PlannerLlmResponse>(json, JsonOptions)
+                ?? throw new JsonException("Planner JSON deserialized to null.");
+        }
+        catch (Exception ex)
+        {
+            warnings.Add($"Diagnostic planner failed ({ex.Message}); falling back to relatedDiagnostics from similar incidents.");
+            return BuildFallbackDiagnostics(retrievedRecords);
+        }
+
+        var selected = new List<(string Id, IReadOnlyDictionary<string, object?> Parameters)>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var item in planned.Diagnostics ?? [])
+        {
+            var requestedId = (item.Id ?? string.Empty).Trim();
+            if (!DiagnosticCatalog.TryGet(requestedId, out var definition))
+            {
+                dropped.Add(new DroppedDiagnostic(requestedId, "Diagnostic ID is not in the closed catalog."));
+                continue;
+            }
+
+            if (!seen.Add(requestedId))
+            {
+                continue;
+            }
+
+            var paramValidation = DiagnosticParameters.Validate(definition.Metadata, item.Parameters);
+            if (!paramValidation.IsValid)
+            {
+                dropped.Add(new DroppedDiagnostic(requestedId, $"Invalid parameters: {string.Join("; ", paramValidation.Errors)}"));
+                continue;
+            }
+
+            selected.Add((requestedId, paramValidation.Values));
+            if (selected.Count >= _options.MaxDiagnostics)
+            {
+                break;
+            }
+        }
+
+        return selected;
+    }
+
+    private List<(string Id, IReadOnlyDictionary<string, object?> Parameters)> BuildFallbackDiagnostics(
+        IReadOnlyList<IncidentRecord> retrievedRecords)
+    {
+        var fallback = new List<(string Id, IReadOnlyDictionary<string, object?> Parameters)>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var rec in retrievedRecords)
+        {
+            foreach (var diagId in rec.RelatedDiagnostics)
+            {
+                if (!seen.Add(diagId) || !DiagnosticCatalog.TryGet(diagId, out var def))
+                {
+                    continue;
+                }
+
+                var defaults = DiagnosticParameters.Validate(def.Metadata, null);
+                if (defaults.IsValid)
+                {
+                    fallback.Add((diagId, defaults.Values));
+                }
+
+                if (fallback.Count >= _options.MaxDiagnostics)
+                {
+                    return fallback;
+                }
+            }
+        }
+
+        return fallback;
+    }
+
+    private async Task<ChatResponse> CallChatAsync(string systemPrompt, string userPrompt, CancellationToken cancellationToken)
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        cts.CancelAfter(TimeSpan.FromSeconds(_options.LlmTimeoutSeconds));
+
+        ChatMessage[] messages =
+        [
+            new(ChatRole.System, systemPrompt),
+            new(ChatRole.User, userPrompt)
+        ];
+
+        var chatOptions = new ChatOptions
+        {
+            Temperature = _options.Temperature,
+            Seed = _options.Seed,
+            MaxOutputTokens = _options.MaxOutputTokens,
+            ResponseFormat = ChatResponseFormat.Json
+        };
+
+        return await chatClient.GetResponseAsync(messages, chatOptions, cts.Token);
+    }
+
+    private sealed record PlannerChoiceDraft(string? Id, Dictionary<string, object?>? Parameters);
+    private sealed record PlannerLlmResponse(List<PlannerChoiceDraft>? Diagnostics);
+    private sealed record UnknownDraft(string? Reason, List<string>? Missing);
+    private sealed record HypothesisLlmResponse(string? Status, List<HypothesisDraft>? Hypotheses, UnknownDraft? Unknown);
+}
