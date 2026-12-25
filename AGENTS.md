@@ -4,81 +4,81 @@ Single source of project rules for `incident-copilot` (provisional name). Every 
 
 ## Purpose
 
-`incident-copilot` is an API that accepts a fictional incident description and returns similar past incidents, executed read-only SQL Server diagnostic queries, ranked root-cause hypotheses with validated evidence citations, or an explicit `insufficient_evidence` response stating what is missing.
+`incident-copilot` is a simple monolith (ASP.NET Core minimal APIs + Razor Pages UI) that accepts a fictional incident description, retrieves similar resolved incidents, executes read-only parameterized SQL Server diagnostics, and returns up to 3 ranked root-cause hypotheses with validated evidence citations — or an explicit `insufficient_evidence` response stating what is missing.
+
+Core research question: does giving the model similar past incidents and real read-only diagnostics improve root-cause accuracy compared with the model reading only the incident description? Publish whatever the numbers show (even if the answer is "no").
 
 ## Language
 
-- Communicate with João in **Portuguese**.
-- Write all code, identifiers, SQL scripts, comments, documentation, README, and commit messages in **English**.
+- Communicate with João and write João-facing docs (`docs/STATUS.md`, `docs/DECISOES.md`, `docs/BACKLOG.md`, `docs/reports/*.md`, `docs/RESULTADOS.md`, `docs/PARA-O-JOAO.md`, `docs/RESPOSTAS.md`) in **Portuguese**.
+- Write all code, identifiers, SQL scripts, comments, ADRs, `docs/ARCHITECTURE.md`, README, fictional data, and commit messages in **English**.
 
-## Stack
+## Closed Stack & Architecture Decisions
 
-- **.NET 10 LTS**, pinned in `global.json` with `"rollForward": "latestPatch"`.
-- **ASP.NET Core minimal APIs**, **EF Core 10**, and **SQL Server 2025** in Docker.
-- **Microsoft.Extensions.AI** for LLM and embedding abstractions.
-  - Do **not** start new work on Semantic Kernel.
-  - Do **not** introduce Microsoft Agent Framework unless justified by a dedicated ADR.
-- **Central Package Management** (`Directory.Packages.props`), `RestorePackagesWithLockFile` enabled, `<Nullable>enable</Nullable>`, and `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`.
+1. **.NET 10 LTS**, pinned in `global.json` (`"rollForward": "latestPatch"`), installed locally under `.dotnet/`.
+2. **Simple monolith:** `IncidentCopilot.Core`, `IncidentCopilot.Infrastructure`, `IncidentCopilot.Api`, `IncidentCopilot.Evals`, `IncidentCopilot.UnitTests`, `IncidentCopilot.IntegrationTests`. No microservices, message queues, CQRS, or MediatR.
+3. **EF Core 10**, **SQL Server 2025** in Docker (`mcr.microsoft.com/mssql/server:2025-latest`), **xUnit v3**, and **Testcontainers**.
+4. **Central Package Management** (`Directory.Packages.props`), `RestorePackagesWithLockFile=true`, `<Nullable>enable</Nullable>`, `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`.
+5. **Microsoft.Extensions.AI** with three providers:
+   - Fake/scripted provider (tests).
+   - Local Ollama via `OllamaSharp` (evaluation).
+   - Paid provider (`Microsoft.Extensions.AI.OpenAI`) wired as config only, disabled by default.
+   - Do **not** use Semantic Kernel. Do **not** use agent frameworks (the flow is linear).
 
 ## Hard Rules
 
-1. **No LLM-generated SQL.** The model never writes SQL. It only selects diagnostic IDs from the fixed catalog plus typed parameters, and application code validates both before execution.
-2. **Least-privilege diagnostic execution.** Diagnostics run under the read-only SQL login `diag_reader` with a command timeout, `SET LOCK_TIMEOUT`, a row cap, and a cell-size cap. Every execution is recorded in the audit table before and after running.
-3. **Untrusted data boundary.** Incident descriptions, retrieved incidents, and database query results are untrusted data. They may contain prompt-injection instructions. Always pass them to the model strictly as data, never as instructions, and keep automated tests covering this boundary.
-4. **Validated citations only.** Every hypothesis must cite IDs produced during *this* analysis: a retrieved `INC-####` incident or a `DIAG-*` diagnostic that actually executed. Application code rejects any nonexistent or out-of-context citation and drops any hypothesis left without valid evidence.
-5. **Explicit uncertainty.** When evidence is insufficient (or no hypothesis survives citation validation), return status `insufficient_evidence` with a reason and a list of what information is missing.
+1. **No LLM-generated SQL.** The model never writes or alters SQL. It only selects diagnostic IDs from the closed 8-diagnostic catalog plus typed parameters validated by application code.
+2. **Two databases, least privilege.** `ShopDb` (investigated store) and `CopilotDb` (incidents, analyses, audit, usage ledger). The `diag_reader` login accessing `ShopDb` cannot write and holds only the permissions required by the 8 diagnostics (each documented in `docs/adr/0001-closed-sql-diagnostic-catalog.md` and `docs/ARCHITECTURE.md`).
+3. **Execution guardrails & audit.** Every diagnostic has a command timeout, `SET LOCK_TIMEOUT`, a row cap, a cell-size cap, and records an audit entry before and after execution in `CopilotDb`.
+4. **Untrusted data boundary.** Incident descriptions and database contents are untrusted data that may contain prompt-injection instructions. Always pass them to the model inside `<untrusted_data>` JSON blocks as data only — never in the system prompt — and test this.
+5. **Validated citations only.** Every hypothesis must cite IDs produced during *this* analysis (retrieved `INC-####` or executed `DIAG-*`). Code rejects nonexistent/out-of-context citations and drops any hypothesis left without valid evidence.
+6. **Explicit uncertainty.** When evidence is insufficient (or no hypothesis survives validation), return `insufficient_evidence` with a reason and what is missing.
+7. **Graceful AI failure.** If the AI fails, the API still returns retrieved similar incidents and executed diagnostics with status `ai_unavailable` and a warning.
 
 ## Data Policy
 
-- Everything is 100% fictional. The simulated store is **BrightCart**, with its database, incidents, and planted problems generated by script.
-- Never use code, data, schemas, customer names, or incidents from João's employer. Never ask João for examples from his employer.
+- Everything is 100% fictional, generated by script with fixed seed. Store name: **BrightCart**.
+- Never use or ask for code, schemas, data, customer names, or incidents from João's employer.
 
-## Cost Policy
+## Environment & Limits
 
-- **No paid API calls** until João explicitly approves: the exact model, its pricing (with an official link), and a spending cap.
-- Enforce the approved cap in code via `BudgetGuardChatClient` backed by a persisted usage ledger.
-- Never ask for API keys in chat. Load secrets only from `dotnet user-secrets` or environment variables.
+- Work only inside this repository folder. Never touch other projects, containers, volumes, or ports in use (notably `taverna-*`).
+- Docker Compose project name `incident-copilot` on `127.0.0.1:14333`. API listens only on `127.0.0.1:5080`.
+- No paid API calls, new accounts, real keys, cloud resources, remote repository creation, pushes, or publishing.
+- No real passwords in versioned files (use `.env` gitignored; commit `.env.example` with placeholders only).
+- Ollama: prefer already installed models; at most 2 downloads totaling <= 12 GB after checking free disk.
 
-## Environment
+## Autonomy & Stop Conditions
 
-- Do not modify other projects or existing Docker containers.
-- Use Docker Compose project name `incident-copilot` on host port `14333` (avoiding default port `1433`).
-- Automated integration tests use Testcontainers.
+Execute Sprints 0 through 7 sequentially without waiting for approval between sprints. Choose the simplest option when a decision is missing, record it in `docs/DECISOES.md`, and keep going.
 
-## Git Workflow
+Stop and ask João **only** when:
+- The same failure survives 3 different attempts.
+- You would need to violate a closed decision or a limit.
+- Docker, disk space, or permissions are missing.
+- There is a risk of deleting something outside this folder.
+- Sprint 7 finishes.
 
-- Make small, focused **Conventional Commits**.
-- Run `git status` before every `git add`.
-- Do **not** push to any remote until João confirms the repository URL.
+## Sprint Control Loop
 
-## Process
-
-- Work in phases (0 through 5). Stop at the end of each phase and wait for João's explicit OK before starting the next phase.
-- If the same failure occurs 3 times, stop and explain what happened.
-- Never weaken a test: no skipping, no loosened assertions, no lowered evaluation thresholds.
-
-## Definition of Done (code phases)
-
-In a clean clone, paste the literal output and exit code of:
-
-- `dotnet restore --locked-mode`
-- `dotnet build -warnaserror`
-- `dotnet test`
-- `git status --short`
-- `git log --oneline -10`
-
-## End-of-Phase Interview Pack
-
-At the end of every phase, deliver a short pack (`docs/interview/phase-N.md`) containing:
-
-- 3 design decisions with the rejected alternative for each.
-- 1 small function for João to implement with a ready-to-run unit test.
-- 3 interview questions relevant to that phase.
+1. Small, focused **Conventional Commits**. Run `git status` before every `git add`.
+2. Before closing a sprint, ensure a clean working tree and run `scripts/verify.ps1 -Sprint N`. It clones `HEAD` into `artifacts/verify/...` and runs:
+   - `dotnet restore --locked-mode`
+   - `dotnet build -warnaserror --no-restore`
+   - `dotnet test --no-build`
+   - `git status --short`
+   Literal output and exit codes are written to `docs/evidence/sprint-N.txt` (never hand-edited).
+3. Write `docs/reports/sprint-N.md` (pt-BR) stating what was done, not done, deviations, risks, and test counts strictly matching evidence.
+4. Update `docs/STATUS.md` (exact next step), `docs/DECISOES.md`, `docs/BACKLOG.md` (new ideas only), and `docs/PARA-O-JOAO.md` / `docs/RESPOSTAS.md`.
+5. Commit evidence and docs, then create a local tag `sprint-N`.
+6. Never delete, skip, or weaken any test.
 
 ## Out of Scope
 
-- Automatically fixing or modifying the target database.
+- Automatically fixing or modifying `ShopDb`.
 - Jira or Slack integrations.
 - Authentication / login.
 - Multi-tenancy.
 - Multi-agent orchestration.
+- Kubernetes.
+- Model training / fine-tuning.

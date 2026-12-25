@@ -1,0 +1,49 @@
+# Para o João — Guia de Estudo e Defesa
+
+Este arquivo é atualizado a cada sprint. **As respostas das perguntas não ficam aqui** — veja [docs/RESPOSTAS.md](RESPOSTAS.md).
+
+## 1. As 3 Decisões Mais Importantes por Sprint
+
+### Sprint 0 — Fundação
+1. **Catálogo fechado de 8 diagnósticos SQL em vez de Text-to-SQL**
+   - *Alternativa rejeitada:* deixar o LLM gerar `SELECT` validado por parser.
+   - *Por quê:* mesmo um `SELECT` válido pode causar DoS (scan/cross join/spill) ou vazar tabelas não autorizadas; viola a decisão fechada 4.
+2. **Dois bancos separados (`ShopDb` e `CopilotDb`) com logins distintos**
+   - *Alternativa rejeitada:* um único banco com schemas `shop.*` e `copilot.*`.
+   - *Por quê:* isola dados investigados de análises/auditoria e impede que `diag_reader` altere logs ou que um reset de cenário apague histórico.
+3. **`Microsoft.Extensions.AI` com pipeline linear e 3 provedores (`Fake`, `Ollama`, `OpenAI` desligado)**
+   - *Alternativa rejeitada:* Semantic Kernel ou Microsoft Agent Framework / loop de tool calling.
+   - *Por quê:* o fluxo é linear e previsível; `OllamaSharp` implementa `IChatClient` nativamente e elimina acoplamento.
+
+*(Sprints 1–7 serão preenchidos ao fim de cada sprint.)*
+
+## 2. 6 Funções Centrais para Você Reescrever à Mão
+
+Todas estão implementadas no repositório (sem stubs). A tabela será completada com os arquivos e testes exatos conforme os sprints forem entregues:
+
+| # | Função | Arquivo | Teste que confere | Sprint |
+| --- | --- | --- | --- | --- |
+| 1 | `DiagnosticParameters.Validate` | *(preencher no Sprint 2)* | *(preencher no Sprint 2)* | 2 |
+| 2 | `Bm25Index.Score` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
+| 3 | `RankFusion.Reciprocal` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
+| 4 | `CitationValidator.Validate` | *(preencher no Sprint 4)* | *(preencher no Sprint 4)* | 4 |
+| 5 | `TextOverlap.SharedShingles` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
+| 6 | `ConfidenceInterval.Wilson` | *(preencher no Sprint 5)* | *(preencher no Sprint 5)* | 5 |
+
+## 3. 15 Perguntas de Entrevista (Sem Respostas)
+
+1. Por que não deixar o LLM escrever SQL mesmo com um login somente leitura?
+2. Qual é a diferença entre usar dois bancos (`ShopDb` e `CopilotDb`) e usar dois schemas no mesmo banco?
+3. Por que conceder `VIEW SERVER PERFORMANCE STATE` ao `diag_reader` é um risco em produção compartilhada?
+4. Por que usar `Microsoft.Extensions.AI` em vez de chamar diretamente o SDK da OpenAI ou do Ollama?
+5. Em que cenário você consideraria adotar um loop de tool calling ou framework de agentes — e por que não agora?
+6. Como o limite de tempo (`commandTimeout`) difere de `SET LOCK_TIMEOUT` no SQL Server?
+7. Por que um registro de auditoria precisa ser gravado *antes* e atualizado *depois* da execução do diagnóstico?
+8. Como você prova em teste automatizado que o usuário restrito do banco não consegue escrever nem executar procedures?
+9. Qual problema o Reciprocal Rank Fusion (RRF) resolve ao combinar BM25 e distância vetorial?
+10. Por que testar vazamento de texto por shingles entre os incidentes e os casos de avaliação?
+11. O que acontece se uma descrição de incidente ou mensagem de erro do banco contiver uma instrução de prompt injection?
+12. Como o validador de citações reduz alucinação — e o que ele *não* consegue impedir?
+13. Por que congelar o conjunto final de avaliação com hash SHA-256 antes de ajustar prompts?
+14. Por que reportar contagem absoluta + intervalo de confiança de Wilson em vez de apenas porcentagem com `n = 15`?
+15. Como garantir que o OpenTelemetry meça a latência de cada etapa sem vazar o texto sensível do incidente?
