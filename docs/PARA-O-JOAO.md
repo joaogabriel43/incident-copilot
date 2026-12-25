@@ -37,7 +37,18 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Alternativa rejeitada:* usar `LIKE '[' + c.name + ']%'` e alarmar em qualquer linha da DMV.
    - *Por quê:* no T-SQL `[...]` é classe de caracteres wildcard, e um único seek isolado gera alarme falso.
 
-*(Sprints 3–7 serão preenchidos ao fim de cada sprint.)*
+### Sprint 3 — Incidentes Parecidos
+1. **Usar `VECTOR(768)` nativo do SQL Server 2025 (busca exata `VECTOR_DISTANCE`)**
+   - *Alternativa rejeitada:* índice DiskANN (preview) ou banco vetorial externo (Qdrant/pgvector).
+   - *Por quê:* `VECTOR` + `VECTOR_DISTANCE` são GA no SQL Server 2025, funcionam nativamente com `SqlVector<float>` no EF Core 10 e evitam infra extra.
+2. **Escolher `vector` como modo padrão guiado pelo benchmark medido (`ADR-0004`)**
+   - *Alternativa rejeitada:* manter `hybrid` por "parecer mais sofisticado".
+   - *Por quê:* em 30 consultas parafraseadas, `vector` e `hybrid` empataram em Recall@5 (`30/30`) e MRR (`0.961`); pela regra de desempate, o mais simples vence.
+3. **Pré-computar embeddings (`nomic-embed-text`) com hash SHA-256 por item**
+   - *Alternativa rejeitada:* chamar Ollama dentro de cada teste automatizado ou CI.
+   - *Por quê:* mantém CI e testes rápidos, determinísticos e 100% offline, e o teste detecta se algum texto mudar sem regerar o vetor.
+
+*(Sprints 4–7 serão preenchidos ao fim de cada sprint.)*
 
 ## 2. 6 Funções Centrais para Você Reescrever à Mão
 
@@ -46,10 +57,10 @@ Todas estão implementadas no repositório (sem stubs). A tabela será completad
 | # | Função | Arquivo | Teste que confere | Sprint |
 | --- | --- | --- | --- | --- |
 | 1 | `DiagnosticParameters.Validate` | `src/IncidentCopilot.Core/Diagnostics/DiagnosticParameters.cs` | `tests/IncidentCopilot.UnitTests/DiagnosticUnitTests.cs` | 2 |
-| 2 | `Bm25Index.Score` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
-| 3 | `RankFusion.Reciprocal` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
+| 2 | `Bm25Index.Score` | `src/IncidentCopilot.Core/Retrieval/Bm25Index.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
+| 3 | `RankFusion.Reciprocal` | `src/IncidentCopilot.Core/Retrieval/RankFusion.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
 | 4 | `CitationValidator.Validate` | *(preencher no Sprint 4)* | *(preencher no Sprint 4)* | 4 |
-| 5 | `TextOverlap.SharedShingles` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
+| 5 | `TextOverlap.SharedShingles` | `src/IncidentCopilot.Core/Retrieval/TextOverlap.cs` | `tests/IncidentCopilot.UnitTests/RetrievalUnitTests.cs` | 3 |
 | 6 | `ConfidenceInterval.Wilson` | *(preencher no Sprint 5)* | *(preencher no Sprint 5)* | 5 |
 
 ## 3. 15 Perguntas de Entrevista (Sem Respostas)
