@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IncidentCopilot.Api/IncidentCopilot.Api.csproj" />
+    <Project Path="src/IncidentCopilot.Core/IncidentCopilot.Core.csproj" />
+    <Project Path="src/IncidentCopilot.Evals/IncidentCopilot.Evals.csproj" />
+    <Project Path="src/IncidentCopilot.Infrastructure/IncidentCopilot.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IncidentCopilot.IntegrationTests/IncidentCopilot.IntegrationTests.csproj" />
+    <Project Path="tests/IncidentCopilot.UnitTests/IncidentCopilot.UnitTests.csproj" />
+  </Folder>
+</Solution>
