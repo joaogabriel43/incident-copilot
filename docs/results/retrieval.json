@@ -1,0 +1,32 @@
+{
+  "model": "nomic-embed-text",
+  "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "dimensions": 768,
+  "incidentCount": 60,
+  "queryCount": 30,
+  "selectedMode": "vector",
+  "generatedAtUtc": "2026-12-25T13:16:59.6142817+00:00",
+  "modes": [
+    {
+      "Mode": "text",
+      "TotalQueries": 30,
+      "HitsAt5": 30,
+      "RecallAt5": 1,
+      "Mrr": 0.8827777777777777
+    },
+    {
+      "Mode": "vector",
+      "TotalQueries": 30,
+      "HitsAt5": 30,
+      "RecallAt5": 1,
+      "Mrr": 0.961111111111111
+    },
+    {
+      "Mode": "hybrid",
+      "TotalQueries": 30,
+      "HitsAt5": 30,
+      "RecallAt5": 1,
+      "Mrr": 0.961111111111111
+    }
+  ]
+}
