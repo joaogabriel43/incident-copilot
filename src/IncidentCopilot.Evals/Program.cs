@@ -1,10 +1,9 @@
 using System.Text.Json;
 using IncidentCopilot.Core.Retrieval;
-using IncidentCopilot.Infrastructure.Persistence;
+using IncidentCopilot.Evals;
 using IncidentCopilot.Infrastructure.Retrieval;
 using IncidentCopilot.Infrastructure.Scenarios;
 using IncidentCopilot.Infrastructure.ShopDb;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using OllamaSharp;
 
@@ -231,6 +230,49 @@ switch (command)
         File.WriteAllText(Path.Combine(outputDir, "retrieval.md"), md);
         Console.WriteLine(md);
         return 0;
+    }
+    case "eval":
+    {
+        if (args.Length < 2 || args[1].ToLowerInvariant() is not ("dev" or "final"))
+        {
+            Console.WriteLine("Usage: IncidentCopilot.Evals eval <dev|final> [--reps N] [--max-cases N] [--model name]");
+            return 1;
+        }
+
+        var split = args[1].ToLowerInvariant();
+        var (master, shop, copilot) = BuildConnectionStrings();
+        var host = Environment.GetEnvironmentVariable("SQL_HOST") ?? "127.0.0.1,14333";
+        var diagPw = GetEnvOrThrow("DIAG_READER_PASSWORD");
+        var appPw = GetEnvOrThrow("COPILOT_APP_PASSWORD");
+        var diagConn = $"Server={host};User Id=diag_reader;Password={diagPw};Database=ShopDb;TrustServerCertificate=True;Encrypt=False;";
+        var appConn = $"Server={host};User Id=copilot_app;Password={appPw};Database=CopilotDb;TrustServerCertificate=True;Encrypt=False;";
+        var ollamaUrl = Environment.GetEnvironmentVariable("OLLAMA_URL") ?? "http://127.0.0.1:11434/";
+        var chatModel = Environment.GetEnvironmentVariable("OLLAMA_CHAT_MODEL") ?? "gemma3:12b";
+        var embedModel = Environment.GetEnvironmentVariable("OLLAMA_EMBED_MODEL") ?? "nomic-embed-text";
+
+        var modelIdx = Array.FindIndex(args, a => string.Equals(a, "--model", StringComparison.OrdinalIgnoreCase));
+        if (modelIdx >= 0 && modelIdx + 1 < args.Length)
+        {
+            chatModel = args[modelIdx + 1];
+        }
+
+        var reps = split == "dev" ? 3 : 1;
+        var repsIdx = Array.FindIndex(args, a => string.Equals(a, "--reps", StringComparison.OrdinalIgnoreCase));
+        if (repsIdx >= 0 && repsIdx + 1 < args.Length && int.TryParse(args[repsIdx + 1], out var parsedReps))
+        {
+            reps = Math.Clamp(parsedReps, 1, 5);
+        }
+
+        int? maxCases = null;
+        var maxIdx = Array.FindIndex(args, a => string.Equals(a, "--max-cases", StringComparison.OrdinalIgnoreCase));
+        if (maxIdx >= 0 && maxIdx + 1 < args.Length && int.TryParse(args[maxIdx + 1], out var parsedMax))
+        {
+            maxCases = parsedMax;
+        }
+
+        _ = master;
+        _ = copilot;
+        return await EvalRunner.RunAsync(split, shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, maxCases);
     }
     default:
         Console.WriteLine($"Unknown command '{command}'.");
