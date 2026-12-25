@@ -1,5 +1,12 @@
+using System.Text.Json;
+using IncidentCopilot.Core.Retrieval;
+using IncidentCopilot.Infrastructure.Persistence;
+using IncidentCopilot.Infrastructure.Retrieval;
 using IncidentCopilot.Infrastructure.Scenarios;
 using IncidentCopilot.Infrastructure.ShopDb;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
+using OllamaSharp;
 
 static string GetEnvOrThrow(string name) =>
     Environment.GetEnvironmentVariable(name)
@@ -118,7 +125,131 @@ switch (command)
         Console.WriteLine($"Unknown scenario subcommand '{sub}'.");
         return 1;
     }
+    case "embed":
+    {
+        var repoRoot = DatasetLoader.FindRepoRoot();
+        var ollamaUrl = Environment.GetEnvironmentVariable("OLLAMA_URL") ?? "http://127.0.0.1:11434/";
+        var model = Environment.GetEnvironmentVariable("OLLAMA_EMBED_MODEL") ?? "nomic-embed-text";
+        var digest = await FetchOllamaDigestAsync(ollamaUrl, model);
+
+        using var client = new OllamaApiClient(new Uri(ollamaUrl), model);
+        IEmbeddingGenerator<string, Embedding<float>> generator = client;
+
+        var incidents = DatasetLoader.LoadIncidents(repoRoot);
+        var incTexts = incidents.Select(i => HybridIncidentSearch.DocumentPrefix + i.ToSearchDocument()).ToList();
+        Console.WriteLine($"Embedding {incidents.Count} incidents with {model}...");
+        var incEmbeds = await generator.GenerateAsync(incTexts);
+        var incItems = incidents.Select((inc, idx) =>
+            new EmbeddingItem(inc.Id, inc.ComputeDocumentHash(), incEmbeds[idx].Vector.ToArray())).ToList();
+
+        DatasetLoader.SaveJson(
+            Path.Combine(repoRoot, "data", "embeddings", "incidents.json"),
+            new EmbeddingDataset(model, digest, incItems[0].Vector.Length, HybridIncidentSearch.DocumentPrefix, DateTimeOffset.UtcNow, incItems));
+
+        var queries = DatasetLoader.LoadRetrievalQueries(repoRoot);
+        var qTexts = queries.Select(q => HybridIncidentSearch.QueryPrefix + q.Query).ToList();
+        Console.WriteLine($"Embedding {queries.Count} retrieval queries with {model}...");
+        var qEmbeds = await generator.GenerateAsync(qTexts);
+        var qItems = queries.Select((q, idx) =>
+            new EmbeddingItem(q.Id, q.ComputeQueryHash(), qEmbeds[idx].Vector.ToArray())).ToList();
+
+        DatasetLoader.SaveJson(
+            Path.Combine(repoRoot, "data", "embeddings", "queries.json"),
+            new EmbeddingDataset(model, digest, qItems[0].Vector.Length, HybridIncidentSearch.QueryPrefix, DateTimeOffset.UtcNow, qItems));
+
+        Console.WriteLine($"Saved embeddings ({incItems[0].Vector.Length} dims) to data/embeddings/.");
+        return 0;
+    }
+    case "retrieval-bench":
+    {
+        var repoRoot = DatasetLoader.FindRepoRoot();
+        var incidents = DatasetLoader.LoadIncidents(repoRoot);
+        var queries = DatasetLoader.LoadRetrievalQueries(repoRoot);
+        var incEmbeds = DatasetLoader.LoadIncidentEmbeddings(repoRoot);
+        var qEmbeds = DatasetLoader.LoadQueryEmbeddings(repoRoot);
+        var incVecById = incEmbeds.Items.ToDictionary(i => i.Id, i => i.Vector, StringComparer.Ordinal);
+        var qVecById = qEmbeds.Items.ToDictionary(i => i.Id, i => i.Vector, StringComparer.Ordinal);
+
+        var bm25 = new Bm25Index(incidents);
+        var textRes = RetrievalMetrics.Evaluate("text", queries, q => bm25.Score(q.Query, 5).Select(s => s.Id).ToList());
+        var vecRes = RetrievalMetrics.Evaluate("vector", queries, q =>
+            incidents
+                .Select(inc => (inc.Id, Dist: RetrievalMetrics.CosineDistance(incVecById[inc.Id], qVecById[q.Id])))
+                .OrderBy(x => x.Dist)
+                .ThenBy(x => x.Id, StringComparer.Ordinal)
+                .Take(5)
+                .Select(x => x.Id)
+                .ToList());
+        var hybridRes = RetrievalMetrics.Evaluate("hybrid", queries, q =>
+        {
+            var textIds = bm25.Score(q.Query, 20).Select(s => s.Id).ToList();
+            var vecIds = incidents
+                .Select(inc => (inc.Id, Dist: RetrievalMetrics.CosineDistance(incVecById[inc.Id], qVecById[q.Id])))
+                .OrderBy(x => x.Dist)
+                .ThenBy(x => x.Id, StringComparer.Ordinal)
+                .Take(20)
+                .Select(x => x.Id)
+                .ToList();
+            return RankFusion.Reciprocal(textIds, vecIds, 5).Select(r => r.Id).ToList();
+        });
+
+        RetrievalModeResult[] results = [textRes, vecRes, hybridRes];
+        var winner = results
+            .OrderByDescending(r => r.RecallAt5)
+            .ThenByDescending(r => r.Mrr)
+            .ThenBy(r => r.Mode == "text" ? 0 : r.Mode == "vector" ? 1 : 2)
+            .First();
+
+        var outputDir = Path.Combine(repoRoot, "docs", "results");
+        Directory.CreateDirectory(outputDir);
+        DatasetLoader.SaveJson(Path.Combine(outputDir, "retrieval.json"), new
+        {
+            model = incEmbeds.Model,
+            digest = incEmbeds.Digest,
+            dimensions = incEmbeds.Dimensions,
+            incidentCount = incidents.Count,
+            queryCount = queries.Count,
+            selectedMode = winner.Mode,
+            generatedAtUtc = DateTimeOffset.UtcNow,
+            modes = results
+        });
+
+        var md = $"""
+            # Retrieval Benchmark Results
+
+            - **Date (UTC):** {DateTimeOffset.UtcNow:yyyy-MM-dd}
+            - **Embedding Model:** `{incEmbeds.Model}` (`{incEmbeds.Dimensions}` dims, digest `{incEmbeds.Digest[..12]}...`)
+            - **Corpus:** {incidents.Count} fictional incidents | **Queries:** {queries.Count} paraphrased queries (0 shared 6-word shingles)
+            - **Selected default mode:** **`{winner.Mode}`** (highest Recall@5, tiebreak MRR, tiebreak simplicity)
+
+            | Mode | Hits@5 | Recall@5 | MRR |
+            | --- | --- | --- | --- |
+            | `text` (BM25) | {textRes.HitsAt5}/{textRes.TotalQueries} | {textRes.RecallAt5:P1} | {textRes.Mrr:F3} |
+            | `vector` (cosine) | {vecRes.HitsAt5}/{vecRes.TotalQueries} | {vecRes.RecallAt5:P1} | {vecRes.Mrr:F3} |
+            | `hybrid` (RRF k=60) | {hybridRes.HitsAt5}/{hybridRes.TotalQueries} | {hybridRes.RecallAt5:P1} | {hybridRes.Mrr:F3} |
+            """;
+        File.WriteAllText(Path.Combine(outputDir, "retrieval.md"), md);
+        Console.WriteLine(md);
+        return 0;
+    }
     default:
         Console.WriteLine($"Unknown command '{command}'.");
         return 1;
+}
+
+static async Task<string> FetchOllamaDigestAsync(string ollamaUrl, string modelName)
+{
+    using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+    var tagsUrl = ollamaUrl.TrimEnd('/') + "/api/tags";
+    var json = await http.GetStringAsync(tagsUrl);
+    using var doc = JsonDocument.Parse(json);
+    foreach (var m in doc.RootElement.GetProperty("models").EnumerateArray())
+    {
+        var name = m.GetProperty("name").GetString() ?? string.Empty;
+        if (name.StartsWith(modelName, StringComparison.OrdinalIgnoreCase))
+        {
+            return m.GetProperty("digest").GetString() ?? "unknown";
+        }
+    }
+    return "unknown";
 }
