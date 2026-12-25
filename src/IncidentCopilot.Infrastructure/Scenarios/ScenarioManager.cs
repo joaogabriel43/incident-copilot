@@ -1,0 +1,43 @@
+namespace IncidentCopilot.Infrastructure.Scenarios;
+
+public sealed class ScenarioManager
+{
+    private readonly IReadOnlyDictionary<string, IShopScenario> _scenarios;
+
+    public ScenarioManager()
+    {
+        IShopScenario[] all =
+        [
+            new BlockingScenario(),
+            new SlowQueriesScenario(),
+            new MissingIndexScenario(),
+            new TableGrowthScenario(),
+            new JobFailureScenario(),
+            new StockMismatchScenario(),
+            new DuplicatesScenario(),
+            new VolumeShiftScenario()
+        ];
+
+        _scenarios = all.ToDictionary(s => s.Name, StringComparer.OrdinalIgnoreCase);
+    }
+
+    public IReadOnlyCollection<IShopScenario> All => [.. _scenarios.Values];
+
+    public IShopScenario Get(string name)
+    {
+        if (!_scenarios.TryGetValue(name, out var scenario))
+        {
+            throw new ArgumentException($"Unknown scenario '{name}'. Valid scenarios: {string.Join(", ", _scenarios.Keys)}", nameof(name));
+        }
+
+        return scenario;
+    }
+
+    public async Task ResetToHealthyAsync(string shopConnectionString, CancellationToken cancellationToken = default)
+    {
+        foreach (var scenario in _scenarios.Values)
+        {
+            await scenario.DisableAsync(shopConnectionString, cancellationToken);
+        }
+    }
+}
