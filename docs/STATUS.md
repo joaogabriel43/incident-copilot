@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-25 (Sprint 6 concluído — fechamento do Sprint 7 em andamento).
+Última atualização: 2026-12-25 (**Todos os Sprints 0 a 7 concluídos, verificados em clone limpo e taggeados**).
 
 ## Progresso dos Sprints
 
@@ -13,8 +13,8 @@
 | 4 | Análise com IA | Concluído | `sprint-4` | [sprint-4.txt](evidence/sprint-4.txt) |
 | 5 | Avaliação | Concluído | `sprint-5` | [sprint-5.txt](evidence/sprint-5.txt) |
 | 6 | API, tela e observabilidade | Concluído | `sprint-6` | [sprint-6.txt](evidence/sprint-6.txt) |
-| 7 | Fechamento | Em andamento | — | — |
+| 7 | Fechamento | Concluído | `sprint-7` | [sprint-7.txt](evidence/sprint-7.txt) |
 
 ## Próximo Passo Exato
 
-Atualizar `README.md`, `docs/VIDEO.md` e `docs/PARA-O-JOAO.md` com os resultados medidos do `eval dev` e `eval final`, rodar `scripts/verify.ps1 -Sprint 7`, escrever `docs/reports/sprint-7.md`, criar tag `sprint-7` e apresentar a entrega final ao João.
+Projeto encerrado no escopo dos Sprints 0–7. Próximos passos opcionais (fora do escopo atual) ficam registrados em [docs/BACKLOG.md](BACKLOG.md).
