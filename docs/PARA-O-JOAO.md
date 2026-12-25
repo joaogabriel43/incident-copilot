@@ -26,7 +26,18 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Alternativa rejeitada:* subir um contêiner novo por teste ou mockar o banco.
    - *Por quê:* DMVs, Query Store e bloqueios só existem de verdade no SQL Server, e um contêiner compartilhado mantém o tempo em ~31s dentro dos 8 GB de RAM do Docker.
 
-*(Sprints 2–7 serão preenchidos ao fim de cada sprint.)*
+### Sprint 2 — Diagnósticos
+1. **Pedir `@maxRows + 1` (201) no SQL e cortar em 200 no reader**
+   - *Alternativa rejeitada:* pedir `TOP (200)` e assumir que exatamente 200 linhas sempre significa truncamento.
+   - *Por quê:* permite distinguir com exatidão entre "havia exatamente 200 linhas" e "havia mais dados e foi truncado".
+2. **Permissões `GRANT SELECT` explícitas por tabela (sem `db_datareader`) + `DENY` explícito**
+   - *Alternativa rejeitada:* dar `db_datareader` em todo o `ShopDb`.
+   - *Por quê:* o teste prova que `diag_reader` não lê sequer tabelas não usadas (`dbo.AuditEvents`).
+3. **Usar `CHARINDEX` em vez de `LIKE` para colunas entre colchetes nas DMVs e filtrar ruído `< 500`**
+   - *Alternativa rejeitada:* usar `LIKE '[' + c.name + ']%'` e alarmar em qualquer linha da DMV.
+   - *Por quê:* no T-SQL `[...]` é classe de caracteres wildcard, e um único seek isolado gera alarme falso.
+
+*(Sprints 3–7 serão preenchidos ao fim de cada sprint.)*
 
 ## 2. 6 Funções Centrais para Você Reescrever à Mão
 
@@ -34,7 +45,7 @@ Todas estão implementadas no repositório (sem stubs). A tabela será completad
 
 | # | Função | Arquivo | Teste que confere | Sprint |
 | --- | --- | --- | --- | --- |
-| 1 | `DiagnosticParameters.Validate` | *(preencher no Sprint 2)* | *(preencher no Sprint 2)* | 2 |
+| 1 | `DiagnosticParameters.Validate` | `src/IncidentCopilot.Core/Diagnostics/DiagnosticParameters.cs` | `tests/IncidentCopilot.UnitTests/DiagnosticUnitTests.cs` | 2 |
 | 2 | `Bm25Index.Score` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
 | 3 | `RankFusion.Reciprocal` | *(preencher no Sprint 3)* | *(preencher no Sprint 3)* | 3 |
 | 4 | `CitationValidator.Validate` | *(preencher no Sprint 4)* | *(preencher no Sprint 4)* | 4 |
