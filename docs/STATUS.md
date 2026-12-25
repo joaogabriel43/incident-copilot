@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-25 (Sprint 5 concluído — iniciando verificação formal dos Sprints 6 e 7).
+Última atualização: 2026-12-25 (Sprint 6 concluído — fechamento do Sprint 7 em andamento).
 
 ## Progresso dos Sprints
 
@@ -12,9 +12,9 @@
 | 3 | Incidentes parecidos | Concluído | `sprint-3` | [sprint-3.txt](evidence/sprint-3.txt) |
 | 4 | Análise com IA | Concluído | `sprint-4` | [sprint-4.txt](evidence/sprint-4.txt) |
 | 5 | Avaliação | Concluído | `sprint-5` | [sprint-5.txt](evidence/sprint-5.txt) |
-| 6 | API, tela e observabilidade | Em andamento (verificação em clone limpo) | — | — |
-| 7 | Fechamento | Pendente | — | — |
+| 6 | API, tela e observabilidade | Concluído | `sprint-6` | [sprint-6.txt](evidence/sprint-6.txt) |
+| 7 | Fechamento | Em andamento | — | — |
 
 ## Próximo Passo Exato
 
-Executar `scripts/verify.ps1 -Sprint 6`, escrever `docs/reports/sprint-6.md` e criar tag `sprint-6`. Em seguida atualizar `README.md`, `docs/VIDEO.md` e `docs/PARA-O-JOAO.md` com os números medidos do `eval final`, rodar `scripts/verify.ps1 -Sprint 7`, escrever `docs/reports/sprint-7.md` e criar tag `sprint-7`.
+Atualizar `README.md`, `docs/VIDEO.md` e `docs/PARA-O-JOAO.md` com os resultados medidos do `eval dev` e `eval final`, rodar `scripts/verify.ps1 -Sprint 7`, escrever `docs/reports/sprint-7.md`, criar tag `sprint-7` e apresentar a entrega final ao João.
