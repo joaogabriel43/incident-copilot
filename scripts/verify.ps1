@@ -51,8 +51,15 @@ $failed = $false
 function Run-Step([string]$title, [scriptblock]$cmd) {
     Add-Line ">>> $title"
     $global:LASTEXITCODE = 0
-    $output = & $cmd 2>&1 | ForEach-Object { "$_" }
-    $code = $LASTEXITCODE
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & $cmd 2>&1 | ForEach-Object { "$_" }
+        $code = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $prevEap
+    }
     foreach ($line in $output) {
         Add-Line $line
     }
