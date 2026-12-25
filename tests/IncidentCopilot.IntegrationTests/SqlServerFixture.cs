@@ -1,7 +1,10 @@
 using System.Security.Cryptography;
+using IncidentCopilot.Infrastructure.Diagnostics;
+using IncidentCopilot.Infrastructure.Persistence;
 using IncidentCopilot.Infrastructure.Scenarios;
 using IncidentCopilot.Infrastructure.ShopDb;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using Testcontainers.MsSql;
 using Xunit;
 
@@ -19,6 +22,17 @@ public sealed class SqlServerFixture : IAsyncLifetime
     public string DiagReaderConnectionString { get; private set; } = string.Empty;
     public string CopilotAppConnectionString { get; private set; } = string.Empty;
     public ScenarioManager Scenarios { get; } = new();
+
+    public CopilotDbContext CreateCopilotDbContext()
+    {
+        var options = new DbContextOptionsBuilder<CopilotDbContext>()
+            .UseSqlServer(CopilotAppConnectionString)
+            .Options;
+        return new CopilotDbContext(options);
+    }
+
+    public DiagnosticRunner CreateDiagnosticRunner()
+        => new(DiagReaderConnectionString, CreateCopilotDbContext);
 
     public async ValueTask InitializeAsync()
     {
@@ -64,6 +78,11 @@ public sealed class SqlServerFixture : IAsyncLifetime
             Password = appPassword
         };
         CopilotAppConnectionString = appBuilder.ConnectionString;
+
+        await using (var copilotDb = CreateCopilotDbContext())
+        {
+            await copilotDb.Database.EnsureCreatedAsync();
+        }
 
         await ShopDbSeeder.SeedAsync(ShopAdminConnectionString, SeedScale.Test);
     }
