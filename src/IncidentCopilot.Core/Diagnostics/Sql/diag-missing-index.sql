@@ -18,7 +18,7 @@ WHERE mid.database_id = DB_ID()
         AND i.is_disabled = 0
         AND (
             mid.equality_columns = '[' + c.name + ']'
-            OR mid.equality_columns LIKE '[' + c.name + ']%'
+            OR mid.equality_columns LIKE '%[' + c.name + ']%'
         )
   )
 ORDER BY ImpactScore DESC;

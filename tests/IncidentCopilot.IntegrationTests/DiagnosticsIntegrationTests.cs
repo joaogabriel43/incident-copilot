@@ -31,7 +31,9 @@ public sealed class DiagnosticsIntegrationTests(SqlServerFixture fixture)
         {
             var result = await runner.RunAsync(diagnostic.Metadata.Id, null, cancellationToken: ct);
             Assert.Equal(DiagnosticRunStatus.Ok, result.Status);
-            Assert.Equal(FindingSeverity.None, result.Finding.Severity);
+            Assert.True(
+                result.Finding.Severity == FindingSeverity.None,
+                $"{diagnostic.Metadata.Id}: expected None, got {result.Finding.Severity} — {result.Finding.Summary} ({string.Join(" | ", result.Finding.Facts)})");
 
             await using var db = fixture.CreateCopilotDbContext();
             var audit = await db.DiagnosticRuns.AsNoTracking().FirstOrDefaultAsync(r => r.Id == result.RunId, ct);

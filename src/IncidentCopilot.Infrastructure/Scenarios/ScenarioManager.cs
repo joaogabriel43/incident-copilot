@@ -37,7 +37,14 @@ public sealed class ScenarioManager
     {
         foreach (var scenario in _scenarios.Values)
         {
+            if (string.Equals(scenario.Name, "slow-queries", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
             await scenario.DisableAsync(shopConnectionString, cancellationToken);
         }
+
+        // Clear Query Store last so cleanup DDL/DML from resetting other scenarios does not linger as a slow query.
+        await _scenarios["slow-queries"].DisableAsync(shopConnectionString, cancellationToken);
     }
 }
