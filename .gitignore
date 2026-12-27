@@ -488,3 +488,5 @@ $RECYCLE.BIN/
 *.onnx
 artifacts/
 .dotnet/
+
+docs/results/eval/*-partial.json
