@@ -288,9 +288,20 @@ switch (command)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
         }
 
+        double? minSim = null;
+        var simIdx = Array.FindIndex(args, a => string.Equals(a, "--min-sim", StringComparison.OrdinalIgnoreCase));
+        if (simIdx >= 0 && simIdx + 1 < args.Length && double.TryParse(
+                args[simIdx + 1],
+                System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out var parsedSim))
+        {
+            minSim = parsedSim;
+        }
+
         _ = master;
         _ = copilot;
-        return await EvalRunner.RunAsync(split, shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, maxCases, outFile, caseFilter);
+        return await EvalRunner.RunAsync(split, shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, maxCases, outFile, caseFilter, minSim);
     }
     case "reprocess-v1":
     {
@@ -369,6 +380,108 @@ switch (command)
         DatasetLoader.SaveJson(outPath, output);
         Console.WriteLine($"Wrote {outPath}");
         Console.WriteLine(JsonSerializer.Serialize(output, new JsonSerializerOptions { WriteIndented = true }));
+        return 0;
+    }
+    case "threshold-curve":
+    {
+        var repoRoot = DatasetLoader.FindRepoRoot();
+        var ollamaUrl = Environment.GetEnvironmentVariable("OLLAMA_URL") ?? "http://127.0.0.1:11434/";
+        var embedModel = Environment.GetEnvironmentVariable("OLLAMA_EMBED_MODEL") ?? "nomic-embed-text";
+
+        var devPath = Path.Combine(repoRoot, "data", "eval", "dev.json");
+        var devCases = JsonSerializer.Deserialize<List<EvalCase>>(File.ReadAllText(devPath), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidOperationException("Failed to load dev.json.");
+        var incidents = DatasetLoader.LoadIncidents(repoRoot);
+        var incEmbeds = DatasetLoader.LoadIncidentEmbeddings(repoRoot);
+        var incVecById = incEmbeds.Items.ToDictionary(i => i.Id, i => i.Vector, StringComparer.Ordinal);
+
+        using var embedClient = new OllamaApiClient(new Uri(ollamaUrl), embedModel);
+        IEmbeddingGenerator<string, Embedding<float>> generator = embedClient;
+
+        Console.WriteLine($"Embedding {devCases.Count} dev cases with {embedModel}...");
+        var texts = devCases.Select(c => HybridIncidentSearch.QueryPrefix + c.Description).ToList();
+        var generated = await generator.GenerateAsync(texts);
+
+        var perCaseTop5 = new List<object>();
+        var rawScoresByCase = new List<(EvalCase Case, List<(string Id, string CauseCode, double Similarity)> Top5)>();
+        for (var i = 0; i < devCases.Count; i++)
+        {
+            var vec = generated[i].Vector.ToArray();
+            var top5 = incidents
+                .Select(inc => (inc.Id, inc.CauseCode, Similarity: 1.0 - RetrievalMetrics.CosineDistance(incVecById[inc.Id], vec)))
+                .OrderByDescending(x => x.Similarity)
+                .ThenBy(x => x.Id, StringComparer.Ordinal)
+                .Take(5)
+                .ToList();
+            rawScoresByCase.Add((devCases[i], top5));
+            perCaseTop5.Add(new
+            {
+                devCases[i].Id,
+                devCases[i].ExpectedCause,
+                maxSim = Math.Round(top5[0].Similarity, 4),
+                top5 = top5.Select(t => new { t.Id, t.CauseCode, similarity = Math.Round(t.Similarity, 4) }).ToList()
+            });
+        }
+
+        double[] thresholds = [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80];
+        var knownCases = rawScoresByCase.Where(x => x.Case.ExpectedCause != "unknown").ToList();
+        var unknownCases = rawScoresByCase.Where(x => x.Case.ExpectedCause == "unknown").ToList();
+        var totalUnknownSlots = unknownCases.Count * 5;
+
+        var curve = new List<object>();
+        var mdRows = new List<string>();
+        foreach (var t in thresholds)
+        {
+            var knownWithMatch = knownCases.Count(x => x.Top5.Any(h => h.Similarity >= t && string.Equals(h.CauseCode, x.Case.ExpectedCause, StringComparison.OrdinalIgnoreCase)));
+            var knownTop1Match = knownCases.Count(x => x.Top5.Count > 0 && x.Top5[0].Similarity >= t && string.Equals(x.Top5[0].CauseCode, x.Case.ExpectedCause, StringComparison.OrdinalIgnoreCase));
+            var knownLost = knownCases.Count - knownWithMatch;
+            var unknownKeptSlots = unknownCases.Sum(x => x.Top5.Count(h => h.Similarity >= t));
+            var unknownRemovedSlots = totalUnknownSlots - unknownKeptSlots;
+            var unknownZeroHits = unknownCases.Count(x => x.Top5.All(h => h.Similarity < t));
+
+            curve.Add(new
+            {
+                threshold = t,
+                knownTotal = knownCases.Count,
+                knownTop5Retained = knownWithMatch,
+                knownCasesLost = knownLost,
+                knownTop1Hits = knownTop1Match,
+                unknownTotal = unknownCases.Count,
+                unknownTotalSlots = totalUnknownSlots,
+                unknownIrrelevantRemoved = unknownRemovedSlots,
+                unknownIrrelevantRemovedPct = Math.Round((double)unknownRemovedSlots / totalUnknownSlots * 100.0, 1),
+                unknownZeroReturned = unknownZeroHits
+            });
+            mdRows.Add($"| {t:F2} | {knownWithMatch}/{knownCases.Count} | {knownLost} | {knownTop1Match}/{knownCases.Count} | {unknownRemovedSlots}/{totalUnknownSlots} ({(double)unknownRemovedSlots / totalUnknownSlots:P1}) | {unknownZeroHits}/{unknownCases.Count} |");
+        }
+
+        var resultsDir = Path.Combine(repoRoot, "docs", "results");
+        Directory.CreateDirectory(resultsDir);
+        var jsonOut = Path.Combine(resultsDir, "threshold-curve.json");
+        DatasetLoader.SaveJson(jsonOut, new
+        {
+            generatedAtUtc = DateTimeOffset.UtcNow,
+            embedModel,
+            devCount = devCases.Count,
+            knownCount = knownCases.Count,
+            unknownCount = unknownCases.Count,
+            curve,
+            perCaseTop5
+        });
+
+        var md = $"""
+            # Curva de Corte de Similaridade Cosseno (`dev`, n=40)
+
+            - **Modelo de embeddings:** `{embedModel}` (prefixo `search_query:` vs `data/embeddings/incidents.json`)
+            - **Calibrado exclusivamente em `data/eval/dev.json`** (`{knownCases.Count}` com causa + `{unknownCases.Count}` `unknown`). `final.json` **não** foi consultado.
+
+            | Corte (`minCosineSimilarity`) | Com causa: top-5 mantido | Casos certos perdidos | Com causa: top-1 acima do corte | `unknown`: slots irrelevantes removidos | `unknown`: casos com 0 incidentes |
+            | --- | --- | --- | --- | --- | --- |
+            {string.Join(Environment.NewLine, mdRows)}
+            """;
+        var mdOut = Path.Combine(resultsDir, "threshold-curve.md");
+        File.WriteAllText(mdOut, md);
+        Console.WriteLine(md);
         return 0;
     }
     default:

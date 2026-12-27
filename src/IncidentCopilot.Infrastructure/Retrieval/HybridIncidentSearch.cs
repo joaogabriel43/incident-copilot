@@ -13,7 +13,8 @@ namespace IncidentCopilot.Infrastructure.Retrieval;
 public sealed class HybridIncidentSearch(
     Func<CopilotDbContext> dbFactory,
     IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator,
-    string defaultMode = "vector") : IIncidentSearch, IIncidentDetailsProvider
+    string defaultMode = "vector",
+    double? minCosineSimilarity = null) : IIncidentSearch, IIncidentDetailsProvider
 {
     public const string QueryPrefix = "search_query: ";
     public const string DocumentPrefix = "search_document: ";
@@ -175,6 +176,7 @@ public sealed class HybridIncidentSearch(
                     var rec = records[h.Id];
                     return new SimilarIncidentResult(rec.Id, rec.Title, rec.CauseCode, Math.Round(1.0 - h.Distance, 6), ["vector"]);
                 })
+                .Where(r => !minCosineSimilarity.HasValue || r.Score >= minCosineSimilarity.Value)
                 .ToList();
         }
 

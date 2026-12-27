@@ -52,5 +52,14 @@ public sealed class RetrievalIntegrationTests(SqlServerFixture fixture)
             Assert.Equal(expected.Recall, actual.RecallAt5, precision: 6);
             Assert.Equal(expected.Mrr, actual.Mrr, precision: 6);
         }
+
+        // Verify minCosineSimilarity cutoff returns 0 hits (never falls back below cutoff).
+        var strictSearch = new HybridIncidentSearch(
+            fixture.CreateCopilotDbContext,
+            new DeterministicFakeEmbeddingGenerator(),
+            defaultMode: "vector",
+            minCosineSimilarity: 0.9999);
+        var zeroHits = await strictSearch.SearchWithVectorAsync(queries[0].Query, qVecById[queries[0].Id], "vector", 5, ct);
+        Assert.Empty(zeroHits);
     }
 }

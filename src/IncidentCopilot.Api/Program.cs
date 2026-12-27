@@ -92,10 +92,15 @@ builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(sp 
     AiProviderRegistration.CreateOllamaEmbeddingGenerator(sp.GetRequiredService<AiSettings>()));
 
 builder.Services.AddSingleton<HybridIncidentSearch>(sp =>
-    new HybridIncidentSearch(
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+    var minSim = config.GetValue<double?>("Retrieval:MinCosineSimilarity") ?? 0.70;
+    return new HybridIncidentSearch(
         sp.GetRequiredService<Func<CopilotDbContext>>(),
         sp.GetRequiredService<IEmbeddingGenerator<string, Embedding<float>>>(),
-        defaultMode: "vector"));
+        defaultMode: "vector",
+        minCosineSimilarity: minSim);
+});
 builder.Services.AddSingleton<IIncidentSearch>(sp => sp.GetRequiredService<HybridIncidentSearch>());
 builder.Services.AddSingleton<IIncidentDetailsProvider>(sp => sp.GetRequiredService<HybridIncidentSearch>());
 

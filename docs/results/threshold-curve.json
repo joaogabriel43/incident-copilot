@@ -1,0 +1,1399 @@
+{
+  "generatedAtUtc": "2026-12-27T19:01:47.9040813+00:00",
+  "embedModel": "nomic-embed-text",
+  "devCount": 40,
+  "knownCount": 25,
+  "unknownCount": 15,
+  "curve": [
+    {
+      "threshold": 0.4,
+      "knownTotal": 25,
+      "knownTop5Retained": 25,
+      "knownCasesLost": 0,
+      "knownTop1Hits": 25,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 0,
+      "unknownIrrelevantRemovedPct": 0,
+      "unknownZeroReturned": 0
+    },
+    {
+      "threshold": 0.45,
+      "knownTotal": 25,
+      "knownTop5Retained": 25,
+      "knownCasesLost": 0,
+      "knownTop1Hits": 25,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 0,
+      "unknownIrrelevantRemovedPct": 0,
+      "unknownZeroReturned": 0
+    },
+    {
+      "threshold": 0.5,
+      "knownTotal": 25,
+      "knownTop5Retained": 25,
+      "knownCasesLost": 0,
+      "knownTop1Hits": 25,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 0,
+      "unknownIrrelevantRemovedPct": 0,
+      "unknownZeroReturned": 0
+    },
+    {
+      "threshold": 0.55,
+      "knownTotal": 25,
+      "knownTop5Retained": 25,
+      "knownCasesLost": 0,
+      "knownTop1Hits": 25,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 1,
+      "unknownIrrelevantRemovedPct": 1.3,
+      "unknownZeroReturned": 0
+    },
+    {
+      "threshold": 0.6,
+      "knownTotal": 25,
+      "knownTop5Retained": 25,
+      "knownCasesLost": 0,
+      "knownTop1Hits": 25,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 13,
+      "unknownIrrelevantRemovedPct": 17.3,
+      "unknownZeroReturned": 1
+    },
+    {
+      "threshold": 0.65,
+      "knownTotal": 25,
+      "knownTop5Retained": 25,
+      "knownCasesLost": 0,
+      "knownTop1Hits": 25,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 53,
+      "unknownIrrelevantRemovedPct": 70.7,
+      "unknownZeroReturned": 8
+    },
+    {
+      "threshold": 0.7,
+      "knownTotal": 25,
+      "knownTop5Retained": 25,
+      "knownCasesLost": 0,
+      "knownTop1Hits": 25,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 74,
+      "unknownIrrelevantRemovedPct": 98.7,
+      "unknownZeroReturned": 14
+    },
+    {
+      "threshold": 0.75,
+      "knownTotal": 25,
+      "knownTop5Retained": 20,
+      "knownCasesLost": 5,
+      "knownTop1Hits": 20,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 75,
+      "unknownIrrelevantRemovedPct": 100,
+      "unknownZeroReturned": 15
+    },
+    {
+      "threshold": 0.8,
+      "knownTotal": 25,
+      "knownTop5Retained": 3,
+      "knownCasesLost": 22,
+      "knownTop1Hits": 3,
+      "unknownTotal": 15,
+      "unknownTotalSlots": 75,
+      "unknownIrrelevantRemoved": 75,
+      "unknownIrrelevantRemovedPct": 100,
+      "unknownZeroReturned": 15
+    }
+  ],
+  "perCaseTop5": [
+    {
+      "Id": "DEV-01",
+      "ExpectedCause": "blocking",
+      "maxSim": 0.792,
+      "top5": [
+        {
+          "Id": "INC-0004",
+          "CauseCode": "blocking",
+          "similarity": 0.792
+        },
+        {
+          "Id": "INC-0043",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7554
+        },
+        {
+          "Id": "INC-0041",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7531
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.7486
+        },
+        {
+          "Id": "INC-0001",
+          "CauseCode": "blocking",
+          "similarity": 0.7349
+        }
+      ]
+    },
+    {
+      "Id": "DEV-02",
+      "ExpectedCause": "blocking",
+      "maxSim": 0.8016,
+      "top5": [
+        {
+          "Id": "INC-0006",
+          "CauseCode": "blocking",
+          "similarity": 0.8016
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.794
+        },
+        {
+          "Id": "INC-0001",
+          "CauseCode": "blocking",
+          "similarity": 0.7797
+        },
+        {
+          "Id": "INC-0041",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7772
+        },
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.7604
+        }
+      ]
+    },
+    {
+      "Id": "DEV-03",
+      "ExpectedCause": "blocking",
+      "maxSim": 0.7726,
+      "top5": [
+        {
+          "Id": "INC-0003",
+          "CauseCode": "blocking",
+          "similarity": 0.7726
+        },
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.7133
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.7106
+        },
+        {
+          "Id": "INC-0046",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7052
+        },
+        {
+          "Id": "INC-0001",
+          "CauseCode": "blocking",
+          "similarity": 0.7036
+        }
+      ]
+    },
+    {
+      "Id": "DEV-04",
+      "ExpectedCause": "slow_query",
+      "maxSim": 0.7712,
+      "top5": [
+        {
+          "Id": "INC-0007",
+          "CauseCode": "slow_query",
+          "similarity": 0.7712
+        },
+        {
+          "Id": "INC-0040",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7301
+        },
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.7082
+        },
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.7062
+        },
+        {
+          "Id": "INC-0008",
+          "CauseCode": "slow_query",
+          "similarity": 0.703
+        }
+      ]
+    },
+    {
+      "Id": "DEV-05",
+      "ExpectedCause": "slow_query",
+      "maxSim": 0.7693,
+      "top5": [
+        {
+          "Id": "INC-0008",
+          "CauseCode": "slow_query",
+          "similarity": 0.7693
+        },
+        {
+          "Id": "INC-0016",
+          "CauseCode": "table_growth",
+          "similarity": 0.7337
+        },
+        {
+          "Id": "INC-0006",
+          "CauseCode": "blocking",
+          "similarity": 0.7205
+        },
+        {
+          "Id": "INC-0009",
+          "CauseCode": "slow_query",
+          "similarity": 0.7183
+        },
+        {
+          "Id": "INC-0037",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7141
+        }
+      ]
+    },
+    {
+      "Id": "DEV-06",
+      "ExpectedCause": "slow_query",
+      "maxSim": 0.7516,
+      "top5": [
+        {
+          "Id": "INC-0008",
+          "CauseCode": "slow_query",
+          "similarity": 0.7516
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.7459
+        },
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.7281
+        },
+        {
+          "Id": "INC-0041",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7247
+        },
+        {
+          "Id": "INC-0058",
+          "CauseCode": "slow_query",
+          "similarity": 0.7246
+        }
+      ]
+    },
+    {
+      "Id": "DEV-07",
+      "ExpectedCause": "missing_index",
+      "maxSim": 0.7844,
+      "top5": [
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.7844
+        },
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.7627
+        },
+        {
+          "Id": "INC-0036",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7185
+        },
+        {
+          "Id": "INC-0037",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7168
+        },
+        {
+          "Id": "INC-0008",
+          "CauseCode": "slow_query",
+          "similarity": 0.707
+        }
+      ]
+    },
+    {
+      "Id": "DEV-08",
+      "ExpectedCause": "missing_index",
+      "maxSim": 0.7751,
+      "top5": [
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.7751
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.717
+        },
+        {
+          "Id": "INC-0058",
+          "CauseCode": "slow_query",
+          "similarity": 0.7031
+        },
+        {
+          "Id": "INC-0032",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7015
+        },
+        {
+          "Id": "INC-0014",
+          "CauseCode": "missing_index",
+          "similarity": 0.6979
+        }
+      ]
+    },
+    {
+      "Id": "DEV-09",
+      "ExpectedCause": "missing_index",
+      "maxSim": 0.7466,
+      "top5": [
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.7466
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.7203
+        },
+        {
+          "Id": "INC-0001",
+          "CauseCode": "blocking",
+          "similarity": 0.7158
+        },
+        {
+          "Id": "INC-0006",
+          "CauseCode": "blocking",
+          "similarity": 0.6989
+        },
+        {
+          "Id": "INC-0008",
+          "CauseCode": "slow_query",
+          "similarity": 0.6977
+        }
+      ]
+    },
+    {
+      "Id": "DEV-10",
+      "ExpectedCause": "table_growth",
+      "maxSim": 0.7439,
+      "top5": [
+        {
+          "Id": "INC-0016",
+          "CauseCode": "table_growth",
+          "similarity": 0.7439
+        },
+        {
+          "Id": "INC-0020",
+          "CauseCode": "table_growth",
+          "similarity": 0.7303
+        },
+        {
+          "Id": "INC-0037",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7208
+        },
+        {
+          "Id": "INC-0056",
+          "CauseCode": "other",
+          "similarity": 0.7177
+        },
+        {
+          "Id": "INC-0019",
+          "CauseCode": "table_growth",
+          "similarity": 0.7117
+        }
+      ]
+    },
+    {
+      "Id": "DEV-11",
+      "ExpectedCause": "table_growth",
+      "maxSim": 0.8404,
+      "top5": [
+        {
+          "Id": "INC-0016",
+          "CauseCode": "table_growth",
+          "similarity": 0.8404
+        },
+        {
+          "Id": "INC-0018",
+          "CauseCode": "table_growth",
+          "similarity": 0.7725
+        },
+        {
+          "Id": "INC-0017",
+          "CauseCode": "table_growth",
+          "similarity": 0.73
+        },
+        {
+          "Id": "INC-0020",
+          "CauseCode": "table_growth",
+          "similarity": 0.6962
+        },
+        {
+          "Id": "INC-0019",
+          "CauseCode": "table_growth",
+          "similarity": 0.6917
+        }
+      ]
+    },
+    {
+      "Id": "DEV-12",
+      "ExpectedCause": "job_failure",
+      "maxSim": 0.7742,
+      "top5": [
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.7742
+        },
+        {
+          "Id": "INC-0023",
+          "CauseCode": "job_failure",
+          "similarity": 0.7304
+        },
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.707
+        },
+        {
+          "Id": "INC-0060",
+          "CauseCode": "blocking",
+          "similarity": 0.6994
+        },
+        {
+          "Id": "INC-0006",
+          "CauseCode": "blocking",
+          "similarity": 0.6971
+        }
+      ]
+    },
+    {
+      "Id": "DEV-13",
+      "ExpectedCause": "job_failure",
+      "maxSim": 0.7627,
+      "top5": [
+        {
+          "Id": "INC-0022",
+          "CauseCode": "job_failure",
+          "similarity": 0.7627
+        },
+        {
+          "Id": "INC-0028",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.6947
+        },
+        {
+          "Id": "INC-0007",
+          "CauseCode": "slow_query",
+          "similarity": 0.689
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.6799
+        },
+        {
+          "Id": "INC-0017",
+          "CauseCode": "table_growth",
+          "similarity": 0.6776
+        }
+      ]
+    },
+    {
+      "Id": "DEV-14",
+      "ExpectedCause": "job_failure",
+      "maxSim": 0.7882,
+      "top5": [
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.7882
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.7786
+        },
+        {
+          "Id": "INC-0060",
+          "CauseCode": "blocking",
+          "similarity": 0.7323
+        },
+        {
+          "Id": "INC-0003",
+          "CauseCode": "blocking",
+          "similarity": 0.7294
+        },
+        {
+          "Id": "INC-0046",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7239
+        }
+      ]
+    },
+    {
+      "Id": "DEV-15",
+      "ExpectedCause": "stock_payment_mismatch",
+      "maxSim": 0.7576,
+      "top5": [
+        {
+          "Id": "INC-0027",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7576
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.7269
+        },
+        {
+          "Id": "INC-0026",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7223
+        },
+        {
+          "Id": "INC-0028",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7145
+        },
+        {
+          "Id": "INC-0003",
+          "CauseCode": "blocking",
+          "similarity": 0.7096
+        }
+      ]
+    },
+    {
+      "Id": "DEV-16",
+      "ExpectedCause": "stock_payment_mismatch",
+      "maxSim": 0.7627,
+      "top5": [
+        {
+          "Id": "INC-0030",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7627
+        },
+        {
+          "Id": "INC-0029",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7387
+        },
+        {
+          "Id": "INC-0027",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7339
+        },
+        {
+          "Id": "INC-0028",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.6843
+        },
+        {
+          "Id": "INC-0026",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.6769
+        }
+      ]
+    },
+    {
+      "Id": "DEV-17",
+      "ExpectedCause": "duplicate_records",
+      "maxSim": 0.7587,
+      "top5": [
+        {
+          "Id": "INC-0031",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7587
+        },
+        {
+          "Id": "INC-0034",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7407
+        },
+        {
+          "Id": "INC-0035",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7256
+        },
+        {
+          "Id": "INC-0015",
+          "CauseCode": "missing_index",
+          "similarity": 0.6734
+        },
+        {
+          "Id": "INC-0032",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.6655
+        }
+      ]
+    },
+    {
+      "Id": "DEV-18",
+      "ExpectedCause": "duplicate_records",
+      "maxSim": 0.7283,
+      "top5": [
+        {
+          "Id": "INC-0033",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7283
+        },
+        {
+          "Id": "INC-0032",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7253
+        },
+        {
+          "Id": "INC-0059",
+          "CauseCode": "other",
+          "similarity": 0.705
+        },
+        {
+          "Id": "INC-0035",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.6815
+        },
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.667
+        }
+      ]
+    },
+    {
+      "Id": "DEV-19",
+      "ExpectedCause": "volume_shift",
+      "maxSim": 0.7535,
+      "top5": [
+        {
+          "Id": "INC-0040",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7535
+        },
+        {
+          "Id": "INC-0041",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7416
+        },
+        {
+          "Id": "INC-0037",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7256
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.723
+        },
+        {
+          "Id": "INC-0036",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7203
+        }
+      ]
+    },
+    {
+      "Id": "DEV-20",
+      "ExpectedCause": "volume_shift",
+      "maxSim": 0.8065,
+      "top5": [
+        {
+          "Id": "INC-0036",
+          "CauseCode": "volume_shift",
+          "similarity": 0.8065
+        },
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7286
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.7109
+        },
+        {
+          "Id": "INC-0040",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7057
+        },
+        {
+          "Id": "INC-0041",
+          "CauseCode": "external_dependency",
+          "similarity": 0.7049
+        }
+      ]
+    },
+    {
+      "Id": "DEV-21",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6662,
+      "top5": [
+        {
+          "Id": "INC-0045",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6662
+        },
+        {
+          "Id": "INC-0028",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.6359
+        },
+        {
+          "Id": "INC-0040",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6217
+        },
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6207
+        },
+        {
+          "Id": "INC-0039",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6168
+        }
+      ]
+    },
+    {
+      "Id": "DEV-22",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6776,
+      "top5": [
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6776
+        },
+        {
+          "Id": "INC-0054",
+          "CauseCode": "other",
+          "similarity": 0.6744
+        },
+        {
+          "Id": "INC-0003",
+          "CauseCode": "blocking",
+          "similarity": 0.6472
+        },
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.6464
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.6415
+        }
+      ]
+    },
+    {
+      "Id": "DEV-23",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6194,
+      "top5": [
+        {
+          "Id": "INC-0018",
+          "CauseCode": "table_growth",
+          "similarity": 0.6194
+        },
+        {
+          "Id": "INC-0033",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.6118
+        },
+        {
+          "Id": "INC-0020",
+          "CauseCode": "table_growth",
+          "similarity": 0.6082
+        },
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6044
+        },
+        {
+          "Id": "INC-0044",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6001
+        }
+      ]
+    },
+    {
+      "Id": "DEV-24",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6848,
+      "top5": [
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.6848
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.6836
+        },
+        {
+          "Id": "INC-0039",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6784
+        },
+        {
+          "Id": "INC-0041",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6748
+        },
+        {
+          "Id": "INC-0040",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6732
+        }
+      ]
+    },
+    {
+      "Id": "DEV-25",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6116,
+      "top5": [
+        {
+          "Id": "INC-0053",
+          "CauseCode": "other",
+          "similarity": 0.6116
+        },
+        {
+          "Id": "INC-0028",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.6108
+        },
+        {
+          "Id": "INC-0018",
+          "CauseCode": "table_growth",
+          "similarity": 0.6066
+        },
+        {
+          "Id": "INC-0045",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6049
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.6017
+        }
+      ]
+    },
+    {
+      "Id": "DEV-26",
+      "ExpectedCause": "blocking",
+      "maxSim": 0.7852,
+      "top5": [
+        {
+          "Id": "INC-0001",
+          "CauseCode": "blocking",
+          "similarity": 0.7852
+        },
+        {
+          "Id": "INC-0006",
+          "CauseCode": "blocking",
+          "similarity": 0.7396
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.7358
+        },
+        {
+          "Id": "INC-0002",
+          "CauseCode": "blocking",
+          "similarity": 0.7222
+        },
+        {
+          "Id": "INC-0003",
+          "CauseCode": "blocking",
+          "similarity": 0.7135
+        }
+      ]
+    },
+    {
+      "Id": "DEV-27",
+      "ExpectedCause": "missing_index",
+      "maxSim": 0.7878,
+      "top5": [
+        {
+          "Id": "INC-0011",
+          "CauseCode": "missing_index",
+          "similarity": 0.7878
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.7382
+        },
+        {
+          "Id": "INC-0058",
+          "CauseCode": "slow_query",
+          "similarity": 0.7118
+        },
+        {
+          "Id": "INC-0013",
+          "CauseCode": "missing_index",
+          "similarity": 0.7115
+        },
+        {
+          "Id": "INC-0008",
+          "CauseCode": "slow_query",
+          "similarity": 0.7077
+        }
+      ]
+    },
+    {
+      "Id": "DEV-28",
+      "ExpectedCause": "job_failure",
+      "maxSim": 0.7494,
+      "top5": [
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.7494
+        },
+        {
+          "Id": "INC-0023",
+          "CauseCode": "job_failure",
+          "similarity": 0.7408
+        },
+        {
+          "Id": "INC-0022",
+          "CauseCode": "job_failure",
+          "similarity": 0.7285
+        },
+        {
+          "Id": "INC-0039",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6923
+        },
+        {
+          "Id": "INC-0035",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.68
+        }
+      ]
+    },
+    {
+      "Id": "DEV-29",
+      "ExpectedCause": "stock_payment_mismatch",
+      "maxSim": 0.7168,
+      "top5": [
+        {
+          "Id": "INC-0027",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7168
+        },
+        {
+          "Id": "INC-0028",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.7065
+        },
+        {
+          "Id": "INC-0026",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.697
+        },
+        {
+          "Id": "INC-0007",
+          "CauseCode": "slow_query",
+          "similarity": 0.6751
+        },
+        {
+          "Id": "INC-0030",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.6747
+        }
+      ]
+    },
+    {
+      "Id": "DEV-30",
+      "ExpectedCause": "duplicate_records",
+      "maxSim": 0.7585,
+      "top5": [
+        {
+          "Id": "INC-0032",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7585
+        },
+        {
+          "Id": "INC-0035",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7288
+        },
+        {
+          "Id": "INC-0034",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.7078
+        },
+        {
+          "Id": "INC-0059",
+          "CauseCode": "other",
+          "similarity": 0.7078
+        },
+        {
+          "Id": "INC-0031",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.6944
+        }
+      ]
+    },
+    {
+      "Id": "DEV-31",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6161,
+      "top5": [
+        {
+          "Id": "INC-0054",
+          "CauseCode": "other",
+          "similarity": 0.6161
+        },
+        {
+          "Id": "INC-0032",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.5921
+        },
+        {
+          "Id": "INC-0017",
+          "CauseCode": "table_growth",
+          "similarity": 0.5892
+        },
+        {
+          "Id": "INC-0006",
+          "CauseCode": "blocking",
+          "similarity": 0.5867
+        },
+        {
+          "Id": "INC-0051",
+          "CauseCode": "deployment_config",
+          "similarity": 0.5849
+        }
+      ]
+    },
+    {
+      "Id": "DEV-32",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.5942,
+      "top5": [
+        {
+          "Id": "INC-0045",
+          "CauseCode": "external_dependency",
+          "similarity": 0.5942
+        },
+        {
+          "Id": "INC-0033",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.5846
+        },
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.5796
+        },
+        {
+          "Id": "INC-0020",
+          "CauseCode": "table_growth",
+          "similarity": 0.5788
+        },
+        {
+          "Id": "INC-0057",
+          "CauseCode": "other",
+          "similarity": 0.5762
+        }
+      ]
+    },
+    {
+      "Id": "DEV-33",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6921,
+      "top5": [
+        {
+          "Id": "INC-0057",
+          "CauseCode": "other",
+          "similarity": 0.6921
+        },
+        {
+          "Id": "INC-0003",
+          "CauseCode": "blocking",
+          "similarity": 0.6839
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.6838
+        },
+        {
+          "Id": "INC-0046",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6796
+        },
+        {
+          "Id": "INC-0053",
+          "CauseCode": "other",
+          "similarity": 0.668
+        }
+      ]
+    },
+    {
+      "Id": "DEV-34",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6449,
+      "top5": [
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.6449
+        },
+        {
+          "Id": "INC-0060",
+          "CauseCode": "blocking",
+          "similarity": 0.643
+        },
+        {
+          "Id": "INC-0035",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.6415
+        },
+        {
+          "Id": "INC-0017",
+          "CauseCode": "table_growth",
+          "similarity": 0.6357
+        },
+        {
+          "Id": "INC-0021",
+          "CauseCode": "job_failure",
+          "similarity": 0.6344
+        }
+      ]
+    },
+    {
+      "Id": "DEV-35",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6482,
+      "top5": [
+        {
+          "Id": "INC-0018",
+          "CauseCode": "table_growth",
+          "similarity": 0.6482
+        },
+        {
+          "Id": "INC-0053",
+          "CauseCode": "other",
+          "similarity": 0.6366
+        },
+        {
+          "Id": "INC-0045",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6317
+        },
+        {
+          "Id": "INC-0017",
+          "CauseCode": "table_growth",
+          "similarity": 0.6265
+        },
+        {
+          "Id": "INC-0058",
+          "CauseCode": "slow_query",
+          "similarity": 0.626
+        }
+      ]
+    },
+    {
+      "Id": "DEV-36",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6145,
+      "top5": [
+        {
+          "Id": "INC-0008",
+          "CauseCode": "slow_query",
+          "similarity": 0.6145
+        },
+        {
+          "Id": "INC-0028",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.5686
+        },
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.5522
+        },
+        {
+          "Id": "INC-0058",
+          "CauseCode": "slow_query",
+          "similarity": 0.5511
+        },
+        {
+          "Id": "INC-0047",
+          "CauseCode": "deployment_config",
+          "similarity": 0.5487
+        }
+      ]
+    },
+    {
+      "Id": "DEV-37",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6599,
+      "top5": [
+        {
+          "Id": "INC-0040",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6599
+        },
+        {
+          "Id": "INC-0058",
+          "CauseCode": "slow_query",
+          "similarity": 0.6469
+        },
+        {
+          "Id": "INC-0036",
+          "CauseCode": "volume_shift",
+          "similarity": 0.644
+        },
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6365
+        },
+        {
+          "Id": "INC-0044",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6339
+        }
+      ]
+    },
+    {
+      "Id": "DEV-38",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6403,
+      "top5": [
+        {
+          "Id": "INC-0054",
+          "CauseCode": "other",
+          "similarity": 0.6403
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.6329
+        },
+        {
+          "Id": "INC-0049",
+          "CauseCode": "deployment_config",
+          "similarity": 0.6302
+        },
+        {
+          "Id": "INC-0026",
+          "CauseCode": "stock_payment_mismatch",
+          "similarity": 0.6252
+        },
+        {
+          "Id": "INC-0023",
+          "CauseCode": "job_failure",
+          "similarity": 0.6116
+        }
+      ]
+    },
+    {
+      "Id": "DEV-39",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.6818,
+      "top5": [
+        {
+          "Id": "INC-0014",
+          "CauseCode": "missing_index",
+          "similarity": 0.6818
+        },
+        {
+          "Id": "INC-0033",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.6575
+        },
+        {
+          "Id": "INC-0045",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6523
+        },
+        {
+          "Id": "INC-0038",
+          "CauseCode": "volume_shift",
+          "similarity": 0.6247
+        },
+        {
+          "Id": "INC-0032",
+          "CauseCode": "duplicate_records",
+          "similarity": 0.6175
+        }
+      ]
+    },
+    {
+      "Id": "DEV-40",
+      "ExpectedCause": "unknown",
+      "maxSim": 0.7081,
+      "top5": [
+        {
+          "Id": "INC-0040",
+          "CauseCode": "volume_shift",
+          "similarity": 0.7081
+        },
+        {
+          "Id": "INC-0012",
+          "CauseCode": "missing_index",
+          "similarity": 0.6835
+        },
+        {
+          "Id": "INC-0025",
+          "CauseCode": "job_failure",
+          "similarity": 0.6831
+        },
+        {
+          "Id": "INC-0041",
+          "CauseCode": "external_dependency",
+          "similarity": 0.6722
+        },
+        {
+          "Id": "INC-0015",
+          "CauseCode": "missing_index",
+          "similarity": 0.6708
+        }
+      ]
+    }
+  ]
+}

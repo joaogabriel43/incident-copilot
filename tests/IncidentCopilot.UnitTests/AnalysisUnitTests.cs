@@ -70,6 +70,24 @@ public class AnalysisUnitTests
         ["DIAG-BLOCKING"]);
 
     [Fact]
+    public async Task Pipeline_returns_insufficient_evidence_when_search_returns_zero_incidents_and_no_abnormal_diags()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var emptySearch = new StubSearch([]);
+        var runner = new RecordingDiagnosticRunner();
+        var chat = new FakeChatClient()
+            .EnqueueJson("""{"diagnostics":[]}""")
+            .EnqueueJson("""{"status":"hypotheses","hypotheses":[{"causeCode":"blocking","cause":"Guess","confidence":"low","citations":["INC-0001"],"evidence":"Old"}]}""");
+
+        var pipeline = new AnalysisPipeline(emptySearch, emptySearch, runner, chat);
+        var result = await pipeline.AnalyzeAsync(new AnalysisRequest("Newsletter button looks slightly dimmer on Firefox today."), AnalysisMode.Full, ct);
+
+        Assert.Empty(result.SimilarIncidents);
+        Assert.Equal(AnalysisStatus.InsufficientEvidence, result.Status);
+        Assert.Contains("INC-0001", result.RejectedCitations);
+    }
+
+    [Fact]
     public void CitationValidator_and_pipeline_enforce_CauseDiagnosticMap_three_rules()
     {
         // Rule 1: healthy diagnostic is NOT in allowedIds, so citing it fails.

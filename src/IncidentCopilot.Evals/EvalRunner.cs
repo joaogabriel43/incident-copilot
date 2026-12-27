@@ -96,8 +96,7 @@ public static class EvalRunner
         using var chatClient = new TransportRetryChatClient(rawChatClient, maxRetries: TransportRetryChatClient.DefaultMaxRetries);
         using var embedClient = new OllamaApiClient(new Uri(ollamaUrl), embedModel);
 
-        var search = new HybridIncidentSearch(DbFactory, embedClient, defaultMode: "vector");
-        _ = minCosineSimilarity;
+        var search = new HybridIncidentSearch(DbFactory, embedClient, defaultMode: "vector", minCosineSimilarity: minCosineSimilarity);
         var runner = new DiagnosticRunner(diagReaderConn, DbFactory);
         var pipelineOpts = new AnalysisPipelineOptions(
             SearchMode: "vector",
