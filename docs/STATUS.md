@@ -14,8 +14,9 @@
 | 5 | Avaliação | Concluído | `sprint-5` | [sprint-5.txt](evidence/sprint-5.txt) |
 | 6 | API, tela e observabilidade | Concluído | `sprint-6` | [sprint-6.txt](evidence/sprint-6.txt) |
 | 7 | Fechamento | Concluído | `sprint-7` | [sprint-7.txt](evidence/sprint-7.txt) |
-| 8 | Medição e segurança | Em verificação | `sprint-8` | [sprint-8.txt](evidence/sprint-8.txt) |
+| 8 | Medição e segurança | Concluído | `sprint-8` | [sprint-8.txt](evidence/sprint-8.txt) |
+| 9 | Raciocínio do modo C | Em andamento | `v2-candidate` | [sprint-9.txt](evidence/sprint-9.txt) |
 
 ## Próximo Passo Exato
 
-Concluir `scripts/verify.ps1 -Sprint 8`, tag `sprint-8` e iniciar Sprint 9 (análise de erros da v1, +15 casos em `dev.json` e experimentos controlados do modo C).
+Sprint 9: expandir `dev.json` (+15 casos), rodar linha de base da v1 no `dev` expandido, aplicar e medir cada mudança de raciocínio uma a uma, rodar experimento de injeção 5×5 e fechar tag `v2-candidate`.
