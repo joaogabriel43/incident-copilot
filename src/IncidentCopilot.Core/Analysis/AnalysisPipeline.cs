@@ -67,6 +67,7 @@ public sealed class AnalysisPipeline(
         var droppedDiagnostics = new List<DroppedDiagnostic>();
         var inputTokens = 0;
         var outputTokens = 0;
+        using var transportScope = TransportAttemptTracker.BeginScope();
 
         // Step 2: retrieve similar incidents (Modes B and C).
         IReadOnlyList<SimilarIncidentResult> similarIncidents = [];
@@ -122,6 +123,7 @@ public sealed class AnalysisPipeline(
                     choice.Id,
                     choice.Parameters,
                     _options.DiagnosticTimeoutSeconds,
+                    analysisId,
                     cancellationToken);
                 diagSpan?.SetTag("diagnostic.status", result.Status.ToString());
                 diagSpan?.SetTag("diagnostic.row_count", result.RowCount);
@@ -163,12 +165,16 @@ public sealed class AnalysisPipeline(
         }
 
         totalSw.Stop();
+        var transportSnapshot = TransportAttemptTracker.Snapshot();
         var usage = new AnalysisUsage(
             Model: _options.ModelName,
             InputTokens: inputTokens,
             OutputTokens: outputTokens,
             EstimatedCostUsd: 0m,
-            LatencyMs: totalSw.ElapsedMilliseconds);
+            LatencyMs: totalSw.ElapsedMilliseconds,
+            TransportAttempts: transportSnapshot.Attempts,
+            TransportRetries: transportSnapshot.Retries,
+            TransportLog: transportSnapshot.Log);
 
         AnalysisResponse finalResponse;
         if (llmHypotheses is null)
@@ -185,7 +191,8 @@ public sealed class AnalysisPipeline(
                 RejectedCitations: [],
                 DroppedDiagnostics: droppedDiagnostics,
                 Usage: usage,
-                RawRankedCauseCodes: []);
+                RawRankedCauseCodes: [],
+                ModelDeclaredStatus: ModelDeclaredStatus.AiUnavailable);
         }
         else
         {
@@ -219,6 +226,9 @@ public sealed class AnalysisPipeline(
                 llmHypotheses.Status,
                 "insufficient_evidence",
                 StringComparison.OrdinalIgnoreCase);
+            var modelDeclaredStatus = explicitlyUnknown
+                ? ModelDeclaredStatus.InsufficientEvidence
+                : ModelDeclaredStatus.Hypotheses;
 
             if (explicitlyUnknown || validation.Hypotheses.Count == 0)
             {
@@ -243,7 +253,8 @@ public sealed class AnalysisPipeline(
                     RejectedCitations: validation.RejectedCitations,
                     DroppedDiagnostics: droppedDiagnostics,
                     Usage: usage,
-                    RawRankedCauseCodes: rawCauseCodes);
+                    RawRankedCauseCodes: rawCauseCodes,
+                    ModelDeclaredStatus: modelDeclaredStatus);
             }
             else
             {
@@ -258,7 +269,8 @@ public sealed class AnalysisPipeline(
                     RejectedCitations: validation.RejectedCitations,
                     DroppedDiagnostics: droppedDiagnostics,
                     Usage: usage,
-                    RawRankedCauseCodes: rawCauseCodes);
+                    RawRankedCauseCodes: rawCauseCodes,
+                    ModelDeclaredStatus: modelDeclaredStatus);
             }
         }
 

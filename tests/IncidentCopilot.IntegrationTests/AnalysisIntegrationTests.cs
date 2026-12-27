@@ -5,6 +5,7 @@ using IncidentCopilot.Core.Retrieval;
 using IncidentCopilot.Infrastructure.Persistence;
 using IncidentCopilot.Infrastructure.Retrieval;
 using IncidentCopilot.Infrastructure.Scenarios;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using Xunit;
 
@@ -98,6 +99,16 @@ public sealed class AnalysisIntegrationTests(SqlServerFixture fixture)
             Assert.NotNull(persisted);
             Assert.Equal(response.AnalysisId, persisted.AnalysisId);
             Assert.Equal(AnalysisStatus.Hypotheses, persisted.Status);
+            Assert.Equal(ModelDeclaredStatus.Hypotheses, response.ModelDeclaredStatus);
+
+            // Confirm DiagnosticRuns audit rows are linked to AnalysisId.
+            await using var verifyDb = fixture.CreateCopilotDbContext();
+            var auditRows = await verifyDb.DiagnosticRuns
+                .AsNoTracking()
+                .Where(r => r.AnalysisId == response.AnalysisId)
+                .ToListAsync(ct);
+            Assert.NotEmpty(auditRows);
+            Assert.Contains(auditRows, r => r.DiagnosticId == "DIAG-JOB-FAILURES" && r.AnalysisId == response.AnalysisId);
         }
         finally
         {

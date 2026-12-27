@@ -29,6 +29,7 @@ public class AnalysisUnitTests
             string diagnosticId,
             IReadOnlyDictionary<string, object?>? parameters,
             int? timeoutSeconds = null,
+            Guid? analysisId = null,
             CancellationToken cancellationToken = default)
         {
             ExecutedIds.Add(diagnosticId);

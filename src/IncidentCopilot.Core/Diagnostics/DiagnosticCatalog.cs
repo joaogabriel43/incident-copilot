@@ -193,7 +193,7 @@ public sealed class TableGrowthDiagnostic : IDiagnosticDefinition
     public DiagnosticMetadata Metadata { get; } = new(
         Id: "DIAG-TABLE-GROWTH",
         Title: "Abnormal Table Growth",
-        Description: "Compares earliest and latest snapshots in ops.TableSizeSnapshots to detect rapid table growth.",
+        Description: "Compares earliest and latest snapshots in ops.TableSizeSnapshots (simulated snapshot history in the BrightCart sandbox, not live sys.dm_db_partition_stats) to detect rapid table growth.",
         Parameters:
         [
             new DiagnosticParameterDefinition("lookbackDays", ParameterType.Int, false, "Days of snapshot history to inspect.", DefaultValue: 7, MinInt: 1, MaxInt: 90),

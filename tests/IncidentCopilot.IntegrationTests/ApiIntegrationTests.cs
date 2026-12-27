@@ -36,7 +36,7 @@ public sealed class ApiIntegrationTests
 
     private sealed class StubDiagnosticRunner : IDiagnosticRunner
     {
-        public Task<DiagnosticExecutionResult> RunAsync(string diagnosticId, IReadOnlyDictionary<string, object?>? parameters, int? timeoutSeconds = null, CancellationToken cancellationToken = default)
+        public Task<DiagnosticExecutionResult> RunAsync(string diagnosticId, IReadOnlyDictionary<string, object?>? parameters, int? timeoutSeconds = null, Guid? analysisId = null, CancellationToken cancellationToken = default)
             => Task.FromResult(new DiagnosticExecutionResult(
                 diagnosticId, Guid.NewGuid(), new Dictionary<string, object?>(), DiagnosticRunStatus.Ok, 10, 1, false,
                 new DiagnosticFinding(FindingSeverity.Critical, "Blocked session detected", ["Session 55 waiting"]), []));

@@ -21,6 +21,7 @@ public sealed class DiagnosticRunner(
         string diagnosticId,
         IReadOnlyDictionary<string, object?>? parameters,
         int? timeoutSeconds = null,
+        Guid? analysisId = null,
         CancellationToken cancellationToken = default)
     {
         if (!DiagnosticCatalog.TryGet(diagnosticId, out var definition))
@@ -34,6 +35,7 @@ public sealed class DiagnosticRunner(
             timeoutSeconds,
             DefaultLockTimeoutMs,
             DiagnosticCatalog.MaxDiagnosticRows,
+            analysisId,
             cancellationToken);
     }
 
@@ -43,6 +45,7 @@ public sealed class DiagnosticRunner(
         int? timeoutSeconds = null,
         int lockTimeoutMs = DefaultLockTimeoutMs,
         int maxRows = DiagnosticCatalog.MaxDiagnosticRows,
+        Guid? analysisId = null,
         CancellationToken cancellationToken = default)
     {
         var validation = DiagnosticParameters.Validate(definition.Metadata, parameters);
@@ -70,6 +73,7 @@ public sealed class DiagnosticRunner(
             auditDb.DiagnosticRuns.Add(new DiagnosticRunEntity
             {
                 Id = runId,
+                AnalysisId = analysisId,
                 DiagnosticId = definition.Metadata.Id,
                 ParametersJson = paramsJson.Length > 2000 ? paramsJson[..2000] : paramsJson,
                 Status = "Running",

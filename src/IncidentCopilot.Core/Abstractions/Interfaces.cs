@@ -17,6 +17,7 @@ public interface IDiagnosticRunner
         string diagnosticId,
         IReadOnlyDictionary<string, object?>? parameters,
         int? timeoutSeconds = null,
+        Guid? analysisId = null,
         CancellationToken cancellationToken = default);
 }
 

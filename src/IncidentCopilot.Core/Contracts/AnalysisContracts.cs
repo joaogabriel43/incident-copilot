@@ -48,7 +48,10 @@ public sealed record AnalysisUsage(
     int InputTokens,
     int OutputTokens,
     decimal EstimatedCostUsd,
-    long LatencyMs);
+    long LatencyMs,
+    int TransportAttempts = 0,
+    int TransportRetries = 0,
+    IReadOnlyList<string>? TransportLog = null);
 
 public sealed record DroppedDiagnostic(
     string RequestedId,
@@ -65,4 +68,5 @@ public sealed record AnalysisResponse(
     IReadOnlyList<string> RejectedCitations,
     IReadOnlyList<DroppedDiagnostic> DroppedDiagnostics,
     AnalysisUsage Usage,
-    IReadOnlyList<string>? RawRankedCauseCodes = null);
+    IReadOnlyList<string>? RawRankedCauseCodes = null,
+    ModelDeclaredStatus ModelDeclaredStatus = ModelDeclaredStatus.Unverifiable);
