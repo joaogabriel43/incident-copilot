@@ -78,6 +78,120 @@ public class EvaluationUnitTests
         }
     }
 
+    [Fact]
+    public void Metrics_counts_model_declared_unknown_when_draft_hypotheses_present()
+    {
+        var runs = new[]
+        {
+            new EvalCaseRun(
+                CaseId: "U-1", Repetition: 1, Scenario: "healthy", ExpectedCause: "unknown", Mode: "WithIncidents",
+                FinalStatus: AnalysisStatus.InsufficientEvidence,
+                RawRankedCauseCodes: ["other"],
+                ValidatedCauseCodes: [],
+                ValidCitations: [],
+                RejectedCitations: [],
+                ExecutedDiagnostics: [],
+                LatencyMs: 100, InputTokens: 10, OutputTokens: 10, Warning: null,
+                ModelDeclaredStatus: ModelDeclaredStatus.InsufficientEvidence)
+        };
+
+        var metrics = EvalMetricsCalculator.Compute("B_Raw", runs, usePostValidation: false);
+        Assert.Equal(1, metrics.ModelUnknownCorrect);
+        Assert.Equal(1, metrics.ModelUnknownPredicted);
+        Assert.Equal(1.0, metrics.ModelUnknownRecall);
+        Assert.Equal(1.0, metrics.ModelUnknownPrecision);
+        Assert.Equal(1, metrics.ApiUnknownCorrect);
+        Assert.Equal(1, metrics.ApiUnknownPredicted);
+        Assert.Equal(1.0, metrics.ApiUnknownRecall);
+    }
+
+    [Fact]
+    public void Metrics_never_counts_AiUnavailable_as_unknown_and_separates_with_and_without_unavailable()
+    {
+        var runs = new[]
+        {
+            new EvalCaseRun(
+                "K-1", 1, "blocking", "blocking", "Full", AnalysisStatus.Hypotheses,
+                ["blocking"], ["blocking"], ["DIAG-BLOCKING"], [], ["DIAG-BLOCKING"],
+                100, 10, 10, null, ModelDeclaredStatus.Hypotheses),
+            new EvalCaseRun(
+                "K-2", 1, "slow-queries", "slow_query", "Full", AnalysisStatus.AiUnavailable,
+                [], [], [], [], ["DIAG-SLOW-QUERIES"],
+                200, 10, 0, "transport error", ModelDeclaredStatus.AiUnavailable,
+                TransportAttempts: 2, TransportRetries: 1),
+            new EvalCaseRun(
+                "U-1", 1, "healthy", "unknown", "Full", AnalysisStatus.AiUnavailable,
+                [], [], [], [], [],
+                300, 10, 0, "timeout", ModelDeclaredStatus.AiUnavailable)
+        };
+
+        var metrics = EvalMetricsCalculator.Compute("C_Full", runs, usePostValidation: true);
+        Assert.Equal(2, metrics.AiUnavailableRuns);
+        Assert.Equal(1, metrics.AiUnavailableKnownCauseRuns);
+        Assert.Equal(1, metrics.AiUnavailableUnknownRuns);
+
+        Assert.Equal(2, metrics.KnownCauseRuns);
+        Assert.Equal(1, metrics.CompletedKnownCauseRuns);
+        Assert.Equal(1, metrics.CauseAt1Hits);
+        Assert.Equal(0.5, metrics.CauseAt1Rate, precision: 6);
+        Assert.Equal(1.0, metrics.CauseAt1RateExclUnavailable, precision: 6);
+
+        Assert.Equal(0, metrics.ModelUnknownCorrect);
+        Assert.Equal(0, metrics.ModelUnknownPredicted);
+        Assert.Equal(0, metrics.ApiUnknownCorrect);
+        Assert.Equal(0, metrics.ApiUnknownPredicted);
+        Assert.Equal(0.0, metrics.ModelUnknownRecall);
+        Assert.Null(metrics.ModelUnknownRecallExclUnavailable);
+        Assert.Equal(4, metrics.TotalTransportAttempts);
+        Assert.Equal(1, metrics.TotalTransportRetries);
+    }
+
+    [Fact]
+    public void Metrics_returns_null_valid_citation_rate_when_no_citations()
+    {
+        var runs = new[]
+        {
+            new EvalCaseRun(
+                "K-1", 1, "blocking", "blocking", "DescriptionOnly", AnalysisStatus.InsufficientEvidence,
+                ["blocking"], [], [], [], [],
+                100, 10, 10, null, ModelDeclaredStatus.Hypotheses)
+        };
+
+        var metrics = EvalMetricsCalculator.Compute("A_Raw", runs, usePostValidation: false, isApiPostValidationApplicable: false);
+        Assert.Null(metrics.ValidCitationRate);
+        Assert.False(metrics.ApiUnknownApplicable);
+        Assert.Null(metrics.ApiUnknownRecall);
+    }
+
+    [Fact]
+    public void V1_deducer_proves_hypotheses_and_ai_unavailable_and_marks_insufficient_evidence_unverifiable()
+    {
+        var hyp = new EvalCaseRun("K-1", 1, "blocking", "blocking", "Full", AnalysisStatus.Hypotheses,
+            ["blocking"], ["blocking"], ["DIAG-BLOCKING"], [], ["DIAG-BLOCKING"], 10, 1, 1, null);
+        var aiDown = new EvalCaseRun("K-2", 1, "blocking", "blocking", "Full", AnalysisStatus.AiUnavailable,
+            [], [], [], [], [], 10, 1, 0, "err");
+        var unkModeA = new EvalCaseRun("U-1", 1, "healthy", "unknown", "DescriptionOnly", AnalysisStatus.InsufficientEvidence,
+            [], [], [], [], [], 10, 1, 1, null);
+        var unkModeBDraft = new EvalCaseRun("U-2", 1, "healthy", "unknown", "WithIncidents", AnalysisStatus.InsufficientEvidence,
+            ["other"], [], [], [], [], 10, 1, 1, null);
+
+        var dHyp = V1ModelStatusDeducer.Explain(hyp);
+        Assert.True(dHyp.IsProven);
+        Assert.Equal(ModelDeclaredStatus.Hypotheses, dHyp.Status);
+
+        var dDown = V1ModelStatusDeducer.Explain(aiDown);
+        Assert.True(dDown.IsProven);
+        Assert.Equal(ModelDeclaredStatus.AiUnavailable, dDown.Status);
+
+        var dA = V1ModelStatusDeducer.Explain(unkModeA);
+        Assert.False(dA.IsProven);
+        Assert.Equal(ModelDeclaredStatus.Unverifiable, dA.Status);
+
+        var dB = V1ModelStatusDeducer.Explain(unkModeBDraft);
+        Assert.False(dB.IsProven);
+        Assert.Equal(ModelDeclaredStatus.Unverifiable, dB.Status);
+    }
+
     private static List<EvalCase> LoadEvalCases(string path)
         => System.Text.Json.JsonSerializer.Deserialize<List<EvalCase>>(
             File.ReadAllText(path),

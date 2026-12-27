@@ -4,6 +4,7 @@ using IncidentCopilot.Core.Analysis;
 using IncidentCopilot.Core.Contracts;
 using IncidentCopilot.Core.Domain;
 using IncidentCopilot.Core.Evaluation;
+using IncidentCopilot.Infrastructure.Ai;
 using IncidentCopilot.Infrastructure.Diagnostics;
 using IncidentCopilot.Infrastructure.Persistence;
 using IncidentCopilot.Infrastructure.Retrieval;
@@ -31,13 +32,18 @@ public static class EvalRunner
         string chatModel,
         string embedModel,
         int repetitions,
-        int? maxCases = null)
+        int? maxCases = null,
+        string? outputFileName = null,
+        IReadOnlySet<string>? caseIdFilter = null,
+        double? minCosineSimilarity = null)
     {
         var repoRoot = DatasetLoader.FindRepoRoot();
         var evalPath = Path.Combine(repoRoot, "data", "eval", $"{split}.json");
         var outDir = Path.Combine(repoRoot, "docs", "results", "eval");
         Directory.CreateDirectory(outDir);
-        var outPath = Path.Combine(outDir, $"{split}-run.json");
+        var outPath = string.IsNullOrWhiteSpace(outputFileName)
+            ? Path.Combine(outDir, $"{split}-run.json")
+            : (Path.IsPathRooted(outputFileName) ? outputFileName : Path.Combine(outDir, outputFileName));
 
         if (string.Equals(split, "final", StringComparison.OrdinalIgnoreCase))
         {
@@ -59,6 +65,10 @@ public static class EvalRunner
 
         var cases = JsonSerializer.Deserialize<List<EvalCase>>(await File.ReadAllTextAsync(evalPath), JsonOptions)
             ?? throw new InvalidOperationException($"Failed to read eval cases from {evalPath}.");
+        if (caseIdFilter is { Count: > 0 })
+        {
+            cases = cases.Where(c => caseIdFilter.Contains(c.Id)).ToList();
+        }
         if (maxCases.HasValue && maxCases.Value > 0)
         {
             cases = cases.Take(maxCases.Value).ToList();
@@ -82,10 +92,12 @@ public static class EvalRunner
             await HybridIncidentSearch.SeedIncidentsAsync(db, incidents, incEmbeds);
         }
 
-        using var chatClient = new OllamaApiClient(new Uri(ollamaUrl), chatModel);
+        using var rawChatClient = new OllamaNonStreamingChatClient(new Uri(ollamaUrl), chatModel);
+        using var chatClient = new TransportRetryChatClient(rawChatClient, maxRetries: TransportRetryChatClient.DefaultMaxRetries);
         using var embedClient = new OllamaApiClient(new Uri(ollamaUrl), embedModel);
 
         var search = new HybridIncidentSearch(DbFactory, embedClient, defaultMode: "vector");
+        _ = minCosineSimilarity;
         var runner = new DiagnosticRunner(diagReaderConn, DbFactory);
         var pipelineOpts = new AnalysisPipelineOptions(
             SearchMode: "vector",
@@ -142,11 +154,16 @@ public static class EvalRunner
                             LatencyMs: response.Usage.LatencyMs,
                             InputTokens: response.Usage.InputTokens,
                             OutputTokens: response.Usage.OutputTokens,
-                            Warning: response.Warning);
+                            Warning: response.Warning,
+                            ModelDeclaredStatus: response.ModelDeclaredStatus,
+                            DiagnosticDetails: response.Diagnostics.Select(d => new DiagnosticRunSummary(d.Id, d.Status, d.Finding.Severity)).ToList(),
+                            TransportAttempts: response.Usage.TransportAttempts,
+                            TransportRetries: response.Usage.TransportRetries,
+                            TransportLog: response.Usage.TransportLog);
                         allRuns.Add(run);
 
                         Console.WriteLine(
-                            $"[{evalCase.Id} r{rep} {mode}] status={run.FinalStatus} raw=[{string.Join(',', run.RawRankedCauseCodes)}] val=[{string.Join(',', run.ValidatedCauseCodes)}] expected={evalCase.ExpectedCause} {run.LatencyMs}ms");
+                            $"[{evalCase.Id} r{rep} {mode}] model={run.ModelDeclaredStatus} final={run.FinalStatus} raw=[{string.Join(',', run.RawRankedCauseCodes)}] val=[{string.Join(',', run.ValidatedCauseCodes)}] exp={evalCase.ExpectedCause} retries={run.TransportRetries} {run.LatencyMs}ms");
                     }
                 }
 
@@ -188,10 +205,10 @@ public static class EvalRunner
 
         EvalModeMetrics[] summaries =
         [
-            EvalMetricsCalculator.Compute("A_DescriptionOnly_Raw", modeARuns, usePostValidation: false),
-            EvalMetricsCalculator.Compute("B_WithIncidents_Raw", modeBRuns, usePostValidation: false),
-            EvalMetricsCalculator.Compute("C_Full_Raw", modeCRuns, usePostValidation: false),
-            EvalMetricsCalculator.Compute("C_Full_Validated", modeCRuns, usePostValidation: true)
+            EvalMetricsCalculator.Compute("A_DescriptionOnly_Raw", modeARuns, usePostValidation: false, isApiPostValidationApplicable: false),
+            EvalMetricsCalculator.Compute("B_WithIncidents_Raw", modeBRuns, usePostValidation: false, isApiPostValidationApplicable: true),
+            EvalMetricsCalculator.Compute("C_Full_Raw", modeCRuns, usePostValidation: false, isApiPostValidationApplicable: true),
+            EvalMetricsCalculator.Compute("C_Full_Validated", modeCRuns, usePostValidation: true, isApiPostValidationApplicable: true)
         ];
 
         var report = new EvalRunReport(
@@ -202,7 +219,7 @@ public static class EvalRunner
             RepetitionsPerCase: repetitions,
             StartedAtUtc: startedAt,
             CompletedAtUtc: completedAt,
-            ParametersSummary: "temperature=0, seed=42, maxOutputTokens=768, searchMode=vector, topIncidents=5, maxDiagnostics=4",
+            ParametersSummary: $"stream=false, maxTransportRetries=1, temperature=0, seed=42, maxOutputTokens=768, searchMode=vector, topIncidents=5, maxDiagnostics=4, minCosineSimilarity={minCosineSimilarity?.ToString("F3", System.Globalization.CultureInfo.InvariantCulture) ?? "none"}",
             Summaries: summaries,
             Runs: allRuns);
 
@@ -210,8 +227,11 @@ public static class EvalRunner
         Console.WriteLine($"Saved evaluation report to {outPath}");
         foreach (var s in summaries)
         {
+            var modelUnk = s.ModelUnknownRecall.HasValue ? $"{s.ModelUnknownCorrect}/{s.ExpectedUnknownRuns} ({s.ModelUnknownRecall.Value:P1})" : $"UNVERIFIABLE ({s.ModelUnknownUnverifiableRuns})";
+            var apiUnk = s.ApiUnknownApplicable && s.ApiUnknownRecall.HasValue ? $"{s.ApiUnknownCorrect}/{s.ExpectedUnknownRuns} ({s.ApiUnknownRecall.Value:P1})" : "N/A";
+            var cite = s.ValidCitationRate.HasValue ? $"{s.ValidCitationsCount}/{s.TotalHypothesesCitations} ({s.ValidCitationRate.Value:P1})" : "N/A";
             Console.WriteLine(
-                $"{s.Label,-24} cause@1={s.CauseAt1Hits}/{s.KnownCauseRuns} ({s.CauseAt1Rate:P1}) cause@3={s.CauseAt3Hits}/{s.KnownCauseRuns} ({s.CauseAt3Rate:P1}) unk={s.UnknownCorrect}/{s.ExpectedUnknownRuns} cite={s.ValidCitationsCount}/{s.TotalHypothesesCitations} p50={s.LatencyP50Ms:F0}ms p95={s.LatencyP95Ms:F0}ms");
+                $"{s.Label,-24} aiU={s.AiUnavailableRuns} c@1={s.CauseAt1Hits}/{s.KnownCauseRuns} ({s.CauseAt1Rate:P1}|excl={s.CauseAt1RateExclUnavailable:P1}) c@3={s.CauseAt3Hits}/{s.KnownCauseRuns} ({s.CauseAt3Rate:P1}) modelUnk={modelUnk} apiUnk={apiUnk} cite={cite} retries={s.TotalTransportRetries} p50={s.LatencyP50Ms:F0}ms p95={s.LatencyP95Ms:F0}ms");
         }
 
         return 0;

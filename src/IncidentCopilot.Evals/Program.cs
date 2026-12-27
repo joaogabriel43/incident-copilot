@@ -1,4 +1,6 @@
 using System.Text.Json;
+using IncidentCopilot.Core.Domain;
+using IncidentCopilot.Core.Evaluation;
 using IncidentCopilot.Core.Retrieval;
 using IncidentCopilot.Evals;
 using IncidentCopilot.Infrastructure.Retrieval;
@@ -270,9 +272,104 @@ switch (command)
             maxCases = parsedMax;
         }
 
+        string? outFile = null;
+        var outIdx = Array.FindIndex(args, a => string.Equals(a, "--out", StringComparison.OrdinalIgnoreCase));
+        if (outIdx >= 0 && outIdx + 1 < args.Length)
+        {
+            outFile = args[outIdx + 1];
+        }
+
+        HashSet<string>? caseFilter = null;
+        var casesIdx = Array.FindIndex(args, a => string.Equals(a, "--cases", StringComparison.OrdinalIgnoreCase));
+        if (casesIdx >= 0 && casesIdx + 1 < args.Length)
+        {
+            caseFilter = args[casesIdx + 1]
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        }
+
         _ = master;
         _ = copilot;
-        return await EvalRunner.RunAsync(split, shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, maxCases);
+        return await EvalRunner.RunAsync(split, shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, maxCases, outFile, caseFilter);
+    }
+    case "reprocess-v1":
+    {
+        var repoRoot = DatasetLoader.FindRepoRoot();
+        var evalDir = Path.Combine(repoRoot, "docs", "results", "eval");
+        var jsonOpts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+
+        object ProcessSplit(string splitName)
+        {
+            var path = Path.Combine(evalDir, $"{splitName}-run.json");
+            var report = JsonSerializer.Deserialize<EvalRunReport>(File.ReadAllText(path), jsonOpts)
+                ?? throw new InvalidOperationException($"Failed to parse {path}.");
+
+            var a = report.Runs.Where(r => r.Mode == nameof(IncidentCopilot.Core.Analysis.AnalysisMode.DescriptionOnly)).ToList();
+            var b = report.Runs.Where(r => r.Mode == nameof(IncidentCopilot.Core.Analysis.AnalysisMode.WithIncidents)).ToList();
+            var c = report.Runs.Where(r => r.Mode == nameof(IncidentCopilot.Core.Analysis.AnalysisMode.Full)).ToList();
+
+            var summaries = new[]
+            {
+                EvalMetricsCalculator.Compute("A_DescriptionOnly_Raw", a, usePostValidation: false, isApiPostValidationApplicable: false),
+                EvalMetricsCalculator.Compute("B_WithIncidents_Raw", b, usePostValidation: false, isApiPostValidationApplicable: true),
+                EvalMetricsCalculator.Compute("C_Full_Raw", c, usePostValidation: false, isApiPostValidationApplicable: true),
+                EvalMetricsCalculator.Compute("C_Full_Validated", c, usePostValidation: true, isApiPostValidationApplicable: true)
+            };
+
+            var deductions = report.Runs.Select(r =>
+            {
+                var d = V1ModelStatusDeducer.Explain(r);
+                return new
+                {
+                    r.CaseId,
+                    r.Repetition,
+                    r.Mode,
+                    r.ExpectedCause,
+                    finalStatus = r.FinalStatus.ToString(),
+                    rawCauseCount = r.RawRankedCauseCodes.Count,
+                    rejectedCitationCount = r.RejectedCitations.Count,
+                    deducedModelStatus = d.Status.ToString(),
+                    isProven = d.IsProven,
+                    basis = d.Basis
+                };
+            }).ToList();
+
+            var deductionCounts = deductions
+                .GroupBy(d => new { d.Mode, d.deducedModelStatus, d.isProven })
+                .OrderBy(g => g.Key.Mode)
+                .ThenBy(g => g.Key.deducedModelStatus)
+                .Select(g => new { g.Key.Mode, g.Key.deducedModelStatus, g.Key.isProven, count = g.Count() })
+                .ToList();
+
+            return new
+            {
+                split = splitName,
+                sourceFile = $"docs/results/eval/{splitName}-run.json",
+                report.Model,
+                report.ModelDigest,
+                report.OllamaVersion,
+                report.RepetitionsPerCase,
+                report.StartedAtUtc,
+                report.CompletedAtUtc,
+                summaries,
+                deductionCounts,
+                unverifiableRuns = deductions.Where(d => !d.isProven).ToList()
+            };
+        }
+
+        var output = new
+        {
+            generatedAtUtc = DateTimeOffset.UtcNow,
+            note = "Reprocessed from immutable v1 JSON files without calling any LLM. V1 did not persist raw model status; see deductionCounts and unverifiableRuns.",
+            dev = ProcessSplit("dev"),
+            final = ProcessSplit("final")
+        };
+
+        var outPath = Path.Combine(evalDir, "v1-reprocessed.json");
+        DatasetLoader.SaveJson(outPath, output);
+        Console.WriteLine($"Wrote {outPath}");
+        Console.WriteLine(JsonSerializer.Serialize(output, new JsonSerializerOptions { WriteIndented = true }));
+        return 0;
     }
     default:
         Console.WriteLine($"Unknown command '{command}'.");
