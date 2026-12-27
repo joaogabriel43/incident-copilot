@@ -181,6 +181,12 @@ public static class EvalRunner
                     await scenarios.Get(evalCase.Scenario).EnableAsync(shopAdminConn);
                 }
 
+                if (!string.Equals(evalCase.Scenario, "slow-queries", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Clear setup DML and prior self-queries so only real slow-query workload triggers DIAG-SLOW-QUERIES.
+                    await scenarios.Get("slow-queries").DisableAsync(shopAdminConn);
+                }
+
                 // Isolation gate 2: ONLY the expected diagnostic for this scenario may alarm.
                 var (matchesExpected, postViolations) = await ScenarioManager.VerifyOnlyExpectedDiagnosticAlarmsAsync(runner, evalCase.Scenario);
                 if (!matchesExpected)
@@ -191,6 +197,10 @@ public static class EvalRunner
 
                 for (var rep = 1; rep <= repetitions; rep++)
                 {
+                    if (!string.Equals(evalCase.Scenario, "slow-queries", StringComparison.OrdinalIgnoreCase))
+                    {
+                        await scenarios.Get("slow-queries").DisableAsync(shopAdminConn);
+                    }
                     foreach (var mode in new[] { AnalysisMode.DescriptionOnly, AnalysisMode.WithIncidents, AnalysisMode.Full })
                     {
                         var response = await pipeline.AnalyzeAsync(new AnalysisRequest(evalCase.Description), mode);

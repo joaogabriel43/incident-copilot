@@ -449,6 +449,10 @@ public sealed class VolumeShiftScenario : IShopScenario
         await using var cmd = new SqlCommand(sql, conn) { CommandTimeout = 60 };
         cmd.Parameters.AddWithValue("@now", now);
         await cmd.ExecuteNonQueryAsync(cancellationToken);
+
+        // Prevent scenario setup DML from polluting Query Store (DIAG-SLOW-QUERIES).
+        await using var clearQs = new SqlCommand("ALTER DATABASE [ShopDb] SET QUERY_STORE CLEAR;", conn) { CommandTimeout = 30 };
+        await clearQs.ExecuteNonQueryAsync(cancellationToken);
     }
 
     public async Task DisableAsync(string shopConnectionString, CancellationToken cancellationToken = default)
