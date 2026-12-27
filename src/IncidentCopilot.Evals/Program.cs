@@ -299,9 +299,16 @@ switch (command)
             minSim = parsedSim;
         }
 
+        string? resumePartial = null;
+        var resumeIdx = Array.FindIndex(args, a => string.Equals(a, "--resume-partial", StringComparison.OrdinalIgnoreCase));
+        if (resumeIdx >= 0 && resumeIdx + 1 < args.Length)
+        {
+            resumePartial = args[resumeIdx + 1];
+        }
+
         _ = master;
         _ = copilot;
-        return await EvalRunner.RunAsync(split, shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, maxCases, outFile, caseFilter, minSim);
+        return await EvalRunner.RunAsync(split, shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, maxCases, outFile, caseFilter, minSim, resumePartial);
     }
     case "reprocess-v1":
     {

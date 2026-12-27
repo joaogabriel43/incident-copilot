@@ -35,12 +35,21 @@ public static class EvalRunner
         int? maxCases = null,
         string? outputFileName = null,
         IReadOnlySet<string>? caseIdFilter = null,
-        double? minCosineSimilarity = null)
+        double? minCosineSimilarity = null,
+        string? resumePartialPath = null)
     {
         var repoRoot = DatasetLoader.FindRepoRoot();
         var evalPath = Path.Combine(repoRoot, "data", "eval", $"{split}.json");
         var outDir = Path.Combine(repoRoot, "docs", "results", "eval");
         Directory.CreateDirectory(outDir);
+
+        if (!string.IsNullOrWhiteSpace(resumePartialPath)
+            && (string.Equals(split, "final", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(split, "final-v2", StringComparison.OrdinalIgnoreCase)))
+        {
+            Console.Error.WriteLine($"ABORT: --resume-partial is forbidden on frozen split '{split}'.");
+            return 1;
+        }
         var outPath = string.Equals(split, "final-v2", StringComparison.OrdinalIgnoreCase)
             ? Path.Combine(outDir, "final-v2-run.json")
             : string.Equals(split, "final", StringComparison.OrdinalIgnoreCase)
@@ -112,9 +121,40 @@ public static class EvalRunner
 
         var startedAt = DateTimeOffset.UtcNow;
         var allRuns = new List<EvalCaseRun>();
+        var completedCaseIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        if (!string.IsNullOrWhiteSpace(resumePartialPath))
+        {
+            var resolvedResume = Path.IsPathRooted(resumePartialPath)
+                ? resumePartialPath
+                : Path.Combine(repoRoot, resumePartialPath);
+            if (File.Exists(resolvedResume))
+            {
+                using var doc = JsonDocument.Parse(await File.ReadAllTextAsync(resolvedResume));
+                if (doc.RootElement.TryGetProperty("runs", out var runsEl))
+                {
+                    var loaded = JsonSerializer.Deserialize<List<EvalCaseRun>>(runsEl.GetRawText(), JsonOptions) ?? [];
+                    var expectedPerCase = repetitions * 3;
+                    foreach (var grp in loaded.GroupBy(r => r.CaseId, StringComparer.OrdinalIgnoreCase))
+                    {
+                        if (grp.Count() == expectedPerCase)
+                        {
+                            allRuns.AddRange(grp);
+                            completedCaseIds.Add(grp.Key);
+                        }
+                    }
+                    Console.WriteLine($"Resumed {completedCaseIds.Count} completed case(s) ({allRuns.Count} runs) from '{resolvedResume}'.");
+                }
+            }
+        }
 
         foreach (var evalCase in cases)
         {
+            if (completedCaseIds.Contains(evalCase.Id))
+            {
+                continue;
+            }
+
             await scenarios.ResetToHealthyAsync(shopAdminConn);
 
             // Isolation gate 1: ALL 8 diagnostics MUST be healthy BEFORE enabling any scenario.
