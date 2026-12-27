@@ -41,25 +41,23 @@ public static class EvalRunner
         var evalPath = Path.Combine(repoRoot, "data", "eval", $"{split}.json");
         var outDir = Path.Combine(repoRoot, "docs", "results", "eval");
         Directory.CreateDirectory(outDir);
-        var outPath = string.IsNullOrWhiteSpace(outputFileName)
-            ? Path.Combine(outDir, $"{split}-run.json")
-            : (Path.IsPathRooted(outputFileName) ? outputFileName : Path.Combine(outDir, outputFileName));
+        var outPath = string.Equals(split, "final-v2", StringComparison.OrdinalIgnoreCase)
+            ? Path.Combine(outDir, "final-v2-run.json")
+            : string.Equals(split, "final", StringComparison.OrdinalIgnoreCase)
+                ? Path.Combine(outDir, "final-run.json")
+                : (string.IsNullOrWhiteSpace(outputFileName)
+                    ? Path.Combine(outDir, $"{split}-run.json")
+                    : (Path.IsPathRooted(outputFileName) ? outputFileName : Path.Combine(outDir, outputFileName)));
 
-        if (string.Equals(split, "final", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(split, "final", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(split, "final-v2", StringComparison.OrdinalIgnoreCase))
         {
-            var shaPath = Path.Combine(repoRoot, "data", "eval", "final.sha256");
-            var expected = (await File.ReadAllTextAsync(shaPath)).Trim().ToLowerInvariant();
-            var actual = Convert.ToHexString(SHA256.HashData(await File.ReadAllBytesAsync(evalPath))).ToLowerInvariant();
-            if (!string.Equals(expected, actual, StringComparison.Ordinal))
+            var shaPath = Path.Combine(repoRoot, "data", "eval", $"{split}.sha256");
+            var (guardExit, guardErr) = FinalV2Guard.ValidateAndEnsureNotRun(evalPath, shaPath, outPath);
+            if (guardExit != 0)
             {
-                Console.Error.WriteLine($"ABORT: final.json SHA-256 mismatch! Expected {expected}, got {actual}.");
-                return 2;
-            }
-
-            if (File.Exists(outPath))
-            {
-                Console.Error.WriteLine($"ABORT: '{outPath}' already exists. Final evaluation must run only once.");
-                return 3;
+                Console.Error.WriteLine(guardErr);
+                return guardExit;
             }
         }
 
@@ -108,7 +106,7 @@ public static class EvalRunner
             ModelName: chatModel,
             Temperature: 0f,
             Seed: 42,
-            MaxOutputTokens: 768);
+            MaxOutputTokens: 2048);
         var pipeline = new AnalysisPipeline(search, search, runner, chatClient, analysisStore: null, options: pipelineOpts);
         var scenarios = new ScenarioManager();
 
@@ -118,6 +116,14 @@ public static class EvalRunner
         foreach (var evalCase in cases)
         {
             await scenarios.ResetToHealthyAsync(shopAdminConn);
+
+            // Isolation gate 1: ALL 8 diagnostics MUST be healthy BEFORE enabling any scenario.
+            var (preHealthy, preAlarms) = await ScenarioManager.VerifyAllDiagnosticsHealthyAsync(runner);
+            if (!preHealthy)
+            {
+                Console.Error.WriteLine($"ABORT (pre-case isolation failure before {evalCase.Id}): {string.Join(" | ", preAlarms)}");
+                return 4;
+            }
 
             IAsyncDisposable? blockingHandle = null;
             try
@@ -130,6 +136,14 @@ public static class EvalRunner
                 else if (!string.Equals(evalCase.Scenario, "healthy", StringComparison.OrdinalIgnoreCase))
                 {
                     await scenarios.Get(evalCase.Scenario).EnableAsync(shopAdminConn);
+                }
+
+                // Isolation gate 2: ONLY the expected diagnostic for this scenario may alarm.
+                var (matchesExpected, postViolations) = await ScenarioManager.VerifyOnlyExpectedDiagnosticAlarmsAsync(runner, evalCase.Scenario);
+                if (!matchesExpected)
+                {
+                    Console.Error.WriteLine($"ABORT (post-scenario isolation failure on {evalCase.Id}/{evalCase.Scenario}): {string.Join(" | ", postViolations)}");
+                    return 5;
                 }
 
                 for (var rep = 1; rep <= repetitions; rep++)
@@ -158,11 +172,13 @@ public static class EvalRunner
                             DiagnosticDetails: response.Diagnostics.Select(d => new DiagnosticRunSummary(d.Id, d.Status, d.Finding.Severity)).ToList(),
                             TransportAttempts: response.Usage.TransportAttempts,
                             TransportRetries: response.Usage.TransportRetries,
-                            TransportLog: response.Usage.TransportLog);
+                            TransportLog: response.Usage.TransportLog,
+                            Group: evalCase.Group,
+                            OutputTokenLimitHit: response.Usage.OutputTokenLimitHit);
                         allRuns.Add(run);
 
                         Console.WriteLine(
-                            $"[{evalCase.Id} r{rep} {mode}] model={run.ModelDeclaredStatus} final={run.FinalStatus} raw=[{string.Join(',', run.RawRankedCauseCodes)}] val=[{string.Join(',', run.ValidatedCauseCodes)}] exp={evalCase.ExpectedCause} retries={run.TransportRetries} {run.LatencyMs}ms");
+                            $"[{evalCase.Id} ({evalCase.Group}) r{rep} {mode}] model={run.ModelDeclaredStatus} final={run.FinalStatus} raw=[{string.Join(',', run.RawRankedCauseCodes)}] val=[{string.Join(',', run.ValidatedCauseCodes)}] exp={evalCase.ExpectedCause} tokLim={run.OutputTokenLimitHit} retries={run.TransportRetries} {run.LatencyMs}ms");
                     }
                 }
 
@@ -210,6 +226,15 @@ public static class EvalRunner
             EvalMetricsCalculator.Compute("C_Full_Validated", modeCRuns, usePostValidation: true, isApiPostValidationApplicable: true)
         ];
 
+        ModeMajorityReport[] majorityReports =
+        [
+            MajorityMetricsCalculator.ComputeMode("A_DescriptionOnly_Raw", modeARuns, usePostValidation: false, isApiPostValidationApplicable: false),
+            MajorityMetricsCalculator.ComputeMode("B_WithIncidents_Raw", modeBRuns, usePostValidation: false, isApiPostValidationApplicable: true),
+            MajorityMetricsCalculator.ComputeMode("C_Full_Raw", modeCRuns, usePostValidation: false, isApiPostValidationApplicable: true),
+            MajorityMetricsCalculator.ComputeMode("C_Full_Validated", modeCRuns, usePostValidation: true, isApiPostValidationApplicable: true)
+        ];
+        var paired = MajorityMetricsCalculator.CompareBvsC(majorityReports[1], majorityReports[3]);
+
         var report = new EvalRunReport(
             Split: split,
             Model: chatModel,
@@ -218,9 +243,11 @@ public static class EvalRunner
             RepetitionsPerCase: repetitions,
             StartedAtUtc: startedAt,
             CompletedAtUtc: completedAt,
-            ParametersSummary: $"stream=false, maxTransportRetries=1, temperature=0, seed=42, maxOutputTokens=768, searchMode=vector, topIncidents=5, maxDiagnostics=4, minCosineSimilarity={minCosineSimilarity?.ToString("F3", System.Globalization.CultureInfo.InvariantCulture) ?? "none"}",
+            ParametersSummary: $"stream=false, maxTransportRetries=1, temperature=0, seed=42, maxOutputTokens=2048, searchMode=vector, topIncidents=5, maxDiagnostics=4, minCosineSimilarity={minCosineSimilarity?.ToString("F3", System.Globalization.CultureInfo.InvariantCulture) ?? "none"}, isolationVerified=true",
             Summaries: summaries,
-            Runs: allRuns);
+            Runs: allRuns,
+            MajoritySummaries: majorityReports,
+            PairedBvsC: paired);
 
         DatasetLoader.SaveJson(outPath, report);
         Console.WriteLine($"Saved evaluation report to {outPath}");
@@ -230,7 +257,22 @@ public static class EvalRunner
             var apiUnk = s.ApiUnknownApplicable && s.ApiUnknownRecall.HasValue ? $"{s.ApiUnknownCorrect}/{s.ExpectedUnknownRuns} ({s.ApiUnknownRecall.Value:P1})" : "N/A";
             var cite = s.ValidCitationRate.HasValue ? $"{s.ValidCitationsCount}/{s.TotalHypothesesCitations} ({s.ValidCitationRate.Value:P1})" : "N/A";
             Console.WriteLine(
-                $"{s.Label,-24} aiU={s.AiUnavailableRuns} c@1={s.CauseAt1Hits}/{s.KnownCauseRuns} ({s.CauseAt1Rate:P1}|excl={s.CauseAt1RateExclUnavailable:P1}) c@3={s.CauseAt3Hits}/{s.KnownCauseRuns} ({s.CauseAt3Rate:P1}) modelUnk={modelUnk} apiUnk={apiUnk} cite={cite} retries={s.TotalTransportRetries} p50={s.LatencyP50Ms:F0}ms p95={s.LatencyP95Ms:F0}ms");
+                $"{s.Label,-24} aiU={s.AiUnavailableRuns} c@1={s.CauseAt1Hits}/{s.KnownCauseRuns} ({s.CauseAt1Rate:P1}|excl={s.CauseAt1RateExclUnavailable:P1}) c@3={s.CauseAt3Hits}/{s.KnownCauseRuns} ({s.CauseAt3Rate:P1}) modelUnk={modelUnk} apiUnk={apiUnk} cite={cite} tokLim={s.OutputTokenLimitHits} retries={s.TotalTransportRetries} p50={s.LatencyP50Ms:F0}ms p95={s.LatencyP95Ms:F0}ms");
+        }
+        Console.WriteLine("--- Majority per case ---");
+        foreach (var m in majorityReports)
+        {
+            var o = m.Overall;
+            Console.WriteLine($"  {m.Label,-24} total={o.TotalScoreHits}/{o.CaseCount} ({o.TotalScoreRate:P1}) c@1={o.CauseAt1Hits}/{o.KnownCases} c@3={o.CauseAt3Hits}/{o.KnownCases} mUnk={o.ModelUnknownHits}/{o.UnknownCases} aUnk={o.ApiUnknownHits}/{o.UnknownCases} aiU={o.MajorityAiUnavailableCases}");
+            foreach (var g in m.ByGroup)
+            {
+                Console.WriteLine($"    [{g.Group}] total={g.TotalScoreHits}/{g.CaseCount} c@1={g.CauseAt1Hits}/{g.KnownCases} mUnk={g.ModelUnknownHits}/{g.UnknownCases} aUnk={g.ApiUnknownHits}/{g.UnknownCases}");
+            }
+        }
+        Console.WriteLine("--- Paired B vs C (Validated) ---");
+        foreach (var p in paired)
+        {
+            Console.WriteLine($"  {p.Scope,-28} n={p.CaseCount} both={p.BothCorrect} onlyB={p.OnlyBCorrect} onlyC={p.OnlyCCorrect} neither={p.BothWrong} net(C-B)={p.NetCMinusB:+0;-0;0} mcnemar_p={p.McNemarExactPValue:F4}");
         }
 
         return 0;
@@ -286,7 +328,7 @@ public static class EvalRunner
             ModelName: chatModel,
             Temperature: 0f,
             Seed: 42,
-            MaxOutputTokens: 768);
+            MaxOutputTokens: 2048);
         var pipeline = new AnalysisPipeline(search, search, runner, chatClient, analysisStore: null, options: pipelineOpts);
         var scenarios = new ScenarioManager();
         var jobScenario = new JobFailureScenario();

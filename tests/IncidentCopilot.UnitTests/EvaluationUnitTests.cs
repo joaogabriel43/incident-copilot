@@ -201,6 +201,93 @@ public class EvaluationUnitTests
         Assert.Equal(ModelDeclaredStatus.Unverifiable, dB.Status);
     }
 
+    [Fact]
+    public void MajorityMetricsCalculator_computes_majority_groups_and_paired_McNemar()
+    {
+        EvalCaseRun MakeRun(string caseId, string group, string expected, string mode, int rep, AnalysisStatus status, string[] raw, string[] val, ModelDeclaredStatus modelStatus)
+            => new(caseId, rep, "blocking", expected, mode, status, raw, val, val.Length > 0 ? ["DIAG-BLOCKING"] : [], [], ["DIAG-BLOCKING"], 100, 10, 10, null, modelStatus, Group: group);
+
+        // Case K1 (grpA): B hits 2/3 (majority HIT), C hits 1/3 (majority MISS)
+        // Case K2 (grpA): B hits 1/3 (MISS), C hits 3/3 (HIT)
+        // Case U1 (grpB): B abstains 3/3 (HIT), C abstains 3/3 (HIT)
+        // Case U2 (grpB): B abstains 0/3 (MISS), C abstains 2/3 (HIT)
+        var bRuns = new[]
+        {
+            MakeRun("K1", "grpA", "blocking", "WithIncidents", 1, AnalysisStatus.Hypotheses, ["blocking"], ["blocking"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K1", "grpA", "blocking", "WithIncidents", 2, AnalysisStatus.Hypotheses, ["blocking"], ["blocking"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K1", "grpA", "blocking", "WithIncidents", 3, AnalysisStatus.Hypotheses, ["slow_query"], ["slow_query"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K2", "grpA", "slow_query", "WithIncidents", 1, AnalysisStatus.Hypotheses, ["slow_query"], ["slow_query"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K2", "grpA", "slow_query", "WithIncidents", 2, AnalysisStatus.Hypotheses, ["blocking"], ["blocking"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K2", "grpA", "slow_query", "WithIncidents", 3, AnalysisStatus.Hypotheses, ["blocking"], ["blocking"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("U1", "grpB", "unknown", "WithIncidents", 1, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U1", "grpB", "unknown", "WithIncidents", 2, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U1", "grpB", "unknown", "WithIncidents", 3, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U2", "grpB", "unknown", "WithIncidents", 1, AnalysisStatus.Hypotheses, ["other"], ["other"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("U2", "grpB", "unknown", "WithIncidents", 2, AnalysisStatus.Hypotheses, ["other"], ["other"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("U2", "grpB", "unknown", "WithIncidents", 3, AnalysisStatus.Hypotheses, ["other"], ["other"], ModelDeclaredStatus.Hypotheses)
+        };
+        var cRuns = new[]
+        {
+            MakeRun("K1", "grpA", "blocking", "Full", 1, AnalysisStatus.Hypotheses, ["blocking"], ["blocking"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K1", "grpA", "blocking", "Full", 2, AnalysisStatus.Hypotheses, ["slow_query"], ["slow_query"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K1", "grpA", "blocking", "Full", 3, AnalysisStatus.Hypotheses, ["slow_query"], ["slow_query"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K2", "grpA", "slow_query", "Full", 1, AnalysisStatus.Hypotheses, ["slow_query"], ["slow_query"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K2", "grpA", "slow_query", "Full", 2, AnalysisStatus.Hypotheses, ["slow_query"], ["slow_query"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("K2", "grpA", "slow_query", "Full", 3, AnalysisStatus.Hypotheses, ["slow_query"], ["slow_query"], ModelDeclaredStatus.Hypotheses),
+            MakeRun("U1", "grpB", "unknown", "Full", 1, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U1", "grpB", "unknown", "Full", 2, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U1", "grpB", "unknown", "Full", 3, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U2", "grpB", "unknown", "Full", 1, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U2", "grpB", "unknown", "Full", 2, AnalysisStatus.InsufficientEvidence, [], [], ModelDeclaredStatus.InsufficientEvidence),
+            MakeRun("U2", "grpB", "unknown", "Full", 3, AnalysisStatus.Hypotheses, ["other"], ["other"], ModelDeclaredStatus.Hypotheses)
+        };
+
+        var repB = MajorityMetricsCalculator.ComputeMode("B", bRuns, usePostValidation: false);
+        var repC = MajorityMetricsCalculator.ComputeMode("C", cRuns, usePostValidation: true);
+
+        Assert.Equal(2, repB.Overall.TotalScoreHits);
+        Assert.Equal(3, repC.Overall.TotalScoreHits);
+        Assert.Equal(2, repB.ByGroup.Count);
+
+        var pairedAll = MajorityMetricsCalculator.CompareBvsC(repB, repC).Single(p => p.Scope == "all_cases_api");
+        Assert.Equal(1, pairedAll.BothCorrect);
+        Assert.Equal(1, pairedAll.OnlyBCorrect);
+        Assert.Equal(2, pairedAll.OnlyCCorrect);
+        Assert.Equal(0, pairedAll.BothWrong);
+        Assert.Equal(1, pairedAll.NetCMinusB);
+        Assert.Equal(1.0, pairedAll.McNemarExactPValue, precision: 6);
+    }
+
+    [Fact]
+    public void FinalV2Guard_rejects_sha_mismatch_and_existing_output_file()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), $"ic-guard-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            var evalFile = Path.Combine(tempDir, "final-v2.json");
+            var shaFile = Path.Combine(tempDir, "final-v2.sha256");
+            var outFile = Path.Combine(tempDir, "final-v2-run.json");
+            File.WriteAllText(evalFile, "[]");
+            File.WriteAllText(shaFile, "deadbeef");
+
+            var (badShaCode, _) = FinalV2Guard.ValidateAndEnsureNotRun(evalFile, shaFile, outFile);
+            Assert.Equal(FinalV2Guard.ExitShaMismatch, badShaCode);
+
+            var realSha = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(evalFile))).ToLowerInvariant();
+            File.WriteAllText(shaFile, realSha);
+            Assert.Equal(0, FinalV2Guard.ValidateAndEnsureNotRun(evalFile, shaFile, outFile).ExitCode);
+
+            File.WriteAllText(outFile, "{}");
+            var (rerunCode, _) = FinalV2Guard.ValidateAndEnsureNotRun(evalFile, shaFile, outFile);
+            Assert.Equal(FinalV2Guard.ExitAlreadyRun, rerunCode);
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
     private static List<EvalCase> LoadEvalCases(string path)
         => System.Text.Json.JsonSerializer.Deserialize<List<EvalCase>>(
             File.ReadAllText(path),

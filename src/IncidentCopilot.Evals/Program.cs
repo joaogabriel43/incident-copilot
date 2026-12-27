@@ -235,9 +235,9 @@ switch (command)
     }
     case "eval":
     {
-        if (args.Length < 2 || args[1].ToLowerInvariant() is not ("dev" or "final"))
+        if (args.Length < 2 || args[1].ToLowerInvariant() is not ("dev" or "final" or "final-v2"))
         {
-            Console.WriteLine("Usage: IncidentCopilot.Evals eval <dev|final> [--reps N] [--max-cases N] [--model name]");
+            Console.WriteLine("Usage: IncidentCopilot.Evals eval <dev|final|final-v2> [--reps N] [--max-cases N] [--model name] [--min-sim X] [--out file]");
             return 1;
         }
 
@@ -258,7 +258,7 @@ switch (command)
             chatModel = args[modelIdx + 1];
         }
 
-        var reps = split == "dev" ? 3 : 1;
+        var reps = split is "dev" or "final-v2" ? 3 : 1;
         var repsIdx = Array.FindIndex(args, a => string.Equals(a, "--reps", StringComparison.OrdinalIgnoreCase));
         if (repsIdx >= 0 && repsIdx + 1 < args.Length && int.TryParse(args[repsIdx + 1], out var parsedReps))
         {
