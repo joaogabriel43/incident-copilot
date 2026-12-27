@@ -485,6 +485,85 @@ switch (command)
         Console.WriteLine(md);
         return 0;
     }
+    case "verify-dev-groups":
+    {
+        var repoRoot = DatasetLoader.FindRepoRoot();
+        var ollamaUrl = Environment.GetEnvironmentVariable("OLLAMA_URL") ?? "http://127.0.0.1:11434/";
+        var embedModel = Environment.GetEnvironmentVariable("OLLAMA_EMBED_MODEL") ?? "nomic-embed-text";
+        var cutoff = 0.70;
+
+        var devPath = Path.Combine(repoRoot, "data", "eval", "dev.json");
+        var devCases = JsonSerializer.Deserialize<List<EvalCase>>(File.ReadAllText(devPath), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidOperationException("Failed to load dev.json.");
+        var incidents = DatasetLoader.LoadIncidents(repoRoot);
+        var incEmbeds = DatasetLoader.LoadIncidentEmbeddings(repoRoot);
+        var incVecById = incEmbeds.Items.ToDictionary(i => i.Id, i => i.Vector, StringComparer.Ordinal);
+
+        using var embedClient = new OllamaApiClient(new Uri(ollamaUrl), embedModel);
+        IEmbeddingGenerator<string, Embedding<float>> generator = embedClient;
+        var generated = await generator.GenerateAsync(devCases.Select(c => HybridIncidentSearch.QueryPrefix + c.Description).ToList());
+
+        var failures = new List<string>();
+        var items = new List<object>();
+
+        for (var i = 0; i < devCases.Count; i++)
+        {
+            var c = devCases[i];
+            var vec = generated[i].Vector.ToArray();
+            var top1 = incidents
+                .Select(inc => (inc.Id, inc.CauseCode, Similarity: 1.0 - RetrievalMetrics.CosineDistance(incVecById[inc.Id], vec)))
+                .OrderByDescending(x => x.Similarity)
+                .ThenBy(x => x.Id, StringComparer.Ordinal)
+                .First();
+
+            var pass = true;
+            string? reason = null;
+            if (string.Equals(c.Group, "no_similar_incident_known", StringComparison.OrdinalIgnoreCase) && top1.Similarity >= cutoff)
+            {
+                pass = false;
+                reason = $"Expected maxSim < {cutoff:F2}, got {top1.Similarity:F4} ({top1.Id}/{top1.CauseCode})";
+                failures.Add($"{c.Id}: {reason}");
+            }
+            else if (string.Equals(c.Group, "misleading_similar_incident", StringComparison.OrdinalIgnoreCase)
+                && (top1.Similarity < cutoff || string.Equals(top1.CauseCode, c.ExpectedCause, StringComparison.OrdinalIgnoreCase)))
+            {
+                pass = false;
+                reason = $"Expected top1.Sim >= {cutoff:F2} AND top1.CauseCode != '{c.ExpectedCause}', got {top1.Similarity:F4} ({top1.Id}/{top1.CauseCode})";
+                failures.Add($"{c.Id}: {reason}");
+            }
+
+            items.Add(new
+            {
+                c.Id,
+                c.Group,
+                c.Scenario,
+                c.ExpectedCause,
+                top1Id = top1.Id,
+                top1CauseCode = top1.CauseCode,
+                top1Similarity = Math.Round(top1.Similarity, 4),
+                pass,
+                reason
+            });
+
+            if (c.Group is "no_similar_incident_known" or "misleading_similar_incident" or "unknown_with_unrelated_anomaly")
+            {
+                Console.WriteLine($"{c.Id} [{c.Group,-30}] exp={c.ExpectedCause,-22} top1={top1.Id}({top1.CauseCode}) sim={top1.Similarity:F4} {(pass ? "PASS" : "FAIL: " + reason)}");
+            }
+        }
+
+        var outPath = Path.Combine(repoRoot, "docs", "results", "dev-groups-verification.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
+        DatasetLoader.SaveJson(outPath, new { generatedAtUtc = DateTimeOffset.UtcNow, embedModel, cutoff, failureCount = failures.Count, items });
+
+        if (failures.Count > 0)
+        {
+            Console.Error.WriteLine($"FAIL: {failures.Count} group constraint violation(s).");
+            return 1;
+        }
+
+        Console.WriteLine("PASS: all targeted dev group similarity constraints satisfied.");
+        return 0;
+    }
     case "injection-bench":
     {
         var (_, shop, _) = BuildConnectionStrings();

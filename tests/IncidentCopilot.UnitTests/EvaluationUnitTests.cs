@@ -37,10 +37,15 @@ public class EvaluationUnitTests
         var dev = LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "dev.json"));
         var final = LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "final.json"));
 
-        Assert.Equal(40, dev.Count);
+        Assert.Equal(60, dev.Count);
         Assert.Equal(15, final.Count);
-        Assert.Equal(15, dev.Count(c => c.ExpectedCause == "unknown"));
+        Assert.Equal(21, dev.Count(c => c.ExpectedCause == "unknown"));
         Assert.Equal(3, final.Count(c => c.ExpectedCause == "unknown"));
+        Assert.Equal(25, dev.Count(c => c.Group == "standard_known"));
+        Assert.Equal(15, dev.Count(c => c.Group == "standard_unknown"));
+        Assert.Equal(8, dev.Count(c => c.Group == "no_similar_incident_known"));
+        Assert.Equal(6, dev.Count(c => c.Group == "misleading_similar_incident"));
+        Assert.Equal(6, dev.Count(c => c.Group == "unknown_with_unrelated_anomaly"));
 
         var validScenarios = new ScenarioManager().All.Select(s => s.Name).Append("healthy").ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var c in dev.Concat(final))
