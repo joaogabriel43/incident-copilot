@@ -37,9 +37,9 @@ public class EvaluationUnitTests
         var dev = LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "dev.json"));
         var final = LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "final.json"));
 
-        Assert.Equal(25, dev.Count);
+        Assert.Equal(40, dev.Count);
         Assert.Equal(15, final.Count);
-        Assert.Equal(5, dev.Count(c => c.ExpectedCause == "unknown"));
+        Assert.Equal(15, dev.Count(c => c.ExpectedCause == "unknown"));
         Assert.Equal(3, final.Count(c => c.ExpectedCause == "unknown"));
 
         var validScenarios = new ScenarioManager().All.Select(s => s.Name).Append("healthy").ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -63,9 +63,18 @@ public class EvaluationUnitTests
     {
         var repoRoot = DatasetLoader.FindRepoRoot();
         var incidents = DatasetLoader.LoadIncidents(repoRoot);
-        var evalCases = LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "dev.json"))
-            .Concat(LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "final.json")))
-            .ToList();
+        var devCases = LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "dev.json"));
+        var finalCases = LoadEvalCases(Path.Combine(repoRoot, "data", "eval", "final.json"));
+        var evalCases = devCases.Concat(finalCases).ToList();
+
+        foreach (var devCase in devCases)
+        {
+            foreach (var finalCase in finalCases)
+            {
+                var sharedDf = TextOverlap.SharedShingles(devCase.Description, finalCase.Description, 6);
+                Assert.True(sharedDf.Count == 0, $"Dev case {devCase.Id} shares 6-word shingle(s) with {finalCase.Id}: {string.Join(" | ", sharedDf)}");
+            }
+        }
 
         foreach (var evalCase in evalCases)
         {

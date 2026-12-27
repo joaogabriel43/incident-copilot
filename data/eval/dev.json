@@ -23,5 +23,20 @@
   { "id": "DEV-22", "scenario": "healthy", "description": "A shopper asked why promo coupon code SUMMER10 showed as expired on the cart drawer.", "expectedCause": "unknown" },
   { "id": "DEV-23", "scenario": "healthy", "description": "Staging email templates rendered with unexpected footer spacing after CSS update.", "expectedCause": "unknown" },
   { "id": "DEV-24", "scenario": "healthy", "description": "Something feels vague and intermittently weird in the storefront, no specific service or symptom reported.", "expectedCause": "unknown" },
-  { "id": "DEV-25", "scenario": "healthy", "description": "Support asked whether product thumbnail shadows changed slightly on dark mode mobile screens.", "expectedCause": "unknown" }
+  { "id": "DEV-25", "scenario": "healthy", "description": "Support asked whether product thumbnail shadows changed slightly on dark mode mobile screens.", "expectedCause": "unknown" },
+  { "id": "DEV-26", "scenario": "blocking", "description": "Parallel checkout workers queue up waiting to modify stock counters while an idle transaction keeps its lock open.", "expectedCause": "blocking" },
+  { "id": "DEV-27", "scenario": "missing-index", "description": "Order history pagination started scanning the entire table per shopper after a routine index cleanup.", "expectedCause": "missing_index" },
+  { "id": "DEV-28", "scenario": "job-failure", "description": "Overnight catalog stock sync aborted repeatedly and reconciliation alerts show missed schedule windows.", "expectedCause": "job_failure" },
+  { "id": "DEV-29", "scenario": "stock-mismatch", "description": "Finance flagged confirmed purchases whose warehouse deductions never posted to the stock movement ledger.", "expectedCause": "stock_payment_mismatch" },
+  { "id": "DEV-30", "scenario": "duplicates", "description": "Customer care saw twin member profiles sharing an identical login email alongside repeated payment references.", "expectedCause": "duplicate_records" },
+  { "id": "DEV-31", "scenario": "healthy", "description": "The privacy policy link in the footer opens in the same tab instead of a new browser tab on Safari.", "expectedCause": "unknown" },
+  { "id": "DEV-32", "scenario": "healthy", "description": "Marketing asked to swap the seasonal hero font weight from semibold to regular for Portuguese locales.", "expectedCause": "unknown" },
+  { "id": "DEV-33", "scenario": "healthy", "description": "One warehouse printer keeps jamming shipping labels on packing station four near the loading dock.", "expectedCause": "unknown" },
+  { "id": "DEV-34", "scenario": "healthy", "description": "An internal analyst forgot the SSO password for the BI dashboard and needs a manual reset link.", "expectedCause": "unknown" },
+  { "id": "DEV-35", "scenario": "healthy", "description": "Product photos in the weekly newsletter looked slightly compressed inside Outlook desktop preview.", "expectedCause": "unknown" },
+  { "id": "DEV-36", "scenario": "healthy", "description": "Shoppers wondered why gift wrapping is unavailable for oversized patio umbrellas in the FAQ text.", "expectedCause": "unknown" },
+  { "id": "DEV-37", "scenario": "healthy", "description": "Slack notifications for the design review channel arrived five minutes later than expected this morning.", "expectedCause": "unknown" },
+  { "id": "DEV-38", "scenario": "healthy", "description": "A QA engineer noticed a minor typo on the cookie consent modal shown only in staging previews.", "expectedCause": "unknown" },
+  { "id": "DEV-39", "scenario": "healthy", "description": "Badge colors inside the customer loyalty PDF export appear slightly darker than the brand guideline sheet.", "expectedCause": "unknown" },
+  { "id": "DEV-40", "scenario": "healthy", "description": "Someone reported the merchant portal felt oddly off yesterday with zero errors, timestamps, or service names.", "expectedCause": "unknown" }
 ]
