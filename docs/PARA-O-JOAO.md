@@ -92,6 +92,28 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Alternativa rejeitada:* implementar funcionalidades extras sem necessidade.
    - *Por quê:* preserva foco, simplicidade e escopo fechado.
 
+### Sprint 8 — Medição e Segurança
+1. **Regra única de `"não sei"` pré-validação (`ModelDeclaredStatus`) + `AiUnavailable` separado**
+   - *Alternativa rejeitada:* inferir `"não sei"` de `RawRankedCauseCodes.Count == 0` ou misturar timeout de rede com abstenção.
+   - *Por quê:* a auditoria mostrou que isso escondia o desempenho real de B e inflava predições de `"não sei"` em C.
+2. **Ollama HTTP não-streaming (`"stream": false`) + máx. 1 retry apenas em falha de transporte**
+   - *Alternativa rejeitada:* continuar com streaming ou repetir quando o JSON vinha inválido.
+   - *Por quê:* zerou falhas de transporte em 640 chamadas no Sprint 9 (com 1 retry recuperado) sem mascarar erro de conteúdo.
+3. **Testar startup real do `LoopbackGuard` em processo filho (`Urls`, `ASPNETCORE_URLS`, `Kestrel:Endpoints`, `HTTP_PORTS`/`HTTPS_PORTS`)**
+   - *Alternativa rejeitada:* testar só `LoopbackGuard.ValidateUrls` isoladamente.
+   - *Por quê:* testes de processo real pegaram a precedência real de `appsettings.json` e `ASPNETCORE_URLS`.
+
+### Sprint 9 — Raciocínio do Modo C (`v2-candidate`)
+1. **Reverter o split do prompt (`950c28f`) após medir regressão (`"não sei"` 3/15 → 0/15)**
+   - *Alternativa rejeitada:* manter a mudança porque "parece melhor" no papel.
+   - *Por quê:* disciplina experimental; só fica o que melhora ou mantém a métrica medida.
+2. **Mapa fixo `CauseCode -> DiagnosticId` no código (`CauseDiagnosticMap`)**
+   - *Alternativa rejeitada:* depender apenas de instrução no prompt para o modelo ignorar diagnósticos saudáveis.
+   - *Por quê:* no experimento 5×5, a injeção inverteu `DEV-14` em 5/5 no ranking cru (`0/20 → 5/20`) e o mapa descartou `blocking` em 5/5 no pós-validação (`20/20`).
+3. **Corte mínimo de cosseno `0.70` calibrado só em `dev` + `EvidenceBasis`**
+   - *Alternativa rejeitada:* retornar sempre top-5 sem corte ou deixar incidente passado sustentar confiança `High`.
+   - *Por quê:* removeu `74/75` slots irrelevantes em `unknown` mantendo `25/25` com causa, e explicitou quando uma hipótese vem só de semelhança.
+
 ## 2. 6 Funções Centrais para Você Reescrever à Mão
 
 Todas estão implementadas no repositório (sem stubs). A tabela será completada com os arquivos e testes exatos conforme os sprints forem entregues:

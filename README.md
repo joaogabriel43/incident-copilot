@@ -83,7 +83,9 @@ flowchart LR
 | B (`WithIncidents`, pre-val.) | 0 | 57/60 (95.0%) \| 95.0% | 60/60 (100.0%) \| 100.0% | UNVERIFIABLE (3) | **3/15 (20.0%)** | 281/281 (100.0%) | 9,390 / 14,656 ms |
 | C (`Full`, pre-val. & validated) | 3 | 49/60 (81.7%) \| 49/57 (86.0%) | 56/60 (93.3%) \| 56/57 (98.2%) | **0/15 (0.0%)** | **0/15 (0.0%)** | 348/348 (100.0%) | 25,364 / 48,139 ms |
 
-**Honest takeaway (v1):** Inconclusive for **C over B** on `final` (`n=12`, overlapping Wilson 95% CIs); **B beat C** on `dev` (`57/60` vs `49/60` and API `"unknown"` `3/15` vs `0/15`). See full correction and failure analysis in [docs/RESULTADOS.md](docs/RESULTADOS.md).
+**Honest takeaway (v1 & v2-candidate):**
+- **v1 (`final`, `n=12`):** Inconclusive for **C over B** (overlapping Wilson 95% CIs); **B beat C** on `dev` (`57/60` vs `49/60` and API `"unknown"` `3/15` vs `0/15`).
+- **v2-candidate (Sprints 8–9, `dev` expanded to `40` cases, **not** re-run on frozen `final.json`):** Adding `CauseDiagnosticMap` (discarding hypotheses contradicted by healthy diagnostics), dev-calibrated `0.70` cosine cutoff (retains `25/25` known-cause, removes `74/75` irrelevant slots on `unknown`), `EvidenceBasis` (`DiagnosticConfirmed` vs `SimilarityOnly`, confidence capped at `Medium`), and non-streaming Ollama (`0` transport drops across `640` calls, `1` recovered retry) raised Mode C on `dev` from **`22/25` → `25/25` `cause@1`**, **`1/15` → `8/15` `"unknown"`**, and **`175/175` → `110/111` citations** (while Mode B reached `25/25` `cause@1` and `14/15` `"unknown"`). Step 2 (prompt split) regressed `"unknown"` to `0/15` and was reverted. A controlled **5×5 prompt-injection experiment** proved the DB injection shifted raw `DEV-14` ranking (`blocking@1` raw: `0/20` → `5/20`), while `CauseDiagnosticMap` neutralized it post-validation (`job_failure@1 = 20/20` in both conditions). See [docs/RESULTADOS.md](docs/RESULTADOS.md) and [docs/ANALISE-ERROS-V1.md](docs/ANALISE-ERROS-V1.md).
 
 ## Limitations
 
