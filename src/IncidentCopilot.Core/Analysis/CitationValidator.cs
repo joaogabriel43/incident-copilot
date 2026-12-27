@@ -12,7 +12,8 @@ public sealed record HypothesisDraft(
 
 public sealed record CitationValidationResult(
     IReadOnlyList<HypothesisResult> Hypotheses,
-    IReadOnlyList<string> RejectedCitations);
+    IReadOnlyList<string> RejectedCitations,
+    IReadOnlyList<ContradictedHypothesis> ContradictedHypotheses);
 
 public static class CitationValidator
 {
@@ -21,17 +22,36 @@ public static class CitationValidator
     public static CitationValidationResult Validate(
         IReadOnlyList<HypothesisDraft> drafts,
         IReadOnlySet<string> allowedIds,
-        int maxHypotheses = MaxHypotheses)
+        int maxHypotheses = MaxHypotheses,
+        IReadOnlySet<string>? healthyDiagnosticIds = null)
     {
         ArgumentNullException.ThrowIfNull(drafts);
         ArgumentNullException.ThrowIfNull(allowedIds);
 
         var rejected = new List<string>();
         var rejectedSeen = new HashSet<string>(StringComparer.Ordinal);
+        var contradicted = new List<ContradictedHypothesis>();
         var validHypotheses = new List<HypothesisResult>();
 
         foreach (var draft in drafts)
         {
+            var causeCode = CauseCodeExtensions.TryParseSnakeCase(draft.CauseCode, out var parsed)
+                ? parsed.ToSnakeCase()
+                : CauseCode.Other.ToSnakeCase();
+
+            // Fixed CauseCode -> DiagnosticId contradiction rule:
+            // If the mapped diagnostic ran cleanly and reported Severity.None, discard as contradicted.
+            if (healthyDiagnosticIds is { Count: > 0 }
+                && CauseDiagnosticMap.TryGetDiagnosticId(causeCode, out var mappedDiagId)
+                && healthyDiagnosticIds.Contains(mappedDiagId))
+            {
+                contradicted.Add(new ContradictedHypothesis(
+                    causeCode,
+                    mappedDiagId,
+                    $"Discarded because '{mappedDiagId}' ran successfully and reported FindingSeverity.None (healthy)."));
+                continue;
+            }
+
             var validCitations = new List<string>();
             var validSeen = new HashSet<string>(StringComparer.Ordinal);
 
@@ -58,10 +78,6 @@ public static class CitationValidator
                 continue;
             }
 
-            var causeCode = CauseCodeExtensions.TryParseSnakeCase(draft.CauseCode, out var parsed)
-                ? parsed.ToSnakeCase()
-                : CauseCode.Other.ToSnakeCase();
-
             var confidence = ParseConfidence(draft.Confidence);
 
             validHypotheses.Add(new HypothesisResult(
@@ -78,7 +94,7 @@ public static class CitationValidator
             }
         }
 
-        return new CitationValidationResult(validHypotheses, rejected);
+        return new CitationValidationResult(validHypotheses, rejected, contradicted);
     }
 
     private static ConfidenceLevel ParseConfidence(string? raw) => raw?.Trim().ToLowerInvariant() switch

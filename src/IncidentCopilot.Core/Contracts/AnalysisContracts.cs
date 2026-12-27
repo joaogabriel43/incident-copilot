@@ -57,6 +57,11 @@ public sealed record DroppedDiagnostic(
     string RequestedId,
     string Reason);
 
+public sealed record ContradictedHypothesis(
+    string CauseCode,
+    string DiagnosticId,
+    string Reason);
+
 public sealed record AnalysisResponse(
     Guid AnalysisId,
     AnalysisStatus Status,
@@ -69,4 +74,5 @@ public sealed record AnalysisResponse(
     IReadOnlyList<DroppedDiagnostic> DroppedDiagnostics,
     AnalysisUsage Usage,
     IReadOnlyList<string>? RawRankedCauseCodes = null,
-    ModelDeclaredStatus ModelDeclaredStatus = ModelDeclaredStatus.Unverifiable);
+    ModelDeclaredStatus ModelDeclaredStatus = ModelDeclaredStatus.Unverifiable,
+    IReadOnlyList<ContradictedHypothesis>? ContradictedHypotheses = null);

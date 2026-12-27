@@ -203,6 +203,7 @@ public sealed class AnalysisPipeline(
                 .ToList();
 
             var allowedIds = new HashSet<string>(StringComparer.Ordinal);
+            var healthyDiagnosticIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var inc in similarIncidents)
             {
                 allowedIds.Add(inc.Id);
@@ -211,16 +212,27 @@ public sealed class AnalysisPipeline(
             {
                 if (diag.Status is DiagnosticRunStatus.Ok or DiagnosticRunStatus.RowLimit)
                 {
-                    allowedIds.Add(diag.Id);
+                    if (diag.Finding.Severity == FindingSeverity.None)
+                    {
+                        // Healthy diagnostic NEVER counts as supporting evidence,
+                        // and contradicts hypotheses mapped to this diagnostic.
+                        healthyDiagnosticIds.Add(diag.Id);
+                    }
+                    else
+                    {
+                        allowedIds.Add(diag.Id);
+                    }
                 }
+                // Unexecuted or failed (Timeout/Error) diagnostics neither prove nor contradict.
             }
 
             CitationValidationResult validation;
             using (var valSpan = IncidentCopilotTelemetry.ActivitySource.StartActivity("analysis.validate"))
             {
-                validation = CitationValidator.Validate(rawDrafts, allowedIds, _options.MaxHypotheses);
+                validation = CitationValidator.Validate(rawDrafts, allowedIds, _options.MaxHypotheses, healthyDiagnosticIds);
                 valSpan?.SetTag("hypotheses.count", validation.Hypotheses.Count);
                 valSpan?.SetTag("citations.rejected_count", validation.RejectedCitations.Count);
+                valSpan?.SetTag("hypotheses.contradicted_count", validation.ContradictedHypotheses.Count);
             }
             var explicitlyUnknown = string.Equals(
                 llmHypotheses.Status,
@@ -254,7 +266,8 @@ public sealed class AnalysisPipeline(
                     DroppedDiagnostics: droppedDiagnostics,
                     Usage: usage,
                     RawRankedCauseCodes: rawCauseCodes,
-                    ModelDeclaredStatus: modelDeclaredStatus);
+                    ModelDeclaredStatus: modelDeclaredStatus,
+                    ContradictedHypotheses: validation.ContradictedHypotheses);
             }
             else
             {
@@ -270,7 +283,8 @@ public sealed class AnalysisPipeline(
                     DroppedDiagnostics: droppedDiagnostics,
                     Usage: usage,
                     RawRankedCauseCodes: rawCauseCodes,
-                    ModelDeclaredStatus: modelDeclaredStatus);
+                    ModelDeclaredStatus: modelDeclaredStatus,
+                    ContradictedHypotheses: validation.ContradictedHypotheses);
             }
         }
 

@@ -70,6 +70,35 @@ public class AnalysisUnitTests
         ["DIAG-BLOCKING"]);
 
     [Fact]
+    public void CitationValidator_and_pipeline_enforce_CauseDiagnosticMap_three_rules()
+    {
+        // Rule 1: healthy diagnostic is NOT in allowedIds, so citing it fails.
+        var allowedOnlyAbnormalAndInc = new HashSet<string>(StringComparer.Ordinal) { "INC-0001", "DIAG-JOB-FAILURES" };
+        var healthySet = new HashSet<string>(StringComparer.Ordinal) { "DIAG-BLOCKING" };
+
+        HypothesisDraft[] drafts =
+        [
+            // Rule 2: blocking contradicted by healthy DIAG-BLOCKING even with INC-0001!
+            new("blocking", "Blocked session", "high", ["INC-0001"], "From similar incident"),
+            // Healthy diagnostic alone cannot support an unmapped cause either.
+            new("other", "Generic issue", "low", ["DIAG-BLOCKING"], "Cited healthy diag"),
+            // Rule 3: unexecuted/failed DIAG-SLOW-QUERIES neither proves nor contradicts; INC-0001 keeps it alive.
+            new("slow_query", "Possible slow query", "medium", ["INC-0001"], "Not checked live"),
+            // Abnormal diagnostic confirms job_failure.
+            new("job_failure", "Job crashed", "high", ["DIAG-JOB-FAILURES"], "Confirmed in ops.JobRuns")
+        ];
+
+        var result = CitationValidator.Validate(drafts, allowedOnlyAbnormalAndInc, maxHypotheses: 3, healthySet);
+        Assert.Single(result.ContradictedHypotheses);
+        Assert.Equal("blocking", result.ContradictedHypotheses[0].CauseCode);
+        Assert.Equal("DIAG-BLOCKING", result.ContradictedHypotheses[0].DiagnosticId);
+        Assert.Contains("DIAG-BLOCKING", result.RejectedCitations);
+        Assert.Equal(2, result.Hypotheses.Count);
+        Assert.Equal("slow_query", result.Hypotheses[0].CauseCode);
+        Assert.Equal("job_failure", result.Hypotheses[1].CauseCode);
+    }
+
+    [Fact]
     public void CitationValidator_enforces_case_dedups_blanks_and_drops_uncited()
     {
         var allowed = new HashSet<string>(StringComparer.Ordinal) { "INC-0001", "DIAG-BLOCKING" };
