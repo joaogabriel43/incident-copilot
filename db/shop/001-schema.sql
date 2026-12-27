@@ -91,7 +91,7 @@ BEGIN
         PaidAt DATETIME2(3) NULL,
         CONSTRAINT FK_Payments_Orders FOREIGN KEY (OrderId) REFERENCES dbo.Orders (OrderId)
     );
-    CREATE INDEX IX_Payments_OrderId ON dbo.Payments (OrderId);
+    CREATE INDEX IX_Payments_OrderId ON dbo.Payments (OrderId) INCLUDE (Status);
     CREATE INDEX IX_Payments_ProviderTransactionId ON dbo.Payments (ProviderTransactionId);
 END;
 

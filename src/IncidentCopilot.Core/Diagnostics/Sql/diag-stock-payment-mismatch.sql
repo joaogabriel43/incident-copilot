@@ -1,3 +1,8 @@
+DECLARE @cutoff DATETIME2(3) = (
+    SELECT DATEADD(HOUR, -@lookbackHours, UtcNow)
+    FROM ops.SimulationClock
+);
+
 SELECT TOP (@maxRows)
     MismatchType,
     OrderId,
@@ -11,8 +16,7 @@ FROM (
         o.CreatedAt
     FROM dbo.Orders o
     INNER JOIN dbo.Payments p ON p.OrderId = o.OrderId AND p.Status = 'Paid'
-    CROSS JOIN ops.SimulationClock c
-    WHERE o.CreatedAt >= DATEADD(HOUR, -@lookbackHours, c.UtcNow)
+    WHERE o.CreatedAt >= @cutoff
       AND NOT EXISTS (
           SELECT 1
           FROM dbo.InventoryMovements m
@@ -28,8 +32,7 @@ FROM (
         o.CreatedAt
     FROM dbo.Orders o
     INNER JOIN dbo.InventoryMovements m ON m.OrderId = o.OrderId AND m.MovementType = 'Sale'
-    CROSS JOIN ops.SimulationClock c
     WHERE o.Status = 'Cancelled'
-      AND o.CreatedAt >= DATEADD(HOUR, -@lookbackHours, c.UtcNow)
+      AND o.CreatedAt >= @cutoff
 ) mismatches
 ORDER BY CreatedAt DESC;

@@ -125,6 +125,9 @@ public static class EvalRunner
                 return 4;
             }
 
+            // Clear Query Store after pre-case health checks so diagnostic self-queries never pollute the scenario gate.
+            await scenarios.Get("slow-queries").DisableAsync(shopAdminConn);
+
             IAsyncDisposable? blockingHandle = null;
             try
             {
