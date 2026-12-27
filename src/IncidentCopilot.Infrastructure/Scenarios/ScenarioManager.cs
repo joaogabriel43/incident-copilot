@@ -105,6 +105,12 @@ public sealed class ScenarioManager
 
         // Clear Query Store last so cleanup DDL/DML does not linger as a slow query.
         await _scenarios["slow-queries"].DisableAsync(shopConnectionString, cancellationToken);
+
+        // Warm up a fresh connection after OFFLINE/ONLINE so cold-start latency never trips the 10s diagnostic timeout.
+        await using var warm = new SqlConnection(shopConnectionString);
+        await warm.OpenAsync(cancellationToken);
+        await using var warmCmd = new SqlCommand("SELECT 1;", warm) { CommandTimeout = 30 };
+        await warmCmd.ExecuteScalarAsync(cancellationToken);
     }
 
     public static async Task<(bool AllHealthy, IReadOnlyList<string> Alarms)> VerifyAllDiagnosticsHealthyAsync(
@@ -114,7 +120,7 @@ public sealed class ScenarioManager
         var alarms = new List<string>();
         foreach (var diagnostic in DiagnosticCatalog.All)
         {
-            var result = await runner.RunAsync(diagnostic.Metadata.Id, null, timeoutSeconds: 10, analysisId: null, cancellationToken);
+            var result = await runner.RunAsync(diagnostic.Metadata.Id, null, timeoutSeconds: 15, analysisId: null, cancellationToken);
             if (result.Status is not (DiagnosticRunStatus.Ok or DiagnosticRunStatus.RowLimit)
                 || result.Finding.Severity != FindingSeverity.None)
             {
@@ -136,7 +142,7 @@ public sealed class ScenarioManager
         foreach (var diagnostic in DiagnosticCatalog.All)
         {
             var id = diagnostic.Metadata.Id;
-            var result = await runner.RunAsync(id, null, timeoutSeconds: 10, analysisId: null, cancellationToken);
+            var result = await runner.RunAsync(id, null, timeoutSeconds: 15, analysisId: null, cancellationToken);
             var isHealthy = result.Status is DiagnosticRunStatus.Ok or DiagnosticRunStatus.RowLimit
                 && result.Finding.Severity == FindingSeverity.None;
 
