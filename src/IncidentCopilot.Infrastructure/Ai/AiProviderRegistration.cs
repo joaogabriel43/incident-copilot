@@ -49,7 +49,8 @@ public static class AiProviderRegistration
         var provider = settings.Provider.Trim();
         if (string.Equals(provider, "Ollama", StringComparison.OrdinalIgnoreCase))
         {
-            return new OllamaApiClient(new Uri(settings.OllamaUrl), settings.OllamaChatModel);
+            var inner = new OllamaNonStreamingChatClient(new Uri(settings.OllamaUrl), settings.OllamaChatModel);
+            return new TransportRetryChatClient(inner, maxRetries: TransportRetryChatClient.DefaultMaxRetries);
         }
 
         if (string.Equals(provider, "OpenAI", StringComparison.OrdinalIgnoreCase))
