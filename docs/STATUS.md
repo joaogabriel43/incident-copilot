@@ -14,7 +14,8 @@
 | 5 | Avaliação | Concluído | `sprint-5` | [sprint-5.txt](evidence/sprint-5.txt) |
 | 6 | API, tela e observabilidade | Concluído | `sprint-6` | [sprint-6.txt](evidence/sprint-6.txt) |
 | 7 | Fechamento | Concluído | `sprint-7` | [sprint-7.txt](evidence/sprint-7.txt) |
+| 8 | Medição e segurança | Em verificação | `sprint-8` | [sprint-8.txt](evidence/sprint-8.txt) |
 
 ## Próximo Passo Exato
 
-Projeto encerrado no escopo dos Sprints 0–7. Próximos passos opcionais (fora do escopo atual) ficam registrados em [docs/BACKLOG.md](BACKLOG.md).
+Concluir `scripts/verify.ps1 -Sprint 8`, tag `sprint-8` e iniciar Sprint 9 (análise de erros da v1, +15 casos em `dev.json` e experimentos controlados do modo C).

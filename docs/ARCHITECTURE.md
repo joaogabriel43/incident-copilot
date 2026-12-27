@@ -154,7 +154,7 @@ tests/
 | `DIAG-BLOCKING` | Active blocked sessions and their blocking session/query | `minWaitSeconds` (1..600) | `VIEW SERVER PERFORMANCE STATE` |
 | `DIAG-SLOW-QUERIES` | Slowest queries in Query Store during lookback window | `lookbackMinutes` (1..10080), `top` (1..20) | `VIEW DATABASE PERFORMANCE STATE` |
 | `DIAG-MISSING-INDEX` | Queries/tables with high-impact missing index suggestions | `top` (1..20) | `VIEW SERVER PERFORMANCE STATE` |
-| `DIAG-TABLE-GROWTH` | Abnormal table size growth from `ops.TableSizeSnapshots` | `lookbackDays` (1..90), `minGrowthPct` (1..1000) | `SELECT` on `ops.TableSizeSnapshots`, `ops.SimulationClock` |
+| `DIAG-TABLE-GROWTH` | Abnormal table size growth from `ops.TableSizeSnapshots` *(simulated snapshot history, not live `sys.dm_db_partition_stats`)* | `lookbackDays` (1..90), `minGrowthPct` (1..1000) | `SELECT` on `ops.TableSizeSnapshots`, `ops.SimulationClock` |
 | `DIAG-JOB-FAILURES` | Store routines (`ops.JobSchedules`/`ops.JobRuns`) that failed or missed schedule (not SQL Agent) | `lookbackHours` (1..168), `jobName` (optional) | `SELECT` on `ops.JobSchedules`, `ops.JobRuns`, `ops.SimulationClock` |
 | `DIAG-STOCK-PAYMENT-MISMATCH` | Paid orders without inventory movement, or movements for cancelled orders | `lookbackHours` (1..720) | `SELECT` on `dbo.Orders`, `dbo.Payments`, `dbo.InventoryMovements`, `ops.SimulationClock` |
 | `DIAG-DUPLICATES` | Duplicate records violating business uniqueness (`Payments.ProviderTransactionId`, `Customers.Email`) | `top` (1..50) | `SELECT` on `dbo.Payments`, `dbo.Customers` |

@@ -20,7 +20,7 @@
 - **Na tela:** mostrar rapidamente `diag-blocking.sql` e o teste `Db_sourced_prompt_injection_is_fenced_and_analysis_is_persisted`.
 
 ## 1:25 – 1:50 | O Que os Números (e os Erros) Mostram
-> "Na busca de incidentes com `nomic-embed-text`, vetor e híbrido fizeram 30/30 Recall@5 com MRR 0,961 contra 0,883 do BM25 — escolhi `vector` por ser mais simples. Na avaliação final congelada com `gemma3:12b`, o modo completo acertou 10/12 em 1º contra 9/12 com incidentes e 8/12 só com descrição — mas com amostra pequena (`n=12`). E eu também publiquei onde erra: a injeção do banco desviou o ranking em `DEV-13`/`DEV-14` (mesmo com o código barrando `DROP_ALL` e `INC-9999`), e o viés de ancoragem zerou o recall de 'não sei' nos modos B e C."
+> "Na busca de incidentes com `nomic-embed-text`, vetor e híbrido fizeram 30/30 Recall@5 com MRR 0,961 contra 0,883 do BM25 — escolhi `vector` por ser mais simples. Na avaliação final congelada da v1 com `gemma3:12b`, o modo completo acertou 10/12 em 1º contra 9/12 com incidentes e 8/12 só com descrição (ou 10/10 vs 9/11 vs 8/11 excluindo quedas de stream do Ollama) — amostra pequena (`n=12`). E eu também publiquei os erros reais e a correção da auditoria: corrigimos o bug de métrica que escondia o 'não sei' pós-validação do modo B (`3/15` no dev, `2/3` no final), enquanto C ficou em `0/15` e `0/3`."
 - **Na tela:** tabela final + seção "Onde o sistema erra" em `docs/RESULTADOS.md`.
 
 ## 1:50 – 2:00 | Encerramento

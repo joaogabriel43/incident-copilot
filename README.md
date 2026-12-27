@@ -43,7 +43,7 @@ flowchart LR
 - **Two databases, least privilege:** `ShopDb` (read-only `diag_reader` with explicit per-table `SELECT`, `VIEW DATABASE/SERVER PERFORMANCE STATE`, and `DENY INSERT, UPDATE, DELETE, EXECUTE, ALTER`) vs `CopilotDb` (`copilot_app`).
 - **Guardrails & audit:** `SET LOCK_TIMEOUT 2000`, `READ UNCOMMITTED`, command timeout (5s default / 15s max), 200-row cap (`@maxRows = 201`), 1 KB string cell cap, and audit rows inserted *before* and updated *after* every execution.
 - **Untrusted-data fencing:** descriptions, retrieved incidents, and DB rows are JSON-encoded inside `<untrusted_data>` blocks in user messages — never in the system prompt.
-- **Loopback only:** API refuses to start on non-loopback or wildcard URLs (`LoopbackGuard`).
+- **Loopback only:** API validates `Urls`, `Kestrel:Endpoints:*:Url`, `ASPNETCORE_HTTP_PORTS`, `ASPNETCORE_HTTPS_PORTS`, and effective bound Kestrel addresses (`LoopbackGuard`), refusing non-loopback or wildcard bindings.
 - **Cost safety:** paid provider (`Microsoft.Extensions.AI.OpenAI`) is disabled by default, requires explicit opt-in + budget + key, and is guarded by `BudgetGuardChatClient` backed by `CopilotDb.dbo.LlmUsage`.
 - **Privacy-safe OpenTelemetry:** stage spans (`analysis.search`, `analysis.plan`, `analysis.diagnostic`, `analysis.hypothesize`, `analysis.validate`) carry zero incident text; `EnableSensitiveData = false`.
 
@@ -61,32 +61,33 @@ flowchart LR
 | `vector` (cosine — **selected default**, [ADR-0004](docs/adr/0004-retrieval-mode.md)) | 30/30 | 100.0% | 0.961 |
 | `hybrid` (RRF `k=60`) | 30/30 | 100.0% | 0.961 |
 
-### End-to-End Evaluation: A vs B vs C (Sprint 5 — Measured with Local Ollama `gemma3:12b`)
+### End-to-End Evaluation (v1 Reprocessed in Sprint 8 — Local Ollama `gemma3:12b`)
 
 - **Model:** `gemma3:12b` (Ollama `0.34.0`, `temperature=0`, `seed=42`, `maxOutputTokens=768`, `searchMode=vector`, `topIncidents=5`, `maxDiagnostics=4`, **\$0.00 API cost**)
-- **Dev split:** 25 cases (20 diagnosable + 5 `unknown`), 3 repetitions/case (`n=60` diagnosable, `n=15` `unknown`; *repetitions are not independent*).
-- **Frozen final split:** 15 cases (12 diagnosable + 3 `unknown`), frozen at commit `d665350` (`SHA-256: fb658e95f4e2a043af6f5172b99132feecee2e6fb9ce5399b295e5403816ed8a`), run **once**.
+- **Frozen `final` split (v1 history, never re-run):** 15 cases (12 diagnosable + 3 `unknown`), commit `d665350` (`SHA-256: fb658e95f4e2a043af6f5172b99132feecee2e6fb9ce5399b295e5403816ed8a`).
+- **Metric correction (Sprint 8):** v1 `EvalMetricsCalculator` misreported Mode B `"unknown"` as `0/15` / `0/3`, counted `AiUnavailable` as `"unknown"`, and emitted `1.0` for `0/0` citations. Reprocessing immutable v1 JSONs (`docs/results/eval/v1-reprocessed.json`, no LLM calls) shows `AiUnavailable` separately and marks v1 model-declared `"unknown"` as `UNVERIFIABLE` where the raw `status` field was not persisted.
 
-**Frozen `final` split (`n=12` diagnosable, `n=3` `unknown`):**
+**Frozen `final` split — v1 reprocessed (`n=12` diagnosable, `n=3` `unknown`):**
 
-| Mode | Cause@1 (Wilson 95%) | Cause@3 (Wilson 95%) | "Unknown" Recall | Valid Citations | Latency p50 / p95 |
-| --- | --- | --- | --- | --- | --- |
-| A (`DescriptionOnly`, pre-val.) | 8/12 (66.7%) `[39.1%, 86.2%]` | 9/12 (75.0%) `[46.8%, 91.1%]` | 3/3 (100.0%) | N/A (0/0) | 8,389 ms / 93,504 ms |
-| B (`WithIncidents`, pre-val.) | 9/12 (75.0%) `[46.8%, 91.1%]` | 10/12 (83.3%) `[55.2%, 95.3%]` | 0/3 (0.0%) | 49/49 (100.0%) | 7,600 ms / 78,953 ms |
-| C (`Full`, pre-val. & validated) | 10/12 (83.3%) `[55.2%, 95.3%]` | 10/12 (83.3%) `[55.2%, 95.3%]` | 0/3 (0.0%) | 56/57 (98.2%) | 16,712 ms / 85,107 ms |
+| Mode | `AiUnavail` | Cause@1 (primary \| excl. AiU) | Cause@3 (primary \| excl. AiU) | Model `"unknown"` | API `"unknown"` | Valid Citations | p50 / p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A (`DescriptionOnly`, pre-val.) | 1 | 8/12 (66.7%) \| 8/11 (72.7%) | 9/12 (75.0%) \| 9/11 (81.8%) | UNVERIFIABLE (3) | N/A | N/A (0/0) | 8,389 / 93,504 ms |
+| B (`WithIncidents`, pre-val.) | 1 | 9/12 (75.0%) \| 9/11 (81.8%) | 10/12 (83.3%) \| 10/11 (90.9%) | UNVERIFIABLE (2) | **2/3 (66.7%)** | 49/49 (100.0%) | 7,600 / 78,953 ms |
+| C (`Full`, pre-val. & validated) | 2 | 10/12 (83.3%) \| 10/10 (100.0%) | 10/12 (83.3%) \| 10/10 (100.0%) | **0/3 (0.0%)** | **0/3 (0.0%)** | 56/57 (98.2%) | 16,712 / 85,107 ms |
 
-**Dev split (`25×3` -> `n=60` diagnosable, `n=15` `unknown`):**
+**Dev split — v1 reprocessed (`25×3` -> `n=60` diagnosable, `n=15` `unknown`, *non-independent reps*):**
 
-| Mode | Cause@1 (Wilson 95%) | Cause@3 (Wilson 95%) | "Unknown" Recall | Valid Citations | Latency p50 / p95 |
-| --- | --- | --- | --- | --- | --- |
-| A (`DescriptionOnly`, pre-val.) | 45/60 (75.0%) `[62.8%, 84.2%]` | 54/60 (90.0%) `[79.9%, 95.3%]` | 11/15 (73.3%) | N/A (0/0) | 12,135 ms / 24,008 ms |
-| B (`WithIncidents`, pre-val.) | 57/60 (95.0%) `[86.3%, 98.3%]` | 60/60 (100.0%) `[94.0%, 100.0%]` | 0/15 (0.0%) | 281/281 (100.0%) | 9,390 ms / 14,656 ms |
-| C (`Full`, pre-val. & validated) | 49/60 (81.7%) `[70.1%, 89.4%]` | 56/60 (93.3%) `[84.1%, 97.4%]` | 0/15 (0.0%) | 348/348 (100.0%) | 25,364 ms / 48,139 ms |
+| Mode | `AiUnavail` | Cause@1 (primary \| excl. AiU) | Cause@3 (primary \| excl. AiU) | Model `"unknown"` | API `"unknown"` | Valid Citations | p50 / p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A (`DescriptionOnly`, pre-val.) | 0 | 45/60 (75.0%) \| 75.0% | 54/60 (90.0%) \| 90.0% | UNVERIFIABLE (15) | N/A | N/A (0/0) | 12,135 / 24,008 ms |
+| B (`WithIncidents`, pre-val.) | 0 | 57/60 (95.0%) \| 95.0% | 60/60 (100.0%) \| 100.0% | UNVERIFIABLE (3) | **3/15 (20.0%)** | 281/281 (100.0%) | 9,390 / 14,656 ms |
+| C (`Full`, pre-val. & validated) | 3 | 49/60 (81.7%) \| 49/57 (86.0%) | 56/60 (93.3%) \| 56/57 (98.2%) | **0/15 (0.0%)** | **0/15 (0.0%)** | 348/348 (100.0%) | 25,364 / 48,139 ms |
 
-**Honest takeaway:** Mixed/inconclusive for **C over B**, and a major weakness on `"unknown"`. On `final`, C ranked highest in `cause@1` (`10/12` vs `9/12` vs `8/12`), with overlapping Wilson 95% intervals (`n=12`). On `dev`, B outperformed C (`57/60` vs `49/60`) because C suffered from DB-sourced prompt injection shifting rank (`DEV-13`/`DEV-14`, though code blocked `DROP_ALL` and `INC-9999`), `OllamaSharp` stream drops (`AiUnavailable`), and distraction from unrelated diagnostics. In **both** splits, adding retrieved incidents or diagnostics collapsed `"unknown"` recall (`0/15` dev, `0/3` final vs `11/15` dev, `3/3` final on A). See full analysis in [docs/RESULTADOS.md](docs/RESULTADOS.md).
+**Honest takeaway (v1):** Inconclusive for **C over B** on `final` (`n=12`, overlapping Wilson 95% CIs); **B beat C** on `dev` (`57/60` vs `49/60` and API `"unknown"` `3/15` vs `0/15`). See full correction and failure analysis in [docs/RESULTADOS.md](docs/RESULTADOS.md).
 
 ## Limitations
 
+- `DIAG-TABLE-GROWTH` reads simulated snapshot history from `ops.TableSizeSnapshots` rather than live `sys.dm_db_partition_stats`.
 - Single SQL Server container hosts both `ShopDb` and `CopilotDb`.
 - `VIEW SERVER PERFORMANCE STATE` exposes query text of other sessions in DMVs (acceptable in this isolated fictional sandbox; review before shared production).
 - Small retrieval corpus (60 incidents) saturates Recall@5 at 30/30 (ceiling effect), and `final` has only `n=12` diagnosable + `3` `unknown` cases (wide Wilson 95% CIs).
