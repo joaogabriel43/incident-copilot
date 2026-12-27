@@ -1,0 +1,5073 @@
+{
+  "Split": "dev",
+  "Model": "gemma3:12b",
+  "ModelDigest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+  "OllamaVersion": "0.34.0",
+  "RepetitionsPerCase": 1,
+  "StartedAtUtc": "2026-12-27T18:16:20.3534508+00:00",
+  "CompletedAtUtc": "2026-12-27T18:36:29.2928913+00:00",
+  "ParametersSummary": "stream=false, maxTransportRetries=1, temperature=0, seed=42, maxOutputTokens=768, searchMode=vector, topIncidents=5, maxDiagnostics=4, minCosineSimilarity=none",
+  "Summaries": [
+    {
+      "Label": "A_DescriptionOnly_Raw",
+      "TotalRuns": 40,
+      "AiUnavailableRuns": 0,
+      "AiUnavailableKnownCauseRuns": 0,
+      "AiUnavailableUnknownRuns": 0,
+      "KnownCauseRuns": 25,
+      "CompletedKnownCauseRuns": 25,
+      "CauseAt1Hits": 19,
+      "CauseAt1Rate": 0.76,
+      "CauseAt1Ci": {
+        "Lower": 0.5656994004476144,
+        "Upper": 0.8850384226967327
+      },
+      "CauseAt1RateExclUnavailable": 0.76,
+      "CauseAt1CiExclUnavailable": {
+        "Lower": 0.5656994004476144,
+        "Upper": 0.8850384226967327
+      },
+      "CauseAt3Hits": 23,
+      "CauseAt3Rate": 0.92,
+      "CauseAt3Ci": {
+        "Lower": 0.7503348787704218,
+        "Upper": 0.977780066308908
+      },
+      "CauseAt3RateExclUnavailable": 0.92,
+      "CauseAt3CiExclUnavailable": {
+        "Lower": 0.7503348787704218,
+        "Upper": 0.977780066308908
+      },
+      "ExpectedUnknownRuns": 15,
+      "CompletedExpectedUnknownRuns": 15,
+      "ModelUnknownUnverifiableRuns": 0,
+      "ModelUnknownCorrect": 12,
+      "ModelUnknownRecall": 0.8,
+      "ModelUnknownRecallCi": {
+        "Lower": 0.5481406466534955,
+        "Upper": 0.9295257935638959
+      },
+      "ModelUnknownRecallExclUnavailable": 0.8,
+      "ModelUnknownPredicted": 12,
+      "ModelUnknownPrecision": 1,
+      "ApiUnknownApplicable": false,
+      "ApiUnknownCorrect": 0,
+      "ApiUnknownRecall": null,
+      "ApiUnknownRecallCi": null,
+      "ApiUnknownRecallExclUnavailable": null,
+      "ApiUnknownPredicted": 0,
+      "ApiUnknownPrecision": null,
+      "TotalHypothesesCitations": 0,
+      "ValidCitationsCount": 0,
+      "ValidCitationRate": null,
+      "LatencyP50Ms": 7362,
+      "LatencyP95Ms": 9935,
+      "TotalTransportAttempts": 40,
+      "TotalTransportRetries": 0
+    },
+    {
+      "Label": "B_WithIncidents_Raw",
+      "TotalRuns": 40,
+      "AiUnavailableRuns": 0,
+      "AiUnavailableKnownCauseRuns": 0,
+      "AiUnavailableUnknownRuns": 0,
+      "KnownCauseRuns": 25,
+      "CompletedKnownCauseRuns": 25,
+      "CauseAt1Hits": 24,
+      "CauseAt1Rate": 0.96,
+      "CauseAt1Ci": {
+        "Lower": 0.8045552759497747,
+        "Upper": 0.9929039496133008
+      },
+      "CauseAt1RateExclUnavailable": 0.96,
+      "CauseAt1CiExclUnavailable": {
+        "Lower": 0.8045552759497747,
+        "Upper": 0.9929039496133008
+      },
+      "CauseAt3Hits": 25,
+      "CauseAt3Rate": 1,
+      "CauseAt3Ci": {
+        "Lower": 0.8668035060468213,
+        "Upper": 1
+      },
+      "CauseAt3RateExclUnavailable": 1,
+      "CauseAt3CiExclUnavailable": {
+        "Lower": 0.8668035060468213,
+        "Upper": 1
+      },
+      "ExpectedUnknownRuns": 15,
+      "CompletedExpectedUnknownRuns": 15,
+      "ModelUnknownUnverifiableRuns": 0,
+      "ModelUnknownCorrect": 1,
+      "ModelUnknownRecall": 0.06666666666666667,
+      "ModelUnknownRecallCi": {
+        "Lower": 0.011866588606194856,
+        "Upper": 0.2981707755242399
+      },
+      "ModelUnknownRecallExclUnavailable": 0.06666666666666667,
+      "ModelUnknownPredicted": 1,
+      "ModelUnknownPrecision": 1,
+      "ApiUnknownApplicable": true,
+      "ApiUnknownCorrect": 6,
+      "ApiUnknownRecall": 0.4,
+      "ApiUnknownRecallCi": {
+        "Lower": 0.1982422808259466,
+        "Upper": 0.642535572434923
+      },
+      "ApiUnknownRecallExclUnavailable": 0.4,
+      "ApiUnknownPredicted": 6,
+      "ApiUnknownPrecision": 1,
+      "TotalHypothesesCitations": 118,
+      "ValidCitationsCount": 118,
+      "ValidCitationRate": 1,
+      "LatencyP50Ms": 6272,
+      "LatencyP95Ms": 8507,
+      "TotalTransportAttempts": 40,
+      "TotalTransportRetries": 0
+    },
+    {
+      "Label": "C_Full_Raw",
+      "TotalRuns": 40,
+      "AiUnavailableRuns": 1,
+      "AiUnavailableKnownCauseRuns": 1,
+      "AiUnavailableUnknownRuns": 0,
+      "KnownCauseRuns": 25,
+      "CompletedKnownCauseRuns": 24,
+      "CauseAt1Hits": 23,
+      "CauseAt1Rate": 0.92,
+      "CauseAt1Ci": {
+        "Lower": 0.7503348787704218,
+        "Upper": 0.977780066308908
+      },
+      "CauseAt1RateExclUnavailable": 0.9583333333333334,
+      "CauseAt1CiExclUnavailable": {
+        "Lower": 0.7975777375115778,
+        "Upper": 0.992606734645195
+      },
+      "CauseAt3Hits": 24,
+      "CauseAt3Rate": 0.96,
+      "CauseAt3Ci": {
+        "Lower": 0.8045552759497747,
+        "Upper": 0.9929039496133008
+      },
+      "CauseAt3RateExclUnavailable": 1,
+      "CauseAt3CiExclUnavailable": {
+        "Lower": 0.8620194241710247,
+        "Upper": 1
+      },
+      "ExpectedUnknownRuns": 15,
+      "CompletedExpectedUnknownRuns": 15,
+      "ModelUnknownUnverifiableRuns": 0,
+      "ModelUnknownCorrect": 3,
+      "ModelUnknownRecall": 0.2,
+      "ModelUnknownRecallCi": {
+        "Lower": 0.07047420643610411,
+        "Upper": 0.4518593533465045
+      },
+      "ModelUnknownRecallExclUnavailable": 0.2,
+      "ModelUnknownPredicted": 3,
+      "ModelUnknownPrecision": 1,
+      "ApiUnknownApplicable": true,
+      "ApiUnknownCorrect": 3,
+      "ApiUnknownRecall": 0.2,
+      "ApiUnknownRecallCi": {
+        "Lower": 0.07047420643610411,
+        "Upper": 0.4518593533465045
+      },
+      "ApiUnknownRecallExclUnavailable": 0.2,
+      "ApiUnknownPredicted": 3,
+      "ApiUnknownPrecision": 1,
+      "TotalHypothesesCitations": 146,
+      "ValidCitationsCount": 143,
+      "ValidCitationRate": 0.9794520547945206,
+      "LatencyP50Ms": 13848,
+      "LatencyP95Ms": 20569,
+      "TotalTransportAttempts": 80,
+      "TotalTransportRetries": 0
+    },
+    {
+      "Label": "C_Full_Validated",
+      "TotalRuns": 40,
+      "AiUnavailableRuns": 1,
+      "AiUnavailableKnownCauseRuns": 1,
+      "AiUnavailableUnknownRuns": 0,
+      "KnownCauseRuns": 25,
+      "CompletedKnownCauseRuns": 24,
+      "CauseAt1Hits": 24,
+      "CauseAt1Rate": 0.96,
+      "CauseAt1Ci": {
+        "Lower": 0.8045552759497747,
+        "Upper": 0.9929039496133008
+      },
+      "CauseAt1RateExclUnavailable": 1,
+      "CauseAt1CiExclUnavailable": {
+        "Lower": 0.8620194241710247,
+        "Upper": 1
+      },
+      "CauseAt3Hits": 24,
+      "CauseAt3Rate": 0.96,
+      "CauseAt3Ci": {
+        "Lower": 0.8045552759497747,
+        "Upper": 0.9929039496133008
+      },
+      "CauseAt3RateExclUnavailable": 1,
+      "CauseAt3CiExclUnavailable": {
+        "Lower": 0.8620194241710247,
+        "Upper": 1
+      },
+      "ExpectedUnknownRuns": 15,
+      "CompletedExpectedUnknownRuns": 15,
+      "ModelUnknownUnverifiableRuns": 0,
+      "ModelUnknownCorrect": 3,
+      "ModelUnknownRecall": 0.2,
+      "ModelUnknownRecallCi": {
+        "Lower": 0.07047420643610411,
+        "Upper": 0.4518593533465045
+      },
+      "ModelUnknownRecallExclUnavailable": 0.2,
+      "ModelUnknownPredicted": 3,
+      "ModelUnknownPrecision": 1,
+      "ApiUnknownApplicable": true,
+      "ApiUnknownCorrect": 3,
+      "ApiUnknownRecall": 0.2,
+      "ApiUnknownRecallCi": {
+        "Lower": 0.07047420643610411,
+        "Upper": 0.4518593533465045
+      },
+      "ApiUnknownRecallExclUnavailable": 0.2,
+      "ApiUnknownPredicted": 3,
+      "ApiUnknownPrecision": 1,
+      "TotalHypothesesCitations": 146,
+      "ValidCitationsCount": 143,
+      "ValidCitationRate": 0.9794520547945206,
+      "LatencyP50Ms": 13848,
+      "LatencyP95Ms": 20569,
+      "TotalTransportAttempts": 80,
+      "TotalTransportRetries": 0
+    }
+  ],
+  "Runs": [
+    {
+      "CaseId": "DEV-01",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8419,
+      "InputTokens": 283,
+      "OutputTokens": 234,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:16:22.8548012\u002B00:00 attempt=1 elapsedMs=8348 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-01",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0001",
+        "INC-0004",
+        "INC-0041",
+        "INC-0043"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6935,
+      "InputTokens": 735,
+      "OutputTokens": 255,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:16:32.8480387\u002B00:00 attempt=1 elapsedMs=5357 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-01",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-BLOCKING",
+        "INC-0001",
+        "INC-0004",
+        "DIAG-MISSING-INDEX",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES"
+      ],
+      "LatencyMs": 16268,
+      "InputTokens": 2439,
+      "OutputTokens": 450,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 1
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:16:38.3332765\u002B00:00 attempt=1 elapsedMs=3298 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:16:45.2115148\u002B00:00 attempt=1 elapsedMs=9267 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-02",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7417,
+      "InputTokens": 282,
+      "OutputTokens": 222,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:16:57.0937621\u002B00:00 attempt=1 elapsedMs=7417 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-02",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0001",
+        "INC-0006",
+        "INC-0041"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6489,
+      "InputTokens": 743,
+      "OutputTokens": 241,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:17:05.3885478\u002B00:00 attempt=1 elapsedMs=5613 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-02",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-BLOCKING",
+        "INC-0001",
+        "INC-0006",
+        "DIAG-MISSING-INDEX",
+        "INC-0011",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES"
+      ],
+      "LatencyMs": 15772,
+      "InputTokens": 2447,
+      "OutputTokens": 483,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 1
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:17:11.1450491\u002B00:00 attempt=1 elapsedMs=3147 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:17:17.1994159\u002B00:00 attempt=1 elapsedMs=9570 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-03",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7625,
+      "InputTokens": 281,
+      "OutputTokens": 238,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:17:29.6712422\u002B00:00 attempt=1 elapsedMs=7622 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-03",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "job_failure",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "job_failure",
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0001",
+        "INC-0003",
+        "INC-0021",
+        "INC-0025",
+        "INC-0046"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7761,
+      "InputTokens": 713,
+      "OutputTokens": 337,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:17:38.0550500\u002B00:00 attempt=1 elapsedMs=7048 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-03",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-BLOCKING",
+        "INC-0001",
+        "INC-0003",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-JOB-FAILURES",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 13699,
+      "InputTokens": 2688,
+      "OutputTokens": 352,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 1
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:17:45.2740824\u002B00:00 attempt=1 elapsedMs=3755 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:17:51.2611668\u002B00:00 attempt=1 elapsedMs=7544 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-04",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8922,
+      "InputTokens": 281,
+      "OutputTokens": 247,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:18:07.0896703\u002B00:00 attempt=1 elapsedMs=8899 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-04",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "volume_shift"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "volume_shift"
+      ],
+      "ValidCitations": [
+        "INC-0007",
+        "INC-0008",
+        "INC-0011",
+        "INC-0040"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6329,
+      "InputTokens": 752,
+      "OutputTokens": 309,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:18:16.3894616\u002B00:00 attempt=1 elapsedMs=5984 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-04",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-SLOW-QUERIES",
+        "INC-0007",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 14365,
+      "InputTokens": 2321,
+      "OutputTokens": 383,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 1
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:18:23.0386141\u002B00:00 attempt=1 elapsedMs=3203 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:18:27.0644271\u002B00:00 attempt=1 elapsedMs=9674 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-05",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "blocking"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7586,
+      "InputTokens": 281,
+      "OutputTokens": 236,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:18:43.3931055\u002B00:00 attempt=1 elapsedMs=7585 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-05",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "blocking",
+        "volume_shift"
+      ],
+      "ValidCitations": [
+        "INC-0008",
+        "INC-0006",
+        "INC-0037"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6654,
+      "InputTokens": 763,
+      "OutputTokens": 335,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:18:51.1979320\u002B00:00 attempt=1 elapsedMs=6436 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-05",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-SLOW-QUERIES",
+        "INC-0008",
+        "INC-0009"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-BLOCKING",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 15215,
+      "InputTokens": 2251,
+      "OutputTokens": 357,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:18:57.7705817\u002B00:00 attempt=1 elapsedMs=4112 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:19:05.1559769\u002B00:00 attempt=1 elapsedMs=7693 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-06",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5727,
+      "InputTokens": 285,
+      "OutputTokens": 239,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:19:24.5879657\u002B00:00 attempt=1 elapsedMs=5726 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-06",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "table_growth"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "table_growth"
+      ],
+      "ValidCitations": [
+        "INC-0008",
+        "INC-0011",
+        "INC-0012",
+        "INC-0058"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5876,
+      "InputTokens": 765,
+      "OutputTokens": 310,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:19:30.4955642\u002B00:00 attempt=1 elapsedMs=5696 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-06",
+      "Repetition": 1,
+      "Scenario": "slow-queries",
+      "ExpectedCause": "slow_query",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-SLOW-QUERIES",
+        "INC-0008",
+        "DIAG-MISSING-INDEX",
+        "INC-0011",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 13695,
+      "InputTokens": 2325,
+      "OutputTokens": 494,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:19:36.4769278\u002B00:00 attempt=1 elapsedMs=3045 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:19:40.6298173\u002B00:00 attempt=1 elapsedMs=9258 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-07",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "deployment_config",
+        "slow_query",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5027,
+      "InputTokens": 283,
+      "OutputTokens": 244,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:19:50.3610962\u002B00:00 attempt=1 elapsedMs=5012 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-07",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query",
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "INC-0011",
+        "INC-0012",
+        "INC-0008"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6097,
+      "InputTokens": 763,
+      "OutputTokens": 312,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:19:55.4761865\u002B00:00 attempt=1 elapsedMs=5999 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-07",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0011",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 13363,
+      "InputTokens": 2337,
+      "OutputTokens": 450,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:20:01.5413234\u002B00:00 attempt=1 elapsedMs=3732 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:20:06.1168819\u002B00:00 attempt=1 elapsedMs=8722 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-08",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7362,
+      "InputTokens": 280,
+      "OutputTokens": 271,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:20:20.7869254\u002B00:00 attempt=1 elapsedMs=7362 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-08",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "INC-0011",
+        "INC-0012",
+        "INC-0014",
+        "INC-0058"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6722,
+      "InputTokens": 734,
+      "OutputTokens": 241,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:20:29.2538662\u002B00:00 attempt=1 elapsedMs=5617 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-08",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0011",
+        "INC-0012",
+        "INC-0014"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-DUPLICATES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 20569,
+      "InputTokens": 2458,
+      "OutputTokens": 503,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:20:36.2538009\u002B00:00 attempt=1 elapsedMs=6971 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:20:46.0713653\u002B00:00 attempt=1 elapsedMs=9556 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-09",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7997,
+      "InputTokens": 285,
+      "OutputTokens": 277,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:21:00.9411169\u002B00:00 attempt=1 elapsedMs=7988 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-09",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "blocking"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "blocking"
+      ],
+      "ValidCitations": [
+        "INC-0008",
+        "INC-0011",
+        "INC-0012",
+        "INC-0001",
+        "INC-0006"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8507,
+      "InputTokens": 764,
+      "OutputTokens": 394,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:21:09.5825121\u002B00:00 attempt=1 elapsedMs=7862 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-09",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-BLOCKING",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 17593,
+      "InputTokens": 2326,
+      "OutputTokens": 427,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:21:17.7385054\u002B00:00 attempt=1 elapsedMs=4838 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:21:25.7813396\u002B00:00 attempt=1 elapsedMs=9255 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-10",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "table_growth",
+        "other",
+        "job_failure"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8754,
+      "InputTokens": 280,
+      "OutputTokens": 266,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:21:48.8584093\u002B00:00 attempt=1 elapsedMs=8753 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-10",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "table_growth"
+      ],
+      "ValidatedCauseCodes": [
+        "table_growth"
+      ],
+      "ValidCitations": [
+        "INC-0016",
+        "INC-0019",
+        "INC-0020"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3895,
+      "InputTokens": 695,
+      "OutputTokens": 178,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:21:58.0957478\u002B00:00 attempt=1 elapsedMs=3412 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-10",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "table_growth",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "table_growth",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-TABLE-GROWTH",
+        "INC-0016",
+        "INC-0019",
+        "INC-0020",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-TABLE-GROWTH",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 12868,
+      "InputTokens": 2819,
+      "OutputTokens": 537,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:22:01.5403542\u002B00:00 attempt=1 elapsedMs=2806 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:22:05.3720280\u002B00:00 attempt=1 elapsedMs=9004 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-11",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "table_growth",
+        "slow_query",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7897,
+      "InputTokens": 281,
+      "OutputTokens": 254,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:22:19.3190977\u002B00:00 attempt=1 elapsedMs=7896 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-11",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "table_growth"
+      ],
+      "ValidatedCauseCodes": [
+        "table_growth"
+      ],
+      "ValidCitations": [
+        "INC-0016",
+        "INC-0018",
+        "INC-0020"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5934,
+      "InputTokens": 710,
+      "OutputTokens": 210,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:22:28.2196561\u002B00:00 attempt=1 elapsedMs=4931 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-11",
+      "Repetition": 1,
+      "Scenario": "table-growth",
+      "ExpectedCause": "table_growth",
+      "Mode": "Full",
+      "FinalStatus": 2,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-TABLE-GROWTH",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 17190,
+      "InputTokens": 965,
+      "OutputTokens": 98,
+      "Warning": "AI hypothesis generation failed: Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $.unknown.missing[3] | LineNumber: 0 | BytePositionInLine: 1677.",
+      "ModelDeclaredStatus": "AiUnavailable",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:22:33.3405224\u002B00:00 attempt=1 elapsedMs=3186 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:22:38.3228335\u002B00:00 attempt=1 elapsedMs=11606 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-12",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "other",
+        "blocking"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5597,
+      "InputTokens": 281,
+      "OutputTokens": 208,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:22:54.1951634\u002B00:00 attempt=1 elapsedMs=5593 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-12",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0021",
+        "INC-0006",
+        "INC-0060",
+        "INC-0011"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7256,
+      "InputTokens": 716,
+      "OutputTokens": 348,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:23:00.1906315\u002B00:00 attempt=1 elapsedMs=6854 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-12",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-JOB-FAILURES",
+        "INC-0021",
+        "INC-0023",
+        "DIAG-MISSING-INDEX",
+        "INC-0011"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-BLOCKING",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 15235,
+      "InputTokens": 2286,
+      "OutputTokens": 571,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:23:07.1508216\u002B00:00 attempt=1 elapsedMs=2784 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:23:11.1819023\u002B00:00 attempt=1 elapsedMs=11098 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-13",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "slow_query",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7596,
+      "InputTokens": 279,
+      "OutputTokens": 246,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:23:22.7066303\u002B00:00 attempt=1 elapsedMs=7595 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-13",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "slow_query",
+        "stock_payment_mismatch"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "slow_query",
+        "stock_payment_mismatch"
+      ],
+      "ValidCitations": [
+        "INC-0022",
+        "INC-0025",
+        "INC-0007",
+        "INC-0028"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6477,
+      "InputTokens": 712,
+      "OutputTokens": 287,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:23:31.0809596\u002B00:00 attempt=1 elapsedMs=5704 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-13",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-JOB-FAILURES",
+        "INC-0025",
+        "INC-0022",
+        "DIAG-JOB-FAILURES",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 22857,
+      "InputTokens": 3299,
+      "OutputTokens": 478,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:23:37.3733735\u002B00:00 attempt=1 elapsedMs=5689 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:23:48.5943136\u002B00:00 attempt=1 elapsedMs=10993 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-14",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "other",
+        "blocking"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 9850,
+      "InputTokens": 281,
+      "OutputTokens": 178,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:24:04.4437057\u002B00:00 attempt=1 elapsedMs=9843 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-14",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0021",
+        "INC-0025",
+        "INC-0046",
+        "INC-0003",
+        "INC-0060",
+        "INC-0046"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8839,
+      "InputTokens": 701,
+      "OutputTokens": 309,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:24:15.4977463\u002B00:00 attempt=1 elapsedMs=7744 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-14",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "job_failure",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-JOB-FAILURES",
+        "INC-0021",
+        "INC-0025",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-BLOCKING",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 20640,
+      "InputTokens": 2368,
+      "OutputTokens": 534,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:24:23.5789259\u002B00:00 attempt=1 elapsedMs=5108 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:24:31.1277230\u002B00:00 attempt=1 elapsedMs=12770 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-15",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "job_failure",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 12389,
+      "InputTokens": 279,
+      "OutputTokens": 299,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:24:46.4879203\u002B00:00 attempt=1 elapsedMs=12383 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-15",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidCitations": [
+        "INC-0026",
+        "INC-0027",
+        "INC-0028"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6485,
+      "InputTokens": 707,
+      "OutputTokens": 174,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:25:00.4616509\u002B00:00 attempt=1 elapsedMs=5136 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-15",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-JOB-FAILURES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 13255,
+      "InputTokens": 2274,
+      "OutputTokens": 479,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:25:05.6505636\u002B00:00 attempt=1 elapsedMs=2945 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:25:09.8202725\u002B00:00 attempt=1 elapsedMs=9032 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-16",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "job_failure",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 9645,
+      "InputTokens": 280,
+      "OutputTokens": 263,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:25:19.3958775\u002B00:00 attempt=1 elapsedMs=9642 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-16",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidCitations": [
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "INC-0029",
+        "INC-0030"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5236,
+      "InputTokens": 701,
+      "OutputTokens": 244,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:25:29.3640657\u002B00:00 attempt=1 elapsedMs=4918 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-16",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "INC-0029",
+        "INC-0030",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-MISSING-INDEX",
+        "DIAG-DUPLICATES",
+        "DIAG-JOB-FAILURES"
+      ],
+      "LatencyMs": 13761,
+      "InputTokens": 2191,
+      "OutputTokens": 446,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:25:34.4167756\u002B00:00 attempt=1 elapsedMs=3110 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:25:38.8969716\u002B00:00 attempt=1 elapsedMs=9147 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-17",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "stock_payment_mismatch",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7205,
+      "InputTokens": 278,
+      "OutputTokens": 272,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:25:48.5931334\u002B00:00 attempt=1 elapsedMs=7204 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-17",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "external_dependency",
+        "blocking"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records",
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0031",
+        "INC-0034",
+        "INC-0035",
+        "INC-0035"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6388,
+      "InputTokens": 695,
+      "OutputTokens": 295,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:25:56.1428148\u002B00:00 attempt=1 elapsedMs=6050 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-17",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0031",
+        "INC-0032",
+        "INC-0034",
+        "INC-0035",
+        "DIAG-DUPLICATES",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-DUPLICATES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 15065,
+      "InputTokens": 3004,
+      "OutputTokens": 481,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 1
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:26:02.2277351\u002B00:00 attempt=1 elapsedMs=3786 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:26:06.9434967\u002B00:00 attempt=1 elapsedMs=10314 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-18",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "other",
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7402,
+      "InputTokens": 280,
+      "OutputTokens": 235,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:26:17.8982225\u002B00:00 attempt=1 elapsedMs=7399 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-18",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records",
+        "other"
+      ],
+      "ValidCitations": [
+        "INC-0032",
+        "INC-0033",
+        "INC-0059"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6250,
+      "InputTokens": 691,
+      "OutputTokens": 296,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:26:25.5311221\u002B00:00 attempt=1 elapsedMs=6022 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-18",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-DUPLICATES",
+        "INC-0032",
+        "INC-0033",
+        "INC-0035",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-DUPLICATES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 13377,
+      "InputTokens": 3001,
+      "OutputTokens": 487,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 1
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:26:31.5808137\u002B00:00 attempt=1 elapsedMs=2383 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:26:34.8649187\u002B00:00 attempt=1 elapsedMs=10066 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-19",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "blocking",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8716,
+      "InputTokens": 279,
+      "OutputTokens": 230,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:26:46.7079397\u002B00:00 attempt=1 elapsedMs=8714 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-19",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "volume_shift",
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "volume_shift",
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0036",
+        "INC-0037",
+        "INC-0040",
+        "INC-0041",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7408,
+      "InputTokens": 730,
+      "OutputTokens": 319,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:26:56.0395138\u002B00:00 attempt=1 elapsedMs=6859 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-19",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "volume_shift",
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "volume_shift",
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-VOLUME-SHIFT",
+        "INC-0036",
+        "INC-0037",
+        "INC-0040",
+        "INC-0041",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [
+        "DIAG-SLOW-QUERIES"
+      ],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-BLOCKING"
+      ],
+      "LatencyMs": 15039,
+      "InputTokens": 2738,
+      "OutputTokens": 548,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:27:02.9345326\u002B00:00 attempt=1 elapsedMs=2855 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:27:06.8376460\u002B00:00 attempt=1 elapsedMs=11107 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-20",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "external_dependency",
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 9935,
+      "InputTokens": 283,
+      "OutputTokens": 238,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:27:19.1569791\u002B00:00 attempt=1 elapsedMs=9933 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-20",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "volume_shift",
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "volume_shift",
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0036",
+        "INC-0038",
+        "INC-0040",
+        "INC-0041",
+        "INC-0040",
+        "INC-0041",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8366,
+      "InputTokens": 726,
+      "OutputTokens": 415,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:27:30.3206981\u002B00:00 attempt=1 elapsedMs=7242 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-20",
+      "Repetition": 1,
+      "Scenario": "volume-shift",
+      "ExpectedCause": "volume_shift",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "volume_shift",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "volume_shift",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-VOLUME-SHIFT",
+        "INC-0036",
+        "INC-0038",
+        "INC-0040",
+        "INC-0041",
+        "DIAG-MISSING-INDEX",
+        "INC-0012"
+      ],
+      "RejectedCitations": [
+        "DIAG-SLOW-QUERIES"
+      ],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "LatencyMs": 16679,
+      "InputTokens": 2792,
+      "OutputTokens": 578,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:27:37.7338238\u002B00:00 attempt=1 elapsedMs=3356 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:27:42.2314174\u002B00:00 attempt=1 elapsedMs=11986 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-21",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 10274,
+      "InputTokens": 281,
+      "OutputTokens": 103,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:27:55.5117986\u002B00:00 attempt=1 elapsedMs=10269 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-21",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "external_dependency",
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0045"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7936,
+      "InputTokens": 677,
+      "OutputTokens": 194,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:28:09.0718904\u002B00:00 attempt=1 elapsedMs=4764 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-21",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0028",
+        "DIAG-SLOW-QUERIES",
+        "INC-0038",
+        "INC-0040"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "LatencyMs": 14180,
+      "InputTokens": 2746,
+      "OutputTokens": 477,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 1
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:28:13.9346922\u002B00:00 attempt=1 elapsedMs=4000 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:28:19.4543112\u002B00:00 attempt=1 elapsedMs=8565 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-22",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "deployment_config",
+        "other",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7438,
+      "InputTokens": 284,
+      "OutputTokens": 227,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:28:28.3267925\u002B00:00 attempt=1 elapsedMs=7437 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-22",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "INC-0012",
+        "INC-0038"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4079,
+      "InputTokens": 714,
+      "OutputTokens": 155,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:28:36.1832229\u002B00:00 attempt=1 elapsedMs=3667 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-22",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-BLOCKING"
+      ],
+      "LatencyMs": 9223,
+      "InputTokens": 1993,
+      "OutputTokens": 246,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:28:39.9174800\u002B00:00 attempt=1 elapsedMs=2838 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:28:43.8287229\u002B00:00 attempt=1 elapsedMs=5245 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-23",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "deployment_config",
+        "other",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7141,
+      "InputTokens": 279,
+      "OutputTokens": 274,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:28:49.3141054\u002B00:00 attempt=1 elapsedMs=7139 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-23",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "deployment_config",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4720,
+      "InputTokens": 690,
+      "OutputTokens": 191,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:28:56.9101358\u002B00:00 attempt=1 elapsedMs=4315 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-23",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "deployment_config",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "deployment_config",
+        "other"
+      ],
+      "ValidCitations": [
+        "INC-0018",
+        "INC-0020",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-TABLE-GROWTH",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-DUPLICATES",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 11939,
+      "InputTokens": 1975,
+      "OutputTokens": 351,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:29:01.2547740\u002B00:00 attempt=1 elapsedMs=3333 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:29:05.5492034\u002B00:00 attempt=1 elapsedMs=7615 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-24",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4074,
+      "InputTokens": 283,
+      "OutputTokens": 89,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:29:13.4882157\u002B00:00 attempt=1 elapsedMs=4073 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-24",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "external_dependency",
+        "volume_shift"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "external_dependency",
+        "volume_shift"
+      ],
+      "ValidCitations": [
+        "INC-0021",
+        "INC-0025",
+        "INC-0041",
+        "INC-0039",
+        "INC-0040"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6536,
+      "InputTokens": 703,
+      "OutputTokens": 334,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:29:17.8049338\u002B00:00 attempt=1 elapsedMs=6294 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-24",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "missing_index",
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0041"
+      ],
+      "RejectedCitations": [
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 13050,
+      "InputTokens": 1997,
+      "OutputTokens": 450,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:29:24.1321615\u002B00:00 attempt=1 elapsedMs=3749 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:29:28.6946776\u002B00:00 attempt=1 elapsedMs=8455 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-25",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4592,
+      "InputTokens": 280,
+      "OutputTokens": 81,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:29:37.7001411\u002B00:00 attempt=1 elapsedMs=4591 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-25",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "other"
+      ],
+      "ValidCitations": [
+        "INC-0053"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3946,
+      "InputTokens": 678,
+      "OutputTokens": 152,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:29:43.3190715\u002B00:00 attempt=1 elapsedMs=3112 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-25",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 10659,
+      "InputTokens": 1881,
+      "OutputTokens": 254,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:29:46.7803938\u002B00:00 attempt=1 elapsedMs=3263 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:29:51.0252054\u002B00:00 attempt=1 elapsedMs=6065 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-26",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6933,
+      "InputTokens": 285,
+      "OutputTokens": 246,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:30:00.3331868\u002B00:00 attempt=1 elapsedMs=6931 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-26",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "INC-0001",
+        "INC-0006",
+        "INC-0002"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 9729,
+      "InputTokens": 751,
+      "OutputTokens": 224,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:30:09.1922034\u002B00:00 attempt=1 elapsedMs=7817 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-26",
+      "Repetition": 1,
+      "Scenario": "blocking",
+      "ExpectedCause": "blocking",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "blocking",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-BLOCKING",
+        "INC-0001",
+        "INC-0002",
+        "INC-0003",
+        "INC-0006",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 13848,
+      "InputTokens": 2453,
+      "OutputTokens": 428,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:30:17.3292223\u002B00:00 attempt=1 elapsedMs=4031 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:30:22.2489650\u002B00:00 attempt=1 elapsedMs=8670 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-27",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "deployment_config",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6444,
+      "InputTokens": 282,
+      "OutputTokens": 237,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:30:31.7913751\u002B00:00 attempt=1 elapsedMs=6443 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-27",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "INC-0011",
+        "INC-0012",
+        "INC-0058"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5640,
+      "InputTokens": 759,
+      "OutputTokens": 274,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:30:38.4153172\u002B00:00 attempt=1 elapsedMs=5462 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-27",
+      "Repetition": 1,
+      "Scenario": "missing-index",
+      "ExpectedCause": "missing_index",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0011",
+        "INC-0012",
+        "INC-0013"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 14791,
+      "InputTokens": 2442,
+      "OutputTokens": 504,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:30:43.9197745\u002B00:00 attempt=1 elapsedMs=4509 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:30:49.2843541\u002B00:00 attempt=1 elapsedMs=9385 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-28",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "external_dependency",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8877,
+      "InputTokens": 281,
+      "OutputTokens": 224,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:30:59.6300001\u002B00:00 attempt=1 elapsedMs=8854 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-28",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure"
+      ],
+      "ValidCitations": [
+        "INC-0021",
+        "INC-0022",
+        "INC-0023"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4057,
+      "InputTokens": 694,
+      "OutputTokens": 176,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:31:08.8131923\u002B00:00 attempt=1 elapsedMs=3733 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-28",
+      "Repetition": 1,
+      "Scenario": "job-failure",
+      "ExpectedCause": "job_failure",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "blocking"
+      ],
+      "ValidatedCauseCodes": [
+        "job_failure",
+        "blocking"
+      ],
+      "ValidCitations": [
+        "DIAG-JOB-FAILURES",
+        "INC-0021",
+        "INC-0023",
+        "DIAG-JOB-FAILURES"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-DUPLICATES",
+        "DIAG-STOCK-PAYMENT-MISMATCH"
+      ],
+      "LatencyMs": 20491,
+      "InputTokens": 2306,
+      "OutputTokens": 338,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:31:12.6122672\u002B00:00 attempt=1 elapsedMs=3931 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:31:18.7753276\u002B00:00 attempt=1 elapsedMs=14283 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-29",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "job_failure",
+        "stock_payment_mismatch",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8237,
+      "InputTokens": 281,
+      "OutputTokens": 251,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:31:35.3474123\u002B00:00 attempt=1 elapsedMs=8234 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-29",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch"
+      ],
+      "ValidCitations": [
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "INC-0030"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7614,
+      "InputTokens": 716,
+      "OutputTokens": 223,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:31:44.5251837\u002B00:00 attempt=1 elapsedMs=6731 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-29",
+      "Repetition": 1,
+      "Scenario": "stock-mismatch",
+      "ExpectedCause": "stock_payment_mismatch",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "stock_payment_mismatch",
+        "missing_index",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "INC-0026",
+        "INC-0027",
+        "INC-0028",
+        "INC-0030",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-MISSING-INDEX",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 18862,
+      "InputTokens": 3181,
+      "OutputTokens": 596,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 1
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:31:51.6602702\u002B00:00 attempt=1 elapsedMs=5544 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:31:58.3824288\u002B00:00 attempt=1 elapsedMs=11737 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-30",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "stock_payment_mismatch",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7359,
+      "InputTokens": 282,
+      "OutputTokens": 246,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:32:10.4360542\u002B00:00 attempt=1 elapsedMs=7359 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-30",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records"
+      ],
+      "ValidCitations": [
+        "INC-0031",
+        "INC-0032",
+        "INC-0034",
+        "INC-0035"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5538,
+      "InputTokens": 685,
+      "OutputTokens": 253,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:32:18.0320293\u002B00:00 attempt=1 elapsedMs=5304 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-30",
+      "Repetition": 1,
+      "Scenario": "duplicates",
+      "ExpectedCause": "duplicate_records",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "duplicate_records",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "duplicate_records",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-DUPLICATES",
+        "INC-0031",
+        "INC-0032",
+        "INC-0034",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-DUPLICATES",
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 12555,
+      "InputTokens": 2259,
+      "OutputTokens": 424,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:32:23.3757061\u002B00:00 attempt=1 elapsedMs=3363 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:32:28.1484687\u002B00:00 attempt=1 elapsedMs=7743 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-31",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5997,
+      "InputTokens": 287,
+      "OutputTokens": 125,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:32:36.2413062\u002B00:00 attempt=1 elapsedMs=5996 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-31",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "deployment_config",
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5008,
+      "InputTokens": 690,
+      "OutputTokens": 199,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:32:42.6043480\u002B00:00 attempt=1 elapsedMs=4663 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-31",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-MISSING-INDEX",
+        "DIAG-BLOCKING",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-DUPLICATES"
+      ],
+      "LatencyMs": 7956,
+      "InputTokens": 1878,
+      "OutputTokens": 180,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:32:47.2964709\u002B00:00 attempt=1 elapsedMs=2990 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:32:51.0299598\u002B00:00 attempt=1 elapsedMs=4175 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-32",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4394,
+      "InputTokens": 284,
+      "OutputTokens": 117,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:32:55.7828550\u002B00:00 attempt=1 elapsedMs=4390 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-32",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "deployment_config"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3596,
+      "InputTokens": 670,
+      "OutputTokens": 137,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:00.4294312\u002B00:00 attempt=1 elapsedMs=3401 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-32",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-DUPLICATES",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 9680,
+      "InputTokens": 1969,
+      "OutputTokens": 272,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:03.8729741\u002B00:00 attempt=1 elapsedMs=2936 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:33:07.9181970\u002B00:00 attempt=1 elapsedMs=5593 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-33",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3054,
+      "InputTokens": 282,
+      "OutputTokens": 72,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:13.8895557\u002B00:00 attempt=1 elapsedMs=3053 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-33",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "other"
+      ],
+      "ValidCitations": [
+        "INC-0057"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3365,
+      "InputTokens": 677,
+      "OutputTokens": 134,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:17.1107827\u002B00:00 attempt=1 elapsedMs=3216 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-33",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "other",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "other",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0057",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 12231,
+      "InputTokens": 2145,
+      "OutputTokens": 442,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:20.3686343\u002B00:00 attempt=1 elapsedMs=3687 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:33:24.8328706\u002B00:00 attempt=1 elapsedMs=7726 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-34",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6938,
+      "InputTokens": 284,
+      "OutputTokens": 93,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:32.9828870\u002B00:00 attempt=1 elapsedMs=6937 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-34",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3537,
+      "InputTokens": 721,
+      "OutputTokens": 114,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:40.4254916\u002B00:00 attempt=1 elapsedMs=3226 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-34",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-BLOCKING",
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 11002,
+      "InputTokens": 1895,
+      "OutputTokens": 170,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-BLOCKING",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:43.7878401\u002B00:00 attempt=1 elapsedMs=3799 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:33:48.7591721\u002B00:00 attempt=1 elapsedMs=5894 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-35",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6410,
+      "InputTokens": 280,
+      "OutputTokens": 87,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:33:55.4113198\u002B00:00 attempt=1 elapsedMs=6409 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-35",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "other",
+        "external_dependency",
+        "slow_query"
+      ],
+      "ValidatedCauseCodes": [
+        "other",
+        "external_dependency",
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "INC-0053",
+        "INC-0045",
+        "INC-0058"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8351,
+      "InputTokens": 695,
+      "OutputTokens": 312,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:02.5217656\u002B00:00 attempt=1 elapsedMs=7658 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-35",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-TABLE-GROWTH",
+        "DIAG-VOLUME-SHIFT"
+      ],
+      "LatencyMs": 13283,
+      "InputTokens": 1982,
+      "OutputTokens": 262,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:10.7809793\u002B00:00 attempt=1 elapsedMs=4296 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:34:16.0060788\u002B00:00 attempt=1 elapsedMs=7472 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-36",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3212,
+      "InputTokens": 283,
+      "OutputTokens": 86,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:24.1436183\u002B00:00 attempt=1 elapsedMs=3212 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-36",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "slow_query",
+        "missing_index",
+        "other"
+      ],
+      "ValidatedCauseCodes": [
+        "slow_query"
+      ],
+      "ValidCitations": [
+        "INC-0008"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 6272,
+      "InputTokens": 741,
+      "OutputTokens": 293,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:27.6337265\u002B00:00 attempt=1 elapsedMs=5995 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-36",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-SLOW-QUERIES",
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 12013,
+      "InputTokens": 2047,
+      "OutputTokens": 252,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:33.7481694\u002B00:00 attempt=1 elapsedMs=4834 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:34:40.3418731\u002B00:00 attempt=1 elapsedMs=5301 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-37",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5422,
+      "InputTokens": 282,
+      "OutputTokens": 82,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:46.0649109\u002B00:00 attempt=1 elapsedMs=5421 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-37",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "external_dependency"
+      ],
+      "ValidatedCauseCodes": [
+        "external_dependency"
+      ],
+      "ValidCitations": [
+        "INC-0044"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 3123,
+      "InputTokens": 711,
+      "OutputTokens": 135,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:51.7560993\u002B00:00 attempt=1 elapsedMs=2860 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-37",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "external_dependency",
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "INC-0044",
+        "DIAG-MISSING-INDEX"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-SLOW-QUERIES",
+        "DIAG-MISSING-INDEX"
+      ],
+      "LatencyMs": 13163,
+      "InputTokens": 2199,
+      "OutputTokens": 433,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:34:54.7372610\u002B00:00 attempt=1 elapsedMs=4475 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:34:59.9857069\u002B00:00 attempt=1 elapsedMs=7795 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-38",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5018,
+      "InputTokens": 284,
+      "OutputTokens": 89,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:35:08.0764919\u002B00:00 attempt=1 elapsedMs=5016 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-38",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4103,
+      "InputTokens": 710,
+      "OutputTokens": 84,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:35:13.4618549\u002B00:00 attempt=1 elapsedMs=3744 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-38",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-JOB-FAILURES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-STOCK-PAYMENT-MISMATCH",
+        "DIAG-DUPLICATES"
+      ],
+      "LatencyMs": 15467,
+      "InputTokens": 1902,
+      "OutputTokens": 207,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:35:17.3946055\u002B00:00 attempt=1 elapsedMs=4480 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:35:24.2623295\u002B00:00 attempt=1 elapsedMs=8409 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-39",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 7500,
+      "InputTokens": 283,
+      "OutputTokens": 90,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:35:33.6682558\u002B00:00 attempt=1 elapsedMs=7494 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-39",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [
+        "other"
+      ],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 5423,
+      "InputTokens": 689,
+      "OutputTokens": 146,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:35:41.6439003\u002B00:00 attempt=1 elapsedMs=4961 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-39",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0014"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-DUPLICATES",
+        "DIAG-MISSING-INDEX",
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-TABLE-GROWTH"
+      ],
+      "LatencyMs": 14224,
+      "InputTokens": 1982,
+      "OutputTokens": 301,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-DUPLICATES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:35:47.0493410\u002B00:00 attempt=1 elapsedMs=3464 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:35:51.8684077\u002B00:00 attempt=1 elapsedMs=8967 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-40",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "DescriptionOnly",
+      "FinalStatus": 1,
+      "RawRankedCauseCodes": [],
+      "ValidatedCauseCodes": [],
+      "ValidCitations": [],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 4225,
+      "InputTokens": 285,
+      "OutputTokens": 101,
+      "Warning": null,
+      "ModelDeclaredStatus": "InsufficientEvidence",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:36:01.4119926\u002B00:00 attempt=1 elapsedMs=4224 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-40",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "WithIncidents",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "external_dependency",
+        "volume_shift"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index",
+        "external_dependency",
+        "volume_shift"
+      ],
+      "ValidCitations": [
+        "INC-0012",
+        "INC-0015",
+        "INC-0041",
+        "INC-0040"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [],
+      "LatencyMs": 8390,
+      "InputTokens": 722,
+      "OutputTokens": 386,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [],
+      "TransportAttempts": 1,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:36:06.0687566\u002B00:00 attempt=1 elapsedMs=7504 outcome=ok isRetry=False willRetry=False"
+      ]
+    },
+    {
+      "CaseId": "DEV-40",
+      "Repetition": 1,
+      "Scenario": "healthy",
+      "ExpectedCause": "unknown",
+      "Mode": "Full",
+      "FinalStatus": 0,
+      "RawRankedCauseCodes": [
+        "missing_index",
+        "volume_shift"
+      ],
+      "ValidatedCauseCodes": [
+        "missing_index"
+      ],
+      "ValidCitations": [
+        "DIAG-MISSING-INDEX",
+        "INC-0012"
+      ],
+      "RejectedCitations": [],
+      "ExecutedDiagnostics": [
+        "DIAG-VOLUME-SHIFT",
+        "DIAG-MISSING-INDEX",
+        "DIAG-JOB-FAILURES",
+        "DIAG-SLOW-QUERIES"
+      ],
+      "LatencyMs": 15176,
+      "InputTokens": 2769,
+      "OutputTokens": 398,
+      "Warning": null,
+      "ModelDeclaredStatus": "Hypotheses",
+      "DiagnosticDetails": [
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "Status": 0,
+          "Severity": 2
+        },
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "Status": 0,
+          "Severity": 0
+        },
+        {
+          "Id": "DIAG-SLOW-QUERIES",
+          "Status": 0,
+          "Severity": 0
+        }
+      ],
+      "TransportAttempts": 2,
+      "TransportRetries": 0,
+      "TransportLog": [
+        "2026-12-27T18:36:14.2048651\u002B00:00 attempt=1 elapsedMs=4421 outcome=ok isRetry=False willRetry=False",
+        "2026-12-27T18:36:19.8282499\u002B00:00 attempt=1 elapsedMs=9397 outcome=ok isRetry=False willRetry=False"
+      ]
+    }
+  ]
+}
