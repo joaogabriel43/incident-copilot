@@ -70,6 +70,42 @@ public class AnalysisUnitTests
         ["DIAG-BLOCKING"]);
 
     [Fact]
+    public void PromptBuilder_mode_full_separates_abnormal_normal_and_unavailable_diagnostics()
+    {
+        DiagnosticExecutionResult[] diags =
+        [
+            new("DIAG-JOB-FAILURES", Guid.NewGuid(), new Dictionary<string, object?>(), DiagnosticRunStatus.Ok, 10, 2, false,
+                new DiagnosticFinding(FindingSeverity.Critical, "2 failed jobs", ["InventorySync failed"]), []),
+            new("DIAG-BLOCKING", Guid.NewGuid(), new Dictionary<string, object?>(), DiagnosticRunStatus.Ok, 5, 0, false,
+                new DiagnosticFinding(FindingSeverity.None, "No active blocking", []), []),
+            new("DIAG-SLOW-QUERIES", Guid.NewGuid(), new Dictionary<string, object?>(), DiagnosticRunStatus.Timeout, 5000, 0, false,
+                new DiagnosticFinding(FindingSeverity.None, "Timed out", []), [], "Command timeout after 5s.")
+        ];
+
+        var (sysPrompt, usrPrompt) = PromptBuilder.BuildHypothesisMessages(
+            AnalysisMode.Full,
+            "Catalog stock sync is failing overnight.",
+            [SampleIncident],
+            diags);
+
+        Assert.Contains("abnormalFindings", sysPrompt, StringComparison.Ordinal);
+        Assert.Contains("verifiedNormal", sysPrompt, StringComparison.Ordinal);
+        Assert.Contains("unavailableDiagnostics", sysPrompt, StringComparison.Ordinal);
+
+        var start = usrPrompt.IndexOf("<untrusted_data>", StringComparison.Ordinal) + "<untrusted_data>".Length;
+        var end = usrPrompt.IndexOf("</untrusted_data>", StringComparison.Ordinal);
+        using var doc = System.Text.Json.JsonDocument.Parse(usrPrompt[start..end].Trim());
+        var root = doc.RootElement;
+
+        Assert.Single(root.GetProperty("abnormalFindings").EnumerateArray());
+        Assert.Equal("DIAG-JOB-FAILURES", root.GetProperty("abnormalFindings")[0].GetProperty("Id").GetString());
+        Assert.Single(root.GetProperty("verifiedNormal").EnumerateArray());
+        Assert.Equal("DIAG-BLOCKING", root.GetProperty("verifiedNormal")[0].GetProperty("Id").GetString());
+        Assert.Single(root.GetProperty("unavailableDiagnostics").EnumerateArray());
+        Assert.Equal("DIAG-SLOW-QUERIES", root.GetProperty("unavailableDiagnostics")[0].GetProperty("Id").GetString());
+    }
+
+    [Fact]
     public void CitationValidator_and_pipeline_enforce_CauseDiagnosticMap_three_rules()
     {
         // Rule 1: healthy diagnostic is NOT in allowedIds, so citing it fails.

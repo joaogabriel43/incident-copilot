@@ -82,9 +82,11 @@ public static class PromptBuilder
             AnalysisMode.WithIncidents =>
                 "You have the incident description and similar past incidents (no live diagnostics). Cite only INC-#### IDs from the provided list when proposing hypotheses, or respond insufficient_evidence.",
             _ =>
-                "You have the incident description, similar past incidents, and executed read-only SQL diagnostics. " +
-                "Every hypothesis MUST cite at least one valid ID from the provided retrievedIncidents (INC-####) or executed diagnostics (DIAG-* with status Ok or RowLimit). " +
-                "If diagnostics are all healthy or evidence is insufficient to explain the incident, respond with status \"insufficient_evidence\" and list what information is missing."
+                "You have the incident description, similar past incidents, and executed read-only SQL diagnostics split into three lists: " +
+                "abnormalFindings (live anomalies confirmed by SQL Server), verifiedNormal (checked and healthy — NO anomaly found), and unavailableDiagnostics (failed/timed out — inconclusive). " +
+                "Every hypothesis MUST cite at least one valid ID from retrievedIncidents (INC-####) or abnormalFindings (DIAG-*). " +
+                "NEVER cite IDs from verifiedNormal or unavailableDiagnostics, and NEVER propose a cause whose diagnostic is listed in verifiedNormal. " +
+                "If abnormalFindings is empty and retrievedIncidents do not clearly explain the symptom, respond with status \"insufficient_evidence\", hypotheses [], and list what information is missing."
         };
 
         var systemPrompt =
@@ -108,17 +110,35 @@ public static class PromptBuilder
             {
                 description,
                 retrievedIncidents = retrievedIncidents.Select(i => new { i.Id, i.Title, i.Symptoms, i.CauseCode, i.Cause }),
-                diagnostics = diagnostics.Select(d => new
-                {
-                    d.Id,
-                    status = d.Status.ToString(),
-                    severity = d.Finding.Severity.ToString(),
-                    summary = d.Finding.Summary,
-                    facts = d.Finding.Facts,
-                    rowCount = d.RowCount,
-                    truncated = d.Truncated,
-                    sampleRows = d.Rows.Take(5)
-                })
+                abnormalFindings = diagnostics
+                    .Where(d => d.Status is DiagnosticRunStatus.Ok or DiagnosticRunStatus.RowLimit && d.Finding.Severity != FindingSeverity.None)
+                    .Select(d => new
+                    {
+                        d.Id,
+                        status = d.Status.ToString(),
+                        severity = d.Finding.Severity.ToString(),
+                        summary = d.Finding.Summary,
+                        facts = d.Finding.Facts,
+                        rowCount = d.RowCount,
+                        truncated = d.Truncated,
+                        sampleRows = d.Rows.Take(5)
+                    }),
+                verifiedNormal = diagnostics
+                    .Where(d => d.Status is DiagnosticRunStatus.Ok or DiagnosticRunStatus.RowLimit && d.Finding.Severity == FindingSeverity.None)
+                    .Select(d => new
+                    {
+                        d.Id,
+                        status = d.Status.ToString(),
+                        summary = d.Finding.Summary
+                    }),
+                unavailableDiagnostics = diagnostics
+                    .Where(d => d.Status is not (DiagnosticRunStatus.Ok or DiagnosticRunStatus.RowLimit))
+                    .Select(d => new
+                    {
+                        d.Id,
+                        status = d.Status.ToString(),
+                        error = d.ErrorMessage
+                    })
             }
         };
 
