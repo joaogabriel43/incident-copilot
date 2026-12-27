@@ -104,6 +104,7 @@ public sealed class ShopDbInstaller
                 GRANT SELECT ON ops.ErrorLog TO [diag_reader];
                 GRANT SELECT ON ops.TableSizeSnapshots TO [diag_reader];
                 GRANT SELECT ON ops.SimulationClock TO [diag_reader];
+                GRANT VIEW DEFINITION ON SCHEMA::dbo TO [diag_reader];
                 GRANT VIEW DATABASE PERFORMANCE STATE TO [diag_reader];
 
                 DENY INSERT, UPDATE, DELETE, EXECUTE, ALTER TO [diag_reader];

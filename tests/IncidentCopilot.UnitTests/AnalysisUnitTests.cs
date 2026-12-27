@@ -69,6 +69,39 @@ public class AnalysisUnitTests
         ["blocking"],
         ["DIAG-BLOCKING"]);
 
+    private sealed class FinishReasonFakeChatClient(Microsoft.Extensions.AI.ChatFinishReason reason, string text) : Microsoft.Extensions.AI.IChatClient
+    {
+        public Microsoft.Extensions.AI.ChatClientMetadata Metadata { get; } = new("finish-reason-fake");
+        public Task<Microsoft.Extensions.AI.ChatResponse> GetResponseAsync(
+            IEnumerable<Microsoft.Extensions.AI.ChatMessage> messages,
+            Microsoft.Extensions.AI.ChatOptions? options = null,
+            CancellationToken cancellationToken = default)
+            => Task.FromResult(new Microsoft.Extensions.AI.ChatResponse(
+                new Microsoft.Extensions.AI.ChatMessage(Microsoft.Extensions.AI.ChatRole.Assistant, text))
+            {
+                FinishReason = reason
+            });
+        public IAsyncEnumerable<Microsoft.Extensions.AI.ChatResponseUpdate> GetStreamingResponseAsync(
+            IEnumerable<Microsoft.Extensions.AI.ChatMessage> messages,
+            Microsoft.Extensions.AI.ChatOptions? options = null,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public object? GetService(Type serviceType, object? serviceKey = null) => null;
+        public void Dispose() { }
+    }
+
+    [Fact]
+    public async Task Pipeline_records_output_token_limit_hit_and_warning()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var runner = new RecordingDiagnosticRunner();
+        var chat = new FinishReasonFakeChatClient(Microsoft.Extensions.AI.ChatFinishReason.Length, "{\"status\":\"hypotheses\"");
+        var pipeline = new AnalysisPipeline(new StubSearch([SampleIncident]), new StubSearch([SampleIncident]), runner, chat);
+        var result = await pipeline.AnalyzeAsync(new AnalysisRequest("Checkout latency spiked heavily during database peak."), AnalysisMode.DescriptionOnly, ct);
+
+        Assert.True(result.Usage.OutputTokenLimitHit);
+        Assert.Contains("maxOutputTokens", result.Warning ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+    }
+
     [Fact]
     public async Task Pipeline_returns_insufficient_evidence_when_search_returns_zero_incidents_and_no_abnormal_diags()
     {

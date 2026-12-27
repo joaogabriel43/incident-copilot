@@ -77,16 +77,42 @@ public sealed class DiagnosticsIntegrationTests(SqlServerFixture fixture)
 
         try
         {
+            Assert.Equal(diagnosticId, ScenarioManager.ExpectedDiagnosticIdForScenario(scenarioName));
             var runner = fixture.CreateDiagnosticRunner();
-            var result = await runner.RunAsync(diagnosticId, null, cancellationToken: ct);
-            Assert.Equal(DiagnosticRunStatus.Ok, result.Status);
-            Assert.NotEqual(FindingSeverity.None, result.Finding.Severity);
-            Assert.True(result.RowCount > 0);
+            var (matches, violations) = await ScenarioManager.VerifyOnlyExpectedDiagnosticAlarmsAsync(runner, scenarioName, ct);
+            Assert.True(matches, string.Join(" | ", violations));
         }
         finally
         {
             await fixture.Scenarios.Get(scenarioName).DisableAsync(fixture.ShopAdminConnectionString, ct);
         }
+    }
+
+    [Fact]
+    public async Task Slow_queries_followed_by_healthy_leaves_all_8_diagnostics_clean()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await fixture.Scenarios.ResetToHealthyAsync(fixture.ShopAdminConnectionString, ct);
+        var runner = fixture.CreateDiagnosticRunner();
+
+        await fixture.Scenarios.Get("slow-queries").EnableAsync(fixture.ShopAdminConnectionString, ct);
+        var (onlySlow, slowViolations) = await ScenarioManager.VerifyOnlyExpectedDiagnosticAlarmsAsync(runner, "slow-queries", ct);
+        Assert.True(onlySlow, string.Join(" | ", slowViolations));
+
+        await fixture.Scenarios.ResetToHealthyAsync(fixture.ShopAdminConnectionString, ct);
+        var (allHealthy, alarms) = await ScenarioManager.VerifyAllDiagnosticsHealthyAsync(runner, ct);
+        Assert.True(allHealthy, string.Join(" | ", alarms));
+    }
+
+    [Fact]
+    public async Task Diag_reader_resolves_dbo_table_names_without_select_permission()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var conn = new SqlConnection(fixture.DiagReaderConnectionString);
+        await conn.OpenAsync(ct);
+        await using var cmd = new SqlCommand("SELECT OBJECT_SCHEMA_NAME(OBJECT_ID('dbo.OrderItems')) + '.' + OBJECT_NAME(OBJECT_ID('dbo.OrderItems'));", conn);
+        var name = Convert.ToString(await cmd.ExecuteScalarAsync(ct));
+        Assert.Equal("dbo.OrderItems", name);
     }
 
     [Theory]
@@ -96,6 +122,7 @@ public sealed class DiagnosticsIntegrationTests(SqlServerFixture fixture)
     [InlineData("CREATE TABLE dbo.UnauthorizedTable (Id INT);")]
     [InlineData("EXEC sys.sp_query_store_flush_db;")]
     [InlineData("SELECT TOP (1) AuditEventId FROM dbo.AuditEvents;")]
+    [InlineData("SELECT TOP (1) OrderItemId FROM dbo.OrderItems;")]
     public async Task Diag_reader_is_denied_writes_ddl_exec_and_ungranted_tables(string sql)
     {
         var ct = TestContext.Current.CancellationToken;

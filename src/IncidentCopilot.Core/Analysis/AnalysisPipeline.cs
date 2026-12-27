@@ -27,7 +27,7 @@ public sealed record AnalysisPipelineOptions(
     string ModelName = "configured-model",
     float Temperature = 0f,
     long Seed = 42,
-    int MaxOutputTokens = 1024);
+    int MaxOutputTokens = 2048);
 
 public sealed class AnalysisPipeline(
     IIncidentSearch incidentSearch,
@@ -67,6 +67,7 @@ public sealed class AnalysisPipeline(
         var droppedDiagnostics = new List<DroppedDiagnostic>();
         var inputTokens = 0;
         var outputTokens = 0;
+        var outputTokenLimitHit = false;
         using var transportScope = TransportAttemptTracker.BeginScope();
 
         // Step 2: retrieve similar incidents (Modes B and C).
@@ -109,10 +110,12 @@ public sealed class AnalysisPipeline(
                         outputTokens += outTok;
                     },
                     () => usedFallback = true,
+                    () => outputTokenLimitHit = true,
                     cancellationToken);
                 planSpan?.SetTag("plan.selected_count", planned.Count);
                 planSpan?.SetTag("plan.dropped_count", droppedDiagnostics.Count);
                 planSpan?.SetTag("plan.fallback", usedFallback);
+                planSpan?.SetTag("llm.output_token_limit_hit", outputTokenLimitHit);
             }
 
             foreach (var choice in planned)
@@ -150,6 +153,12 @@ public sealed class AnalysisPipeline(
                 var response = await CallChatAsync(hypSystem, hypUser, cancellationToken);
                 inputTokens += (int)(response.Usage?.InputTokenCount ?? 0);
                 outputTokens += (int)(response.Usage?.OutputTokenCount ?? 0);
+                if (response.FinishReason == ChatFinishReason.Length)
+                {
+                    outputTokenLimitHit = true;
+                    hypSpan?.SetTag("llm.output_token_limit_hit", true);
+                    warnings.Add($"LLM output reached maxOutputTokens limit ({_options.MaxOutputTokens}); response may be truncated.");
+                }
 
                 var json = PromptBuilder.StripMarkdownCodeFences(response.Text);
                 llmHypotheses = JsonSerializer.Deserialize<HypothesisLlmResponse>(json, JsonOptions)
@@ -174,7 +183,8 @@ public sealed class AnalysisPipeline(
             LatencyMs: totalSw.ElapsedMilliseconds,
             TransportAttempts: transportSnapshot.Attempts,
             TransportRetries: transportSnapshot.Retries,
-            TransportLog: transportSnapshot.Log);
+            TransportLog: transportSnapshot.Log,
+            OutputTokenLimitHit: outputTokenLimitHit);
 
         AnalysisResponse finalResponse;
         if (llmHypotheses is null)
@@ -304,6 +314,7 @@ public sealed class AnalysisPipeline(
         List<string> warnings,
         Action<int, int> addUsage,
         Action markFallback,
+        Action markTokenLimitHit,
         CancellationToken cancellationToken)
     {
         var (planSystem, planUser) = PromptBuilder.BuildPlannerMessages(description, similarIncidents, _options.MaxDiagnostics);
@@ -313,6 +324,11 @@ public sealed class AnalysisPipeline(
         {
             var response = await CallChatAsync(planSystem, planUser, cancellationToken);
             addUsage((int)(response.Usage?.InputTokenCount ?? 0), (int)(response.Usage?.OutputTokenCount ?? 0));
+            if (response.FinishReason == ChatFinishReason.Length)
+            {
+                markTokenLimitHit();
+                warnings.Add($"Diagnostic planner output reached maxOutputTokens limit ({_options.MaxOutputTokens}); response may be truncated.");
+            }
 
             var json = PromptBuilder.StripMarkdownCodeFences(response.Text);
             planned = JsonSerializer.Deserialize<PlannerLlmResponse>(json, JsonOptions)

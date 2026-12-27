@@ -52,7 +52,8 @@ public sealed record AnalysisUsage(
     long LatencyMs,
     int TransportAttempts = 0,
     int TransportRetries = 0,
-    IReadOnlyList<string>? TransportLog = null);
+    IReadOnlyList<string>? TransportLog = null,
+    bool OutputTokenLimitHit = false);
 
 public sealed record DroppedDiagnostic(
     string RequestedId,

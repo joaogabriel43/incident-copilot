@@ -47,6 +47,27 @@ public class OllamaTransportUnitTests
     }
 
     [Fact]
+    public async Task OllamaNonStreaming_maps_done_reason_length_to_FinishReason_Length()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var handler = new SequenceHttpMessageHandler((_, _) =>
+        {
+            const string json = """
+                {"model":"gemma3:12b","done_reason":"length","message":{"role":"assistant","content":"{\"partial\":"},"prompt_eval_count":50,"eval_count":2048}
+                """;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(json, Encoding.UTF8, "application/json")
+            });
+        });
+
+        using var http = new HttpClient(handler);
+        using var client = new OllamaNonStreamingChatClient(new Uri("http://127.0.0.1:11434/"), "gemma3:12b", http);
+        var response = await client.GetResponseAsync([new ChatMessage(ChatRole.User, "hi")], cancellationToken: ct);
+        Assert.Equal(ChatFinishReason.Length, response.FinishReason);
+    }
+
+    [Fact]
     public async Task OllamaNonStreaming_sends_stream_false_and_parses_usage()
     {
         var ct = TestContext.Current.CancellationToken;

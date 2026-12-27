@@ -77,6 +77,7 @@ BEGIN
         CONSTRAINT FK_OrderItems_Products FOREIGN KEY (ProductId) REFERENCES dbo.Products (ProductId)
     );
     CREATE INDEX IX_OrderItems_OrderId ON dbo.OrderItems (OrderId);
+    CREATE INDEX IX_OrderItems_ProductId ON dbo.OrderItems (ProductId) INCLUDE (OrderId);
 END;
 
 IF OBJECT_ID('dbo.Payments', 'U') IS NULL

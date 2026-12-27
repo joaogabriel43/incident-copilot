@@ -136,9 +136,20 @@ public sealed class OllamaNonStreamingChatClient : IChatClient
                 ? outVal
                 : (long?)null;
 
+            var doneReason = root.TryGetProperty("done_reason", out var reasonEl)
+                ? reasonEl.GetString()
+                : null;
+            ChatFinishReason? finishReason = doneReason?.Trim().ToLowerInvariant() switch
+            {
+                "length" => ChatFinishReason.Length,
+                "stop" => ChatFinishReason.Stop,
+                _ => null
+            };
+
             var chatResponse = new ChatResponse(new ChatMessage(ChatRole.Assistant, content))
             {
                 ModelId = root.TryGetProperty("model", out var modelEl) ? modelEl.GetString() ?? _model : _model,
+                FinishReason = finishReason,
                 Usage = new UsageDetails
                 {
                     InputTokenCount = inputTokens,
