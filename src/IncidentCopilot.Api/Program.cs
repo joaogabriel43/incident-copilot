@@ -9,6 +9,7 @@ using IncidentCopilot.Infrastructure.Ai;
 using IncidentCopilot.Infrastructure.Diagnostics;
 using IncidentCopilot.Infrastructure.Persistence;
 using IncidentCopilot.Infrastructure.Retrieval;
+using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
@@ -16,10 +17,7 @@ using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var configuredUrls = builder.Configuration["Urls"]
-    ?? builder.WebHost.GetSetting("urls")
-    ?? "http://127.0.0.1:5080";
-LoopbackGuard.ValidateUrls([configuredUrls]);
+LoopbackGuard.ValidateConfiguration(builder.Configuration, builder.WebHost.GetSetting("urls"));
 
 builder.Services.AddProblemDetails();
 builder.Services.AddRazorPages();
@@ -131,6 +129,38 @@ builder.Services.AddScoped<AnalysisPipeline>(sp =>
 });
 
 var app = builder.Build();
+
+var loopbackFailed = false;
+app.Lifetime.ApplicationStarted.Register(() =>
+{
+    var server = app.Services.GetService<IServer>();
+    if (string.Equals(server?.GetType().Name, "TestServer", StringComparison.Ordinal))
+    {
+        return;
+    }
+
+    try
+    {
+        LoopbackGuard.ValidateEffectiveAddresses(app.Urls);
+    }
+    catch (Exception ex)
+    {
+        loopbackFailed = true;
+        app.Logger.LogCritical(ex, "Effective server addresses failed loopback guard; stopping application.");
+        app.Lifetime.StopApplication();
+    }
+});
+
+app.Use(async (context, next) =>
+{
+    if (loopbackFailed)
+    {
+        context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        await context.Response.WriteAsync("Server refused non-loopback binding.");
+        return;
+    }
+    await next();
+});
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
