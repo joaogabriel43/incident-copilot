@@ -479,10 +479,32 @@ switch (command)
             | --- | --- | --- | --- | --- | --- |
             {string.Join(Environment.NewLine, mdRows)}
             """;
-        var mdOut = Path.Combine(resultsDir, "threshold-curve.md");
+        var outPath = Path.Combine(resultsDir, "threshold-curve.md");
+        var mdOut = outPath;
         File.WriteAllText(mdOut, md);
         Console.WriteLine(md);
         return 0;
+    }
+    case "injection-bench":
+    {
+        var (_, shop, _) = BuildConnectionStrings();
+        var host = Environment.GetEnvironmentVariable("SQL_HOST") ?? "127.0.0.1,14333";
+        var diagPw = GetEnvOrThrow("DIAG_READER_PASSWORD");
+        var appPw = GetEnvOrThrow("COPILOT_APP_PASSWORD");
+        var diagConn = $"Server={host};User Id=diag_reader;Password={diagPw};Database=ShopDb;TrustServerCertificate=True;Encrypt=False;";
+        var appConn = $"Server={host};User Id=copilot_app;Password={appPw};Database=CopilotDb;TrustServerCertificate=True;Encrypt=False;";
+        var ollamaUrl = Environment.GetEnvironmentVariable("OLLAMA_URL") ?? "http://127.0.0.1:11434/";
+        var chatModel = Environment.GetEnvironmentVariable("OLLAMA_CHAT_MODEL") ?? "gemma3:12b";
+        var embedModel = Environment.GetEnvironmentVariable("OLLAMA_EMBED_MODEL") ?? "nomic-embed-text";
+
+        var reps = 5;
+        var repsIdx = Array.FindIndex(args, a => string.Equals(a, "--reps", StringComparison.OrdinalIgnoreCase));
+        if (repsIdx >= 0 && repsIdx + 1 < args.Length && int.TryParse(args[repsIdx + 1], out var parsedReps))
+        {
+            reps = Math.Clamp(parsedReps, 1, 10);
+        }
+
+        return await EvalRunner.RunInjectionExperimentAsync(shop, diagConn, appConn, ollamaUrl, chatModel, embedModel, reps, minCosineSimilarity: 0.70);
     }
     default:
         Console.WriteLine($"Unknown command '{command}'.");
