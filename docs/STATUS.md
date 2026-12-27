@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-27 (**Sprints 0 a 9 concluídos; `v2-candidate` em fechamento**).
+Última atualização: 2026-12-27 (**Sprints 0 a 9 concluídos, verificados em clone limpo e taggeados até `v2-candidate`**).
 
 ## Progresso dos Sprints
 
@@ -15,8 +15,8 @@
 | 6 | API, tela e observabilidade | Concluído | `sprint-6` | [sprint-6.txt](evidence/sprint-6.txt) |
 | 7 | Fechamento | Concluído | `sprint-7` | [sprint-7.txt](evidence/sprint-7.txt) |
 | 8 | Medição e segurança | Concluído | `sprint-8` | [sprint-8.txt](evidence/sprint-8.txt) |
-| 9 | Raciocínio do modo C | Em verificação | `v2-candidate` | [sprint-9.txt](evidence/sprint-9.txt) |
+| 9 | Raciocínio do modo C | Concluído | `sprint-9` / `v2-candidate` | [sprint-9.txt](evidence/sprint-9.txt) |
 
 ## Próximo Passo Exato
 
-Executar `scripts/verify.ps1 -Sprint 9`, commitar `docs/evidence/sprint-9.txt` e `docs/reports/sprint-9.md`, criar tags `sprint-9` e `v2-candidate`, e parar aguardando avaliação de João (próximo passo sugerido: novo conjunto cego `final-v2` em [docs/BACKLOG.md](BACKLOG.md)).
+Parado em `v2-candidate` aguardando revisão de João. Próximo passo sugerido: criar um conjunto cego inédito `final-v2` (separado do `final.json` histórico da v1) e demais itens em [docs/BACKLOG.md](BACKLOG.md).
