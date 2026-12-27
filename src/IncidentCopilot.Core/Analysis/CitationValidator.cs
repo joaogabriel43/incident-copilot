@@ -78,7 +78,17 @@ public static class CitationValidator
                 continue;
             }
 
+            var hasDiagnosticCitation = validCitations.Any(c => c.StartsWith("DIAG-", StringComparison.Ordinal));
+            var evidenceBasis = hasDiagnosticCitation
+                ? EvidenceBasis.DiagnosticConfirmed
+                : EvidenceBasis.SimilarityOnly;
+
             var confidence = ParseConfidence(draft.Confidence);
+            // Similar past incidents are leads, not proof of live DB state: cap confidence at Medium.
+            if (evidenceBasis == EvidenceBasis.SimilarityOnly && confidence == ConfidenceLevel.High)
+            {
+                confidence = ConfidenceLevel.Medium;
+            }
 
             validHypotheses.Add(new HypothesisResult(
                 Rank: validHypotheses.Count + 1,
@@ -86,7 +96,8 @@ public static class CitationValidator
                 Cause: (draft.Cause ?? string.Empty).Trim(),
                 Confidence: confidence,
                 Citations: validCitations,
-                Evidence: (draft.Evidence ?? string.Empty).Trim()));
+                Evidence: (draft.Evidence ?? string.Empty).Trim(),
+                EvidenceBasis: evidenceBasis));
 
             if (validHypotheses.Count >= maxHypotheses)
             {

@@ -86,7 +86,7 @@
                 <h3>Ranked Hypotheses</h3>
                 <table>
                     <thead>
-                        <tr><th>#</th><th>Cause</th><th>Confidence</th><th>Citations</th><th>Evidence</th></tr>
+                        <tr><th>#</th><th>Cause</th><th>Confidence</th><th>Basis</th><th>Citations</th><th>Evidence</th></tr>
                     </thead>
                     <tbody>
                         @foreach (var h in r.Hypotheses)
@@ -95,6 +95,7 @@
                                 <td>@h.Rank</td>
                                 <td><code>@h.CauseCode</code><br />@h.Cause</td>
                                 <td><span class="badge">@h.Confidence</span></td>
+                                <td><code>@h.EvidenceBasis</code></td>
                                 <td>@string.Join(", ", h.Citations)</td>
                                 <td>@h.Evidence</td>
                             </tr>
@@ -106,6 +107,13 @@
             @if (r.RejectedCitations.Count > 0)
             {
                 <p><strong>Rejected citations (removed by code):</strong> <code>@string.Join(", ", r.RejectedCitations)</code></p>
+            }
+
+            @if (r.ContradictedHypotheses is { Count: > 0 })
+            {
+                <p><strong>Contradicted hypotheses (discarded by healthy diagnostic):</strong>
+                    @string.Join("; ", r.ContradictedHypotheses.Select(c => $"{c.CauseCode} ({c.DiagnosticId})"))
+                </p>
             }
         </section>
 

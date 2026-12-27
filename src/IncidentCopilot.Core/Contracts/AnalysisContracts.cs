@@ -37,7 +37,8 @@ public sealed record HypothesisResult(
     string Cause,
     ConfidenceLevel Confidence,
     IReadOnlyList<string> Citations,
-    string Evidence);
+    string Evidence,
+    EvidenceBasis EvidenceBasis = EvidenceBasis.SimilarityOnly);
 
 public sealed record UnknownReason(
     string Reason,

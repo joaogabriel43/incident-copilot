@@ -80,10 +80,13 @@ public static class PromptBuilder
             AnalysisMode.DescriptionOnly =>
                 "You only have the incident description. Rank up to " + maxHypotheses + " plausible root-cause hypotheses, or respond insufficient_evidence if the description does not indicate a specific cause.",
             AnalysisMode.WithIncidents =>
-                "You have the incident description and similar past incidents (no live diagnostics). Cite only INC-#### IDs from the provided list when proposing hypotheses, or respond insufficient_evidence.",
+                "You have the incident description and similar past incidents (no live diagnostics). " +
+                "Similar past incidents (INC-####) are clues/leads, NOT proof of current database state. " +
+                "Cite only INC-#### IDs from the provided list when proposing hypotheses, or respond insufficient_evidence if no incident clearly applies.",
             _ =>
                 "You have the incident description, similar past incidents, and executed read-only SQL diagnostics. " +
-                "Every hypothesis MUST cite at least one valid ID from the provided retrievedIncidents (INC-####) or executed diagnostics (DIAG-* with status Ok or RowLimit). " +
+                "Similar past incidents (INC-####) are clues/leads, NOT proof of current database state; only live abnormal diagnostics (DIAG-* with status Ok/RowLimit and Severity != None) confirm a current DB anomaly. " +
+                "Every hypothesis MUST cite at least one valid ID from the provided retrievedIncidents (INC-####) or abnormal executed diagnostics (DIAG-*). " +
                 "If diagnostics are all healthy or evidence is insufficient to explain the incident, respond with status \"insufficient_evidence\" and list what information is missing."
         };
 

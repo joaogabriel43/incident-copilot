@@ -113,7 +113,27 @@ public class AnalysisUnitTests
         Assert.Contains("DIAG-BLOCKING", result.RejectedCitations);
         Assert.Equal(2, result.Hypotheses.Count);
         Assert.Equal("slow_query", result.Hypotheses[0].CauseCode);
+        Assert.Equal(EvidenceBasis.SimilarityOnly, result.Hypotheses[0].EvidenceBasis);
         Assert.Equal("job_failure", result.Hypotheses[1].CauseCode);
+        Assert.Equal(EvidenceBasis.DiagnosticConfirmed, result.Hypotheses[1].EvidenceBasis);
+    }
+
+    [Fact]
+    public void CitationValidator_marks_similarity_only_and_caps_high_confidence_at_medium()
+    {
+        var allowed = new HashSet<string>(StringComparer.Ordinal) { "INC-0001", "DIAG-BLOCKING" };
+        HypothesisDraft[] drafts =
+        [
+            new("blocking", "Lead from past incident", "high", ["INC-0001"], "Similarity only"),
+            new("blocking", "Confirmed live", "high", ["DIAG-BLOCKING", "INC-0001"], "Live diagnostic")
+        ];
+
+        var result = CitationValidator.Validate(drafts, allowed);
+        Assert.Equal(2, result.Hypotheses.Count);
+        Assert.Equal(EvidenceBasis.SimilarityOnly, result.Hypotheses[0].EvidenceBasis);
+        Assert.Equal(ConfidenceLevel.Medium, result.Hypotheses[0].Confidence);
+        Assert.Equal(EvidenceBasis.DiagnosticConfirmed, result.Hypotheses[1].EvidenceBasis);
+        Assert.Equal(ConfidenceLevel.High, result.Hypotheses[1].Confidence);
     }
 
     [Fact]

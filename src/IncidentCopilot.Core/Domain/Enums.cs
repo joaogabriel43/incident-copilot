@@ -39,3 +39,10 @@ public enum ConfidenceLevel
     Medium,
     High
 }
+
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum EvidenceBasis
+{
+    DiagnosticConfirmed,
+    SimilarityOnly
+}
