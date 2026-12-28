@@ -27,9 +27,11 @@ O sistema completo (modo C: descrição + incidentes + diagnósticos) acerta mai
 - **Execução certa, com causa conhecida:** a primeira causa da lista é a esperada. Acertar em segundo ou terceiro não conta.
 - **Execução certa, com resposta "não sei":** o status final é `InsufficientEvidence`.
 - **Comparação:** C contra B nos mesmos 40 casos, com o teste pareado de McNemar exato, bilateral, nível de 5%.
-- **Onde ler:** linha `all_cases_api` da comparação pareada que o avaliador já calcula. Ela usa a saída bruta de B e a saída validada de C.
+- **Número PRINCIPAL = contagem rígida** (decisão do João, tomada em 2026-12-28 **antes** da execução e antes de qualquer resultado de `final-v2`): uma execução em que **qualquer** chamada ao modelo falhou conta como erro. No modo C isso inclui a falha do planejador de diagnósticos (campo `Warning` com `Diagnostic planner failed`), mesmo que o código tenha seguido com os diagnósticos ligados aos incidentes parecidos e o avaliador tenha contado acerto. Também contam como erro: tempo esgotado, JSON malformado e `AiUnavailable`.
+- **Número SECUNDÁRIO = contagem do avaliador** (`all_cases_api` da comparação pareada que o avaliador já calcula, com saída bruta de B e saída validada de C). Publicado ao lado, nunca no lugar do principal.
+- A comparação pareada de McNemar entre C e B é feita sobre os dois números: a rígida é a principal; a do avaliador, secundária.
 
-Serão publicados: acertos de B e de C em 40, casos que só B acertou, casos que só C acertou, a diferença e o valor de p.
+Serão publicados, nas duas contagens: acertos de B e de C em 40, casos que só B acertou, casos que só C acertou, a diferença e o valor de p.
 
 ## Resultado por grupo
 
@@ -40,7 +42,7 @@ A mesma tabela sai para cada um dos 5 grupos, sempre junto do total, inclusive o
 - Tempo esgotado, JSON malformado e IA indisponível **contam como erro**, em qualquer modo e grupo. Nos casos "não sei", IA indisponível também é erro.
 - Nenhum caso é retirado da conta depois da execução.
 
-**Ponto a decidir na revisão:** o modo C faz duas chamadas ao modelo, uma para escolher os diagnósticos e outra para responder. Se só a primeira falhar, o código usa os diagnósticos ligados aos incidentes parecidos e continua; o avaliador pode contar acerto. Pela regra acima, isso seria erro. Proposta: publicar o número do avaliador e, ao lado, uma recontagem rígida em que essa falha é erro. Ela aparece no campo `Warning` como `Diagnostic planner failed`.
+**Decisão fechada (antes da execução):** o modo C faz duas chamadas ao modelo, uma para escolher os diagnósticos e outra para responder. Se só a primeira falhar, o código usa os diagnósticos ligados aos incidentes parecidos e continua; o avaliador pode contar acerto. Pela regra rígida isso é erro, e a contagem rígida é o número principal. A falha aparece no campo `Warning` como `Diagnostic planner failed`.
 
 ## Resultados secundários
 
@@ -99,3 +101,24 @@ O `FinalV2Guard` recusa a execução se o hash não bater ou se `final-v2-run.js
 ```
 
 O primeiro confere formato, tamanho dos grupos, termos proibidos, frases de 5 palavras copiadas dos incidentes, de dev e de final, e o grupo de cada caso pela busca. O segundo liga cada cenário e confirma que só o diagnóstico esperado acusa.
+
+## Verificações antes da execução (2026-12-28)
+
+**Hash.** SHA-256 de `data/eval/final-v2.json`: `56b2f6fe9d56b5ff92bacd609dbecf7cc39e244fe5cb364df26b24da7be242a8`, gravado em `data/eval/final-v2.sha256` e commitado junto com este plano. Depois disto, o arquivo de casos não muda.
+
+**Nada mudou desde `v2-frozen`.** A tag aponta para `f054f500f1016ac0cee7b0e569129b8fbabbf3f9`. `git diff --name-only v2-frozen HEAD -- src tests db scripts data/eval/dev.json Directory.Packages.props global.json` lista apenas `scripts/validate-final-v2.cs` (validador dos casos, sem chamar o modelo, não faz parte do produto). Não há diferença em `src`, `tests`, `db`, prompts, corte, `dev.json`, pacotes e SDK. As outras mudanças no commit `804d6ad` são arquivos novos de dados e documentos.
+
+**Comando do desenvolvimento, lado a lado com o final.** O comando que gerou `docs/results/eval/dev-s10-step2-isolated.json` foi recuperado do registro da sessão:
+
+| | Desenvolvimento (Sprint 10) | Prova final |
+|---|---|---|
+| Comando | `dotnet run --project src\IncidentCopilot.Evals --no-build -- eval dev --reps 3 --min-sim 0.70 --out dev-s10-step2-isolated.json` | `dotnet run --project src\IncidentCopilot.Evals --no-build -- eval final-v2 --reps 3 --min-sim 0.70` |
+| Ambiente | `.env` carregado como variáveis de processo; `DOTNET_ROOT=.dotnet`; `DOTNET_MULTILEVEL_LOOKUP=0` | igual |
+| Modelo | `gemma3:12b` (padrão, sem `--model`), digest `f4031aab637d...` | igual; digest conferido na execução |
+| Ollama | `0.34.0` | `0.34.0` (não atualizar; há versão nova disponível, ignorada) |
+| Parâmetros gravados | `stream=false, maxTransportRetries=1, temperature=0, seed=42, maxOutputTokens=2048, searchMode=vector, topIncidents=5, maxDiagnostics=4, minCosineSimilarity=0.700, isolationVerified=true` | mesmos (`EvalRunner.cs` usa o mesmo código para os dois) |
+| Diferenças | conjunto de casos (`dev.json`) | conjunto de casos (`final-v2.json`); sem `--out` (o avaliador grava `final-v2-run.json`); sem `--resume-partial` (proibido) |
+
+**Corte da API.** `src/IncidentCopilot.Api/Program.cs:97` lê `Retrieval:MinCosineSimilarity` com padrão `0.70`, e `appsettings.json` não define essa chave. O produto usa 0,70 por padrão, igual ao medido. Nada a registrar como divergência.
+
+**Memória livre.** Conferida em 2026-12-28 ~09:13: 1,0 a 1,5 GB livres de 16 GB. O `gemma3:12b` ocupa 8,1 GB em disco e o SQL Server do projeto precisa de memória adicional. **Condição não atendida: a execução não foi iniciada.** Nenhum processo ou contêiner de outro projeto foi encerrado.
