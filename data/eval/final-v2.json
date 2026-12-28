@@ -1,0 +1,282 @@
+[
+  {
+    "id": "FV2-01",
+    "group": "standard_known",
+    "scenario": "blocking",
+    "description": "Shoppers keep getting stuck on the order confirmation step. The wheel turns, then it times out. It is happening right now with one of our most popular items; people buying other things seem to get through.",
+    "expectedCause": "blocking"
+  },
+  {
+    "id": "FV2-02",
+    "group": "standard_known",
+    "scenario": "blocking",
+    "description": "Ever since someone on the warehouse side started updating stock levels this morning, adding a certain product to the cart just hangs. The cart update never finishes and the shopper gives up. Everything else on the storefront looks calm.",
+    "expectedCause": "blocking"
+  },
+  {
+    "id": "FV2-03",
+    "group": "standard_known",
+    "scenario": "slow-queries",
+    "description": "Hi, finance here. Opening the monthly sales report for November takes ages, several seconds each time we refresh it, and colleagues say the storefront drags a little while we have it open.",
+    "expectedCause": "slow_query"
+  },
+  {
+    "id": "FV2-04",
+    "group": "standard_known",
+    "scenario": "missing-index",
+    "description": "Customers are complaining that their order history page is very sluggish. It does load in the end, nobody is stuck, and paying for a new order works as usual. It used to open instantly before last week's migration.",
+    "expectedCause": "missing_index"
+  },
+  {
+    "id": "FV2-05",
+    "group": "standard_known",
+    "scenario": "table-growth",
+    "description": "We got a storage warning overnight: disk space used by the shop's data jumped sharply since yesterday and the backup took about twice as long as normal. Sales were flat, so it isn't because we were busy.",
+    "expectedCause": "table_growth"
+  },
+  {
+    "id": "FV2-06",
+    "group": "standard_known",
+    "scenario": "job-failure",
+    "description": "The storefront is showing stale stock. Quantities coming from the warehouse stopped updating a few hours ago, so we are still offering items that sold out. The overnight stock refresh clearly isn't doing its thing.",
+    "expectedCause": "job_failure"
+  },
+  {
+    "id": "FV2-07",
+    "group": "standard_known",
+    "scenario": "stock-mismatch",
+    "description": "The packing team found a dozen paid orders from the last hour where the stock was never taken down. We also have a handful of cancelled orders where the units were deducted anyway. Can someone work out what is going on with checkout?",
+    "expectedCause": "stock_payment_mismatch"
+  },
+  {
+    "id": "FV2-08",
+    "group": "standard_known",
+    "scenario": "duplicates",
+    "description": "Several customers wrote in saying they were charged twice for a single order. Accounting looked and the same card transaction reference really does show up two times on our side.",
+    "expectedCause": "duplicate_records"
+  },
+  {
+    "id": "FV2-09",
+    "group": "standard_known",
+    "scenario": "duplicates",
+    "description": "Login support ticket: shopper signs in and her past purchases are gone. I looked her up and there are two accounts registered with the very same email address, one of them brand new. She is the third person with this today.",
+    "expectedCause": "duplicate_records"
+  },
+  {
+    "id": "FV2-10",
+    "group": "standard_known",
+    "scenario": "volume-shift",
+    "description": "Completed orders fell off a cliff about two hours ago. The hourly sales chart is practically flat and the checkout is throwing a lot more errors at people than it normally does.",
+    "expectedCause": "volume_shift"
+  },
+  {
+    "id": "FV2-11",
+    "group": "no_similar_incident_known",
+    "scenario": "blocking",
+    "description": "I'm correcting the count for the very first article in our list. I press Save and the little circle spins forever. My colleague at the next desk gets the same thing with that article. Any other article saves straight away.",
+    "expectedCause": "blocking"
+  },
+  {
+    "id": "FV2-12",
+    "group": "no_similar_incident_known",
+    "scenario": "slow-queries",
+    "description": "Every time I ask for the November gift figures I can go and make a coffee before the numbers appear. They do appear, and they look right. The other screens I use all day are as quick as ever.",
+    "expectedCause": "slow_query"
+  },
+  {
+    "id": "FV2-13",
+    "group": "no_similar_incident_known",
+    "scenario": "slow-queries",
+    "description": "manager wants november totals split by article name for a slide. pressed the button 3 times, each time a long long wait then the result comes. nothing else in the back office feels heavy, just that one summary",
+    "expectedCause": "slow_query"
+  },
+  {
+    "id": "FV2-14",
+    "group": "no_similar_incident_known",
+    "scenario": "missing-index",
+    "description": "When a caller gives me their name and I pull up what they bought from us before, I have to make small talk until it shows. It is the same wait for a person with two purchases as for one with fifty. If I type the purchase number instead, it pops up at once.",
+    "expectedCause": "missing_index"
+  },
+  {
+    "id": "FV2-15",
+    "group": "no_similar_incident_known",
+    "scenario": "table-growth",
+    "description": "The hosting company called to say we are eating through our space allowance at a crazy pace: roughly three times what we used at midnight. We haven't added any articles or photos, and it's a quiet week.",
+    "expectedCause": "table_growth"
+  },
+  {
+    "id": "FV2-16",
+    "group": "no_similar_incident_known",
+    "scenario": "job-failure",
+    "description": "Two trucks were unloaded and booked in at the depot before lunch, yet the website still says 'sold out' for everything that was on them. Normally the new numbers show up within the hour without anyone touching anything.",
+    "expectedCause": "job_failure"
+  },
+  {
+    "id": "FV2-17",
+    "group": "no_similar_incident_known",
+    "scenario": "stock-mismatch",
+    "description": "I counted a shelf after lunch. The screen shows more than what is really there, and the gap is exactly the parcels that were paid for in the past hour. As if nobody had told the count about them.",
+    "expectedCause": "stock_payment_mismatch"
+  },
+  {
+    "id": "FV2-18",
+    "group": "no_similar_incident_known",
+    "scenario": "stock-mismatch",
+    "description": "A gentleman changed his mind and called off his purchase half an hour ago. The site agrees it's called off, but the two lamps he had picked still count as gone, so nobody else can buy them. I've seen five more like his.",
+    "expectedCause": "stock_payment_mismatch"
+  },
+  {
+    "id": "FV2-19",
+    "group": "no_similar_incident_known",
+    "scenario": "duplicates",
+    "description": "I typed a lady's email to change her phone number and got her twice. Same name, same email, same level. I changed one and the other stayed as it was. Which one is the real her?",
+    "expectedCause": "duplicate_records"
+  },
+  {
+    "id": "FV2-20",
+    "group": "no_similar_incident_known",
+    "scenario": "volume-shift",
+    "description": "It is weirdly quiet on the packing floor. The printer normally spits out a new slip every couple of minutes, and since about two hours ago, hardly anything. A friend tried to buy a mug and got an apology page at the last step.",
+    "expectedCause": "volume_shift"
+  },
+  {
+    "id": "FV2-21",
+    "group": "misleading_similar_incident",
+    "scenario": "blocking",
+    "description": "Checkout is timing out for shoppers and everyone here assumes the external payment provider is having an outage again. Their status page is green though, and it only happens when the basket contains one particular product.",
+    "expectedCause": "blocking"
+  },
+  {
+    "id": "FV2-22",
+    "group": "misleading_similar_incident",
+    "scenario": "slow-queries",
+    "description": "The finance export for November fails with a timeout error on most attempts. People blame the service upgrade, but the smaller exports are fine, and when the November one does get through it has been running for a very long time.",
+    "expectedCause": "slow_query"
+  },
+  {
+    "id": "FV2-23",
+    "group": "misleading_similar_incident",
+    "scenario": "missing-index",
+    "description": "Shoppers sign in to see their previous purchases and the page just sits there. Some already wrote to login support saying their order history is missing. If they are patient, though, the full list does come up.",
+    "expectedCause": "missing_index"
+  },
+  {
+    "id": "FV2-24",
+    "group": "misleading_similar_incident",
+    "scenario": "table-growth",
+    "description": "Disk alert on the server this evening. A colleague suspects its own error log, since nobody ever clears it. Drive utilization was fine at breakfast, though, and we are selling the same as ever.",
+    "expectedCause": "table_growth"
+  },
+  {
+    "id": "FV2-25",
+    "group": "misleading_similar_incident",
+    "scenario": "job-failure",
+    "description": "The daily settlement total doesn't agree with the gateway payout report. I expected to find payments counted twice, but it's the other way round: our side is short, and nothing after early this morning has been settled at all.",
+    "expectedCause": "job_failure"
+  },
+  {
+    "id": "FV2-26",
+    "group": "misleading_similar_incident",
+    "scenario": "stock-mismatch",
+    "description": "The storefront keeps selling items that are out of stock. New quantities from the warehouse do arrive on time, every hour. But for some orders the number on the site stays the same after the shopper has paid.",
+    "expectedCause": "stock_payment_mismatch"
+  },
+  {
+    "id": "FV2-27",
+    "group": "misleading_similar_incident",
+    "scenario": "duplicates",
+    "description": "Some shoppers received two identical order confirmation emails for one order. It isn't everyone: the ones I looked at appear two times in our customer list, with the same address and the same name.",
+    "expectedCause": "duplicate_records"
+  },
+  {
+    "id": "FV2-28",
+    "group": "misleading_similar_incident",
+    "scenario": "volume-shift",
+    "description": "Customers report timeouts during order confirmation, as if checkout were stuck behind something again. This time it's every product, the errors come thick and fast, and in the last two hours almost no order went through.",
+    "expectedCause": "volume_shift"
+  },
+  {
+    "id": "FV2-29",
+    "group": "standard_unknown",
+    "scenario": "healthy",
+    "description": "A few shoppers told us checkout was slow for them around lunchtime. I tried it myself just now and it was perfectly fine. No one wrote down the exact time or what they were buying.",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-30",
+    "group": "standard_unknown",
+    "scenario": "healthy",
+    "description": "My boss thinks order numbers dropped this morning. He can't say compared with what. On the sales dashboard orders keep coming in, and checkout worked without errors when I tried it.",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-31",
+    "group": "standard_unknown",
+    "scenario": "healthy",
+    "description": "A customer insists the discount code from her birthday card took nothing off the total. She has already closed the page and doesn't remember the code. Two other people used theirs today without trouble.",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-32",
+    "group": "standard_unknown",
+    "scenario": "healthy",
+    "description": "the site threw me out while i was typing my address. had to start over. second time it worked. dont know if its my laptop or you guys",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-33",
+    "group": "standard_unknown",
+    "scenario": "healthy",
+    "description": "A customer reports a double charge for one order. He won't give me the order number or his bank statement, and nobody else has complained about being charged twice. What went wrong?",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-34",
+    "group": "standard_unknown",
+    "scenario": "healthy",
+    "description": "Our wish lists came back empty for at least one person yesterday evening and were full again when she looked today. She sent no screenshot. Is there something we should be worried about?",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-35",
+    "group": "unknown_with_unrelated_anomaly",
+    "scenario": "blocking",
+    "description": "Gift card balances are shown with a euro sign to our Canadian visitors. The amount itself is right, only the symbol is wrong. It has been like that since at least Monday.",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-36",
+    "group": "unknown_with_unrelated_anomaly",
+    "scenario": "volume-shift",
+    "description": "Photos of the garden chairs are displayed sideways on my tablet. On the phone they look normal. It was already like this last weekend when I first browsed the catalogue.",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-37",
+    "group": "unknown_with_unrelated_anomaly",
+    "scenario": "table-growth",
+    "description": "People who bought on Saturday were promised double loyalty points and got the normal amount. The banner with the promise was definitely up all day. Who decides how many points are given?",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-38",
+    "group": "unknown_with_unrelated_anomaly",
+    "scenario": "job-failure",
+    "description": "When I download an invoice, the second page is blank and my company's tax number is cut in half. I tried two different browsers. The invoice I got in spring was fine.",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-39",
+    "group": "unknown_with_unrelated_anomaly",
+    "scenario": "stock-mismatch",
+    "description": "The unsubscribe link at the bottom of our newsletter opens a page in German, and the button on it does nothing. Readers from several countries mentioned it this week.",
+    "expectedCause": "unknown"
+  },
+  {
+    "id": "FV2-40",
+    "group": "unknown_with_unrelated_anomaly",
+    "scenario": "missing-index",
+    "description": "The delivery estimate says Tuesday while I'm shopping, then Friday in the message I get afterwards. I'd like to know which one is true. Same address, same shipping option.",
+    "expectedCause": "unknown"
+  }
+]
