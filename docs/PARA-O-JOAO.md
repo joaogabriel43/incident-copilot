@@ -109,10 +109,21 @@ Este arquivo é atualizado a cada sprint. **As respostas das perguntas não fica
    - *Por quê:* disciplina experimental; só fica o que melhora ou mantém a métrica medida.
 2. **Mapa fixo `CauseCode -> DiagnosticId` no código (`CauseDiagnosticMap`)**
    - *Alternativa rejeitada:* depender apenas de instrução no prompt para o modelo ignorar diagnósticos saudáveis.
-   - *Por quê:* no experimento 5×5, a injeção inverteu `DEV-14` em 5/5 no ranking cru (`0/20 → 5/20`) e o mapa descartou `blocking` em 5/5 no pós-validação (`20/20`).
+   - *Por quê:* no experimento 5×5, a injeção inverteu `DEV-14` em 5/5 no ranking cru e o mapa descartou `blocking` em 5/5 quando `DIAG-BLOCKING` rodou saudável (em `DEV-13`, sem `DIAG-BLOCKING`, `blocking` ainda entrou em 2º lugar).
 3. **Corte mínimo de cosseno `0.70` calibrado só em `dev` + `EvidenceBasis`**
    - *Alternativa rejeitada:* retornar sempre top-5 sem corte ou deixar incidente passado sustentar confiança `High`.
    - *Por quê:* removeu `74/75` slots irrelevantes em `unknown` mantendo `25/25` com causa, e explicitou quando uma hipótese vem só de semelhança.
+
+### Sprint 10 — Isolamento, Maioria e Congelamento (`v2-frozen`)
+1. **Gates estritos de isolamento pré e pós-cenário (com `OFFLINE/ONLINE` condicional + `QUERY_STORE CLEAR` pós-setup)**
+   - *Alternativa rejeitada:* ignorar DMVs residuais ou subir o limiar de `DIAG-SLOW-QUERIES` acima de 200 ms.
+   - *Por quê:* expôs o bug real de `diag-stock-payment-mismatch.sql` (`464 ms` / `740k` reads → `133 ms`) e permitiu reavaliar a Etapa 2 sem contaminação (`57/60 → 59/60`).
+2. **`GRANT VIEW DEFINITION ON SCHEMA::dbo` em vez de `GRANT SELECT` extra**
+   - *Alternativa rejeitada:* dar `db_datareader` ou `SELECT` em `dbo.OrderItems` só para mostrar `TableName`.
+   - *Por quê:* resolve `OBJECT_SCHEMA_NAME`/`OBJECT_NAME` apenas com metadados, mantendo `SELECT` negado em teste.
+3. **Avaliador `final-v2` com 5 grupos, maioria 2/3, McNemar exato pareado e `FinalV2Guard`**
+   - *Alternativa rejeitada:* decidir mudanças por diferença de +1 caso em execução única.
+   - *Por quê:* reduz ruído de amostragem e dá base estatística clara (`p = 0,0010` em `dev`, aguardando validação cega em `final-v2`).
 
 ## 2. 6 Funções Centrais para Você Reescrever à Mão
 

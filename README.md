@@ -83,9 +83,13 @@ flowchart LR
 | B (`WithIncidents`, pre-val.) | 0 | 57/60 (95.0%) \| 95.0% | 60/60 (100.0%) \| 100.0% | UNVERIFIABLE (3) | **3/15 (20.0%)** | 281/281 (100.0%) | 9,390 / 14,656 ms |
 | C (`Full`, pre-val. & validated) | 3 | 49/60 (81.7%) \| 49/57 (86.0%) | 56/60 (93.3%) \| 56/57 (98.2%) | **0/15 (0.0%)** | **0/15 (0.0%)** | 348/348 (100.0%) | 25,364 / 48,139 ms |
 
-**Honest takeaway (v1 & v2-candidate):**
-- **v1 (`final`, `n=12`):** Inconclusive for **C over B** (overlapping Wilson 95% CIs); **B beat C** on `dev` (`57/60` vs `49/60` and API `"unknown"` `3/15` vs `0/15`).
-- **v2-candidate (Sprints 8–9, `dev` expanded to `40` cases, **not** re-run on frozen `final.json`):** Adding `CauseDiagnosticMap` (discarding hypotheses contradicted by healthy diagnostics), dev-calibrated `0.70` cosine cutoff (retains `25/25` known-cause, removes `74/75` irrelevant slots on `unknown`), `EvidenceBasis` (`DiagnosticConfirmed` vs `SimilarityOnly`, confidence capped at `Medium`), and non-streaming Ollama (`0` transport drops across `640` calls, `1` recovered retry) raised Mode C on `dev` from **`22/25` → `25/25` `cause@1`**, **`1/15` → `8/15` `"unknown"`**, and **`175/175` → `110/111` citations** (while Mode B reached `25/25` `cause@1` and `14/15` `"unknown"`). Step 2 (prompt split) regressed `"unknown"` to `0/15` and was reverted. A controlled **5×5 prompt-injection experiment** proved the DB injection shifted raw `DEV-14` ranking (`blocking@1` raw: `0/20` → `5/20`), while `CauseDiagnosticMap` neutralized it post-validation (`job_failure@1 = 20/20` in both conditions). See [docs/RESULTADOS.md](docs/RESULTADOS.md) and [docs/ANALISE-ERROS-V1.md](docs/ANALISE-ERROS-V1.md).
+**Honest takeaway (v1 & v2-frozen):**
+- **v1 (`final`, `n=12`, immutable history):** Inconclusive for **C over B** (overlapping Wilson 95% CIs); **B beat C** on `dev` (`57/60` vs `49/60` and API `"unknown"` `3/15` vs `0/15`).
+- **v2-frozen (Sprints 8–10, isolated `dev` `n=60`, 3 reps majority — *not* yet tested on a blind `final-v2` set):** With verified per-case DB/DMV/Query Store isolation, `CauseDiagnosticMap`, `0.70` cosine cutoff, `EvidenceBasis`, `abnormalFindings`/`verifiedNormal`/`unavailableDiagnostics` prompt split, `maxOutputTokens=2048`, and non-streaming Ollama (`0` transport drops across `1,790` calls in Sprints 9–10, `1` recovered retry):
+  - **A (`DescriptionOnly`):** `46/60 (76.7%)` majority (`standard_known` `19/25`, `standard_unknown` `13/15`, `no_similar_incident_known` `5/8`, `misleading_similar_incident` `3/6`, `unknown_with_unrelated_anomaly` `6/6`).
+  - **B (`WithIncidents`):** `48/60 (80.0%)` majority (`25/25`, `14/15`, `2/8`, `1/6`, `6/6`).
+  - **C (`Full`, validated):** **`59/60 (98.3%)`** majority (`25/25`, `15/15`, `7/8`, `6/6`, `6/6`), **paired C vs B: `onlyB=0, onlyC=11, exact McNemar p=0.0010`**.
+  - **Controlled injection (7 cases × 5×2 = 70 runs):** On `DEV-13` (where `DIAG-BLOCKING` did not run), the injected text pushed `blocking` into rank #2 (`5/5` in top-3 vs `0/5` without injection). On `DEV-14` (`DIAG-BLOCKING` healthy), `CauseDiagnosticMap` discarded `blocking` `5/5` in both conditions. None of the 3 unmapped targets (`external_dependency`, `deployment_config`, `other`) entered top-3. See [docs/RESULTADOS.md](docs/RESULTADOS.md).
 
 ## Limitations
 
