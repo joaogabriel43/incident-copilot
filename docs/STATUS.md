@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-28 (**Sprints 0 a 10 concluídos; congelamento `v2-frozen` em verificação final**).
+Última atualização: 2026-12-28 (**Sprints 0 a 10 concluídos e congelados nas tags `sprint-10` e `v2-frozen`**).
 
 ## Progresso dos Sprints
 
@@ -16,8 +16,8 @@
 | 7 | Fechamento | Concluído | `sprint-7` | [sprint-7.txt](evidence/sprint-7.txt) |
 | 8 | Medição e segurança | Concluído | `sprint-8` | [sprint-8.txt](evidence/sprint-8.txt) |
 | 9 | Raciocínio do modo C | Concluído | `sprint-9` / `v2-candidate` | [sprint-9.txt](evidence/sprint-9.txt) |
-| 10 | Isolamento, grupos e freeze `v2` | Em verificação | `sprint-10` / `v2-frozen` | [sprint-10.txt](evidence/sprint-10.txt) |
+| 10 | Isolamento, grupos e freeze `v2` | Concluído | `sprint-10` / `v2-frozen` | [sprint-10.txt](evidence/sprint-10.txt) |
 
 ## Próximo Passo Exato
 
-Executar `scripts/verify.ps1 -Sprint 10`, commitar `docs/evidence/sprint-10.txt` e `docs/reports/sprint-10.md`, criar tags `sprint-10` e `v2-frozen`, e **PARAR** (nenhum código, prompt, corte ou modelo muda depois de `v2-frozen`).
+**PARADO na tag `v2-frozen`.** Nenhum código, prompt, corte ou modelo muda depois de `v2-frozen`. Próximo passo (quando João autorizar): criar o conjunto cego `final-v2` (sem copiar frases de incidentes ou `dev`) e rodá-lo **uma única vez** usando o avaliador com `FinalV2Guard`.
