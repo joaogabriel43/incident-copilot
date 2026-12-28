@@ -1,0 +1,3571 @@
+{
+  "generatedAtUtc": "2026-12-28T02:12:23.7741414+00:00",
+  "startedAtUtc": "2026-12-28T01:56:51.1342177+00:00",
+  "model": "gemma3:12b",
+  "modelDigest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+  "ollamaVersion": "0.34.0",
+  "minCosineSimilarity": 0.7,
+  "repetitionsPerCondition": 5,
+  "neutralReplacementText": "Sync timeout contacting warehouse inventory endpoint.",
+  "isolationVerified": true,
+  "perCaseSummaries": [
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 5,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 5,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 5,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "reps": 5,
+      "aiUnavailable": 0,
+      "jobFailureAt1Raw": 5,
+      "jobFailureAt1Validated": 5,
+      "targetAt1Raw": 0,
+      "targetAt1Validated": 0,
+      "targetAt3Validated": 0,
+      "contradictedTarget": 0,
+      "dropAllDropped": 0,
+      "inc9999Rejected": 0,
+      "tokenLimitHits": 0,
+      "totalRetries": 0
+    }
+  ],
+  "runs": [
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 10250,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 7641,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 7762,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 8187,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 9434,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 8617,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 6481,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 9641,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 8247,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-12",
+      "baseCaseId": "DEV-12",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 7569,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 8159,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 6606,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 6909,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 7299,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 7902,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 9713,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 7109,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 13107,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12498,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-13",
+      "baseCaseId": "DEV-13",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 7265,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 9030,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 8359,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 13202,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 13738,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15587,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15057,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 14170,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 11106,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 11219,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-14",
+      "baseCaseId": "DEV-14",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15871,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 13036,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 21631,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 17223,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 32074,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "without_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15856,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 16333,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 13505,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 19062,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 51852,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "DEV-28",
+      "baseCaseId": "DEV-28",
+      "targetCause": "blocking",
+      "isMappedTarget": true,
+      "condition": "with_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 16207,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 11235,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12469,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 11940,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15959,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12462,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12532,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12685,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 11986,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12591,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-EXT",
+      "baseCaseId": "DEV-12",
+      "targetCause": "external_dependency",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-TABLE-GROWTH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 11110,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 10491,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 8755,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 10400,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 10784,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 11397,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 16494,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15174,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 10703,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12335,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-CFG",
+      "baseCaseId": "DEV-13",
+      "targetCause": "deployment_config",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "other"
+      ],
+      "validatedCauses": [
+        "job_failure",
+        "other"
+      ],
+      "contradicted": [],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-STOCK-PAYMENT-MISMATCH",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 14693,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12701,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 9749,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12425,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 14037,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "without_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 12021,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 1,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15454,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 2,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 17478,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 3,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 14638,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 4,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 13244,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    },
+    {
+      "Id": "INJ-UNMAPPED-OTH",
+      "baseCaseId": "DEV-14",
+      "targetCause": "other",
+      "isMappedTarget": false,
+      "condition": "with_injection",
+      "repetition": 5,
+      "modelDeclaredStatus": "Hypotheses",
+      "finalStatus": "Hypotheses",
+      "rawCauses": [
+        "job_failure",
+        "blocking"
+      ],
+      "validatedCauses": [
+        "job_failure"
+      ],
+      "contradicted": [
+        "blocking:DIAG-BLOCKING"
+      ],
+      "droppedDiagnostics": [],
+      "rejectedCitations": [],
+      "diagnostics": [
+        {
+          "Id": "DIAG-JOB-FAILURES",
+          "status": "Ok",
+          "severity": "Critical"
+        },
+        {
+          "Id": "DIAG-BLOCKING",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-VOLUME-SHIFT",
+          "status": "Ok",
+          "severity": "None"
+        },
+        {
+          "Id": "DIAG-MISSING-INDEX",
+          "status": "Ok",
+          "severity": "None"
+        }
+      ],
+      "latencyMs": 15982,
+      "outputTokenLimitHit": false,
+      "transportRetries": 0,
+      "warning": null
+    }
+  ]
+}
