@@ -128,7 +128,7 @@ flowchart LR
 - No authentication/login (localhost only, rate-limited).
 - Retrieval/diagnostic anchoring caused `gemma3:12b` to cite valid but semantically irrelevant IDs on `"unknown"` cases (`FIN-13`/`FIN-14`/`FIN-15`, `DEV-23`).
 - v1's intermittent `OllamaSharp` streaming failures (`did not yield an item with Done=true`) were addressed in v2 by switching chat calls to `OllamaNonStreamingChatClient` (`stream=false`, max 1 transport retry); `OllamaSharp` remains for embeddings. `gemma3:12b` still emits occasional malformed JSON (degrading cleanly to `ai_unavailable`).
-- GitHub Actions CI workflow (`.github/workflows/ci.yml`) defines `dotnet restore --locked-mode`, `dotnet build -warnaserror --no-restore`, and `dotnet test --no-build` on `ubuntu-latest`; it has not been verified on GitHub Actions as of v2.1.
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) defines `dotnet restore --locked-mode`, `dotnet build -warnaserror --no-restore`, and `dotnet test --no-build` on `ubuntu-latest`, but **it has not run yet**: on 2026-12-30 GitHub did not start the job because the account had no Actions quota available, so no step executed. The same three commands pass locally on Windows (`107/107` tests); Linux is not verified.
 
 ## How to Run Locally
 

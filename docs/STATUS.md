@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-30 (**Correções pré-publicação da auditoria da `v2.0` concluídas e testadas como pessoa de fora em clone limpo; tag local `v2.1`**).
+Última atualização: 2026-12-30 (**Repositório privado no GitHub; ajustes de documentação na tag `v2.1.1`; CI ainda não executado**).
 
 ## Progresso dos Sprints
 
@@ -19,7 +19,8 @@
 | 10 | Isolamento, grupos e freeze `v2` | Concluído | `sprint-10` / `v2-frozen` | [sprint-10.txt](evidence/sprint-10.txt) |
 | Final v2 | Prova cega única (`40×3×3`) | Concluído | `v2.0` | [v2.0.txt](evidence/v2.0.txt) |
 | Pós-auditoria | Setup `CopilotDb`, LICENSE, errata e teste externo | Concluído | `v2.1` | [v2.1.txt](evidence/v2.1.txt) |
+| Repositório privado | Limpeza de documentação e envio da `main` e das tags | Concluído, sem CI | `v2.1.1` | — |
 
 ## Próximo Passo Exato
 
-**ENCERRADO na tag `v2.1` (sem push).** Pronto para revisão de João antes de tornar público. `final-v2-run.json` e `docs/PLANO-FINAL-V2.md` permanecem intactos desde `v2.0`.
+**ENCERRADO na tag `v2.1.1` (repositório privado).** O CI não executou nenhum passo por falta de cota do GitHub Actions na conta; build e 107 testes passaram localmente no Windows. Antes de tornar público: rodar o CI e revisar o histórico. `final-v2-run.json` e `docs/PLANO-FINAL-V2.md` permanecem intactos desde `v2.0`.
