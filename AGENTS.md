@@ -10,7 +10,7 @@ Core research question: does giving the model similar past incidents and real re
 
 ## Language
 
-- Communicate with João and write João-facing docs (`docs/STATUS.md`, `docs/DECISOES.md`, `docs/BACKLOG.md`, `docs/reports/*.md`, `docs/RESULTADOS.md`, `docs/RESPOSTAS.md`) in **Portuguese**.
+- Communicate with João and write João-facing docs (`docs/STATUS.md`, `docs/DECISOES.md`, `docs/BACKLOG.md`, `docs/reports/*.md`, `docs/RESULTADOS.md`) in **Portuguese**.
 - Write all code, identifiers, SQL scripts, comments, ADRs, `docs/ARCHITECTURE.md`, README, fictional data, and commit messages in **English**.
 
 ## Closed Stack & Architecture Decisions
@@ -42,7 +42,7 @@ Core research question: does giving the model similar past incidents and real re
 
 ## Environment & Limits
 
-- Work only inside this repository folder. Never touch other projects, containers, volumes, or ports in use (notably `taverna-*`).
+- Work only inside this repository folder. Never touch other projects, containers from other projects, their volumes, or ports in use.
 - Docker Compose project name `incident-copilot` on `127.0.0.1:14333`. API listens only on `127.0.0.1:5080`.
 - No paid API calls, new accounts, real keys, cloud resources, remote repository creation, pushes, or publishing.
 - No real passwords in versioned files (use `.env` gitignored; commit `.env.example` with placeholders only).
@@ -69,7 +69,7 @@ Stop and ask João **only** when:
    - `git status --short`
    Literal output and exit codes are written to `docs/evidence/sprint-N.txt` (never hand-edited).
 3. Write `docs/reports/sprint-N.md` (pt-BR) stating what was done, not done, deviations, risks, and test counts strictly matching evidence.
-4. Update `docs/STATUS.md` (exact next step), `docs/DECISOES.md`, `docs/BACKLOG.md` (new ideas only), and `docs/RESPOSTAS.md`.
+4. Update `docs/STATUS.md` (exact next step), `docs/DECISOES.md`, and `docs/BACKLOG.md` (new ideas only).
 5. Commit evidence and docs, then create a local tag `sprint-N`.
 6. Never delete, skip, or weaken any test.
 

@@ -95,7 +95,7 @@ flowchart LR
 
 - **Setup:** 40 fictional cases **written by a language model** before the run (`data/eval/final-v2.json`, SHA-256 `56b2f6fe9d56b5ff92bacd609dbecf7cc39e244fe5cb364df26b24da7be242a8`; no claim of independent human review of the answer key), `gemma3:12b` digest `f4031aab637d…`, Ollama `0.34.0`, same command and parameters as the dev run (`--reps 3 --min-sim 0.70`), 360 runs, **a single recorded run** (no resume, no repeat). Raw result: [final-v2-run.json](docs/results/eval/final-v2-run.json) (commit `7d3ed4a`).
 - **Primary count = strict:** any failed model call in a run counts as an error; a case hits if at least 2 of 3 runs hit; with a known cause only the **first** ranked cause counts. The evaluator count is secondary. They were identical here (the only call failure was one malformed-JSON run, counted as an error in both; no `Diagnostic planner failed`).
-- **Mode A (`19/40` vs `26/40`):** `19/40` uses `ModelDeclaredStatus` (`14/28` known-cause hits + `5/12` runs where the model declared `InsufficientEvidence`). Using `FinalStatus` would give **`26/40`** (`14/28` + `12/12`), because Mode A has no citations and post-validation turns every run's `FinalStatus` into `InsufficientEvidence`.
+- **Mode A (`19/40` vs `26/40`):** `19/40` uses `ModelDeclaredStatus` (`14/28` known-cause hits + `5/12` cases where the model declared `InsufficientEvidence`). Using `FinalStatus` would give **`26/40`** (`14/28` + `12/12`), because Mode A has no citations and post-validation turns every run's `FinalStatus` into `InsufficientEvidence`.
 - **The group mix was chosen** (10 + 10 + 8 cases with a cause, 6 + 6 "unknown" cases). It does not reflect real incident frequency: totals describe this mix, not production.
 
 | Group (`n`) | A (description only) | B (+ similar incidents) | C (full system) |
@@ -184,6 +184,8 @@ dotnet build -warnaserror --no-restore
 dotnet test --no-build
 ```
 
+> **The first analysis may take noticeably longer.** In the v2.1 clean-clone test the first Mode C request took about `42 s`, against a p50 of `5.8 s` for Mode C in the `final-v2` evaluation (which ran after a warm-up). Loading the model into memory is the probable cause; it was not measured.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -195,5 +197,4 @@ MIT — see [LICENSE](LICENSE).
 - [docs/adr/](docs/adr/) — ADRs (`0001` closed catalog, `0002` M.E.AI linear pipeline, `0003` two DBs, `0004` retrieval mode)
 - [docs/RESULTADOS.md](docs/RESULTADOS.md) — benchmark, eval results, errata, and failure analysis (pt-BR)
 - [docs/STATUS.md](docs/STATUS.md) / [docs/DECISOES.md](docs/DECISOES.md) / [docs/BACKLOG.md](docs/BACKLOG.md)
-- [docs/RESPOSTAS.md](docs/RESPOSTAS.md) — interview Q&A answers (pt-BR)
 - [docs/VIDEO.md](docs/VIDEO.md) — 2-minute demo script (pt-BR)
