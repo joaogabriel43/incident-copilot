@@ -1,0 +1,57 @@
+﻿=== incident-copilot verification ===
+Release: v2.0
+DateUtc: 2026-12-30T17:51:21.4033137Z
+Commit: 3c6d5d99fa2371dd2d3758541c46ec6875f01bba
+DotnetSdk: 10.0.405
+CloneDir: F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121
+
+>>> git clone --no-hardlinks . F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121
+Cloning into 'F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121'...
+done.
+EXIT_CODE=0
+
+>>> dotnet restore --locked-mode
+  Determinando os projetos a serem restaurados...
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Core\IncidentCopilot.Core.csproj restaurado (em 1,2 seg).
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Api\IncidentCopilot.Api.csproj restaurado (em 1,26 seg).
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Infrastructure\IncidentCopilot.Infrastructure.csproj restaurado (em 1,29 seg).
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Evals\IncidentCopilot.Evals.csproj restaurado (em 1,29 seg).
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.UnitTests\IncidentCopilot.UnitTests.csproj restaurado (em 1,36 seg).
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.IntegrationTests\IncidentCopilot.IntegrationTests.csproj restaurado (em 1,36 seg).
+EXIT_CODE=0
+
+>>> dotnet build -warnaserror --no-restore
+  IncidentCopilot.Core -> F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Core\bin\Debug\net10.0\IncidentCopilot.Core.dll
+  IncidentCopilot.Infrastructure -> F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Infrastructure\bin\Debug\net10.0\IncidentCopilot.Infrastructure.dll
+  IncidentCopilot.Evals -> F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Evals\bin\Debug\net10.0\IncidentCopilot.Evals.dll
+  IncidentCopilot.UnitTests -> F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll
+  IncidentCopilot.Api -> F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\src\IncidentCopilot.Api\bin\Debug\net10.0\IncidentCopilot.Api.dll
+  IncidentCopilot.IntegrationTests -> F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll
+
+Compilação com êxito.
+    0 Aviso(s)
+    0 Erro(s)
+
+Tempo Decorrido 00:00:10.09
+EXIT_CODE=0
+
+>>> dotnet test --no-build
+Executando testes de F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll (net10.0|x64)
+Executando testes de F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll (net10.0|x64)
+F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll (net10.0|x64) aprovado (2s 568ms)
+F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll (net10.0|x64) aprovado (1m 01s 171ms)
+
+Resumo da execução de teste: Aprovado!
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll (net10.0|x64) aprovado (2s 568ms)
+  F:\Projetos\incident-copilot\artifacts\verify\v2.0-20261230-175121\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll (net10.0|x64) aprovado (1m 01s 171ms)
+
+  total: 106
+  falhou: 0
+  concluído com êxito: 106
+  ignorados: 0
+  duração: 1m 03s 291ms
+EXIT_CODE=0
+
+>>> git status --short
+EXIT_CODE=0
+
