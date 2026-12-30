@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-30 (**Repositório privado no GitHub; ajustes de documentação na tag `v2.1.1`; CI ainda não executado**).
+Última atualização: 2026-12-30 (**Repositório público no GitHub; CI verde no Linux; tag `v2.1.2`**).
 
 ## Progresso dos Sprints
 
@@ -20,7 +20,8 @@
 | Final v2 | Prova cega única (`40×3×3`) | Concluído | `v2.0` | [v2.0.txt](evidence/v2.0.txt) |
 | Pós-auditoria | Setup `CopilotDb`, LICENSE, errata e teste externo | Concluído | `v2.1` | [v2.1.txt](evidence/v2.1.txt) |
 | Repositório privado | Limpeza de documentação e envio da `main` e das tags | Concluído, sem CI | `v2.1.1` | — |
+| Repositório público | Publicação e CI no Linux (107 testes) | Concluído | `v2.1.2` | [execução do CI](https://github.com/joaogabriel43/incident-copilot/actions/runs/52840319186) |
 
 ## Próximo Passo Exato
 
-**ENCERRADO na tag `v2.1.1` (repositório privado).** O CI não executou nenhum passo por falta de cota do GitHub Actions na conta; build e 107 testes passaram localmente no Windows. Antes de tornar público: rodar o CI e revisar o histórico. `final-v2-run.json` e `docs/PLANO-FINAL-V2.md` permanecem intactos desde `v2.0`.
+**ENCERRADO na tag `v2.1.2` (repositório público).** O CI executou no Ubuntu com 107 de 107 testes aprovados; ele não chama o Ollama nem repete a avaliação. `final-v2-run.json` e `docs/PLANO-FINAL-V2.md` permanecem intactos desde `v2.0`.
