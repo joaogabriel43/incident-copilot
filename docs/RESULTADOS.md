@@ -35,6 +35,7 @@
 - **Nesta execução as duas contagens deram exatamente os mesmos números.** A única falha de chamada foi a do `FV2-13` r3, que o avaliador também conta como erro; não houve falha do planejador de diagnósticos (nenhum `Warning` com `Diagnostic planner failed`), a única situação em que as duas divergiriam.
 - **Modo A (`19/40` vs `26/40`):** o `19/40` usa o **status declarado pelo modelo** (`ModelDeclaredStatus`: `14/28` causas conhecidas em 1º + `5/12` casos em que o modelo declarou `InsufficientEvidence`). Se fosse usado `FinalStatus`, o modo A marcaria **`26/40`** (`14/28` + `12/12`), porque o modo A não tem citações e a validação pós-modelo converte todo `FinalStatus` de A para `InsufficientEvidence`.
 - B e A são medidos pela saída bruta; C, depois da validação. Isso pode favorecer B (uma causa certa conta mesmo se B também disser "não sei").
+- **Modo B (`29/40` vs `24/40`, recalculado depois do resultado):** com a resposta **validada**, B teria **`24/40`** (15/28 causas + 9/12 "não sei"). Os 5 casos a menos são `FV2-12`, `FV2-13`, `FV2-15`, `FV2-17` e `FV2-19`, todos de `no_similar_incident_known`: B acertou a causa nas 3 repetições, mas sem nenhuma citação, e a validação descarta hipótese sem evidência. C fica com `38/40` nos dois critérios. Exigindo a causa validada também de A, que não tem o que citar, A teria `12/40` (0/28 + 12/12). O número oficial continua `29/40`.
 
 ### Acertos por caso (maioria 2/3, contagem rígida = contagem do avaliador)
 
@@ -143,6 +144,8 @@ Padrão: os 2 erros de caso do C são o mesmo defeito, **o planejador não escol
 
 *Estes números calibraram o corte e as mudanças. Não são a prova final.*
 
+**O que compõe a `v2-frozen` (Sprints 8 a 10):** isolamento verificado por caso (banco, DMVs e Query Store), `CauseDiagnosticMap`, corte de cosseno `0,70`, `EvidenceBasis`, prompt separado em `abnormalFindings` / `verifiedNormal` / `unavailableDiagnostics`, `maxOutputTokens=2048` e Ollama sem streaming (falhas de transporte na seção 5).
+
 ### Comparação por grupo (`v2-candidate` isolado vs **`v2-frozen` = + Etapa 2**)
 
 *Regra do Sprint 10: só manter mudança que melhore o total sem piorar nenhum grupo em mais de 1 caso.*
@@ -217,6 +220,13 @@ Fonte: [docs/results/eval/injection-experiment-v2.json](results/eval/injection-e
 ## 3. Histórico — v1 Reprocessada (Sprint 8, Imutável)
 
 *Os JSONs da v1 não gravaram o status cru do modelo (`ModelDeclaredStatus`). Por inspeção de `AnalysisPipeline.cs`, `AiUnavailable` e `Hypotheses` são provados; `InsufficientEvidence` é `NÃO VERIFICÁVEL`. Fonte: [v1-reprocessed.json](results/eval/v1-reprocessed.json).*
+
+### Condições e leitura da v1
+
+- **Modelo:** `gemma3:12b` (Ollama `0.34.0`, `temperature=0`, `seed=42`, `maxOutputTokens=768`, `searchMode=vector`, `topIncidents=5`, `maxDiagnostics=4`, custo de API de **US$ 0,00**).
+- **`final` congelado (histórico da v1, nunca rodado de novo):** 15 casos (12 diagnosticáveis + 3 `unknown`), commit `d665350` (SHA-256 `fb658e95f4e2a043af6f5172b99132feecee2e6fb9ce5399b295e5403816ed8a`).
+- **Correção de métrica (Sprint 8):** o `EvalMetricsCalculator` da v1 informava errado o `"não sei"` do modo B como `0/15` / `0/3`, contava `AiUnavailable` como `"não sei"` e gerava `1.0` para citações `0/0`. O reprocessamento dos JSONs imutáveis da v1 (`docs/results/eval/v1-reprocessed.json`, sem chamar o modelo) mostra `AiUnavailable` separado e marca como `NÃO VERIFICÁVEL` o `"não sei"` declarado pelo modelo quando o campo `status` cru não foi gravado.
+- **Leitura honesta: na v1 o C não superou o B.** No `final` (`n=12`) a comparação de C com B é **inconclusiva** (os intervalos de Wilson 95% se sobrepõem). No `dev`, **B superou C**: `57/60` contra `49/60`, e `"não sei"` da API `3/15` contra `0/15`.
 
 ### `final` congelado da v1 (`n=12` diagnosticáveis, `n=3` `unknown`)
 
