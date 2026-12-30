@@ -1,13 +1,125 @@
 # Resultados da Avaliação (`v1` e `v2-frozen`)
 
-> **Estado geral (2026-12-28):** **Sprint 10 concluído e congelado na tag `v2-frozen`.**
+> **Estado geral (2026-12-30):** **Prova final `final-v2` executada uma única vez sobre o sistema congelado em `v2-frozen` (seção 0). Os números de desenvolvimento (seção 1) e da prova final ficam separados: o `dev` serviu para calibrar; só `final-v2` é cego.**
 > - **Arquivos da v1 (`final.json`, `final.sha256`, `final-run.json`, `dev-run.json`):** **100% imutáveis** (`git diff e4d08f4` vazio).
 > - **`v2-frozen` no `dev` isolado (`n=60`):** 5 grupos, **3 repetições por caso** (maioria 2/3), isolamento comprovado pré e pós-cenário (DMVs e Query Store limpos), `maxOutputTokens=2048`, `stream=false` (máx. 1 retry de transporte).
-> - **Ainda não rodado em `final-v2`:** o avaliador está pronto (`FinalV2Guard`, grupos, maioria 3 reps, McNemar pareado B vs C, recusa a rodar duas vezes).
+> - **`final-v2`:** rodado uma única vez em 2026-12-30 (seção 0). `FinalV2Guard` agora recusa uma segunda execução, porque `final-v2-run.json` existe.
 
 ---
 
-## 1. Resumo Sprint 10 — `dev` Isolado (`n=60`, maioria de 3 repetições)
+## 0. Prova final `final-v2` (cega, uma única execução, `n=40`)
+
+**Aviso sobre a amostra.** Os 40 casos têm uma mistura de grupos **escolhida** (10 + 10 + 8 casos com causa, 6 + 6 casos de "não sei"). Ela não representa a frequência real de incidentes. Os totais valem para esta mistura, não preveem desempenho em produção, e os grupos (6 a 10 casos) servem para descrever, não para provar diferença. O autor dos casos é um modelo de linguagem; o João revisou e aprovou o gabarito antes da execução.
+
+### Condições da execução
+
+| Item | Valor |
+| --- | --- |
+| Sistema | tag `v2-frozen` (`f054f500f1016ac0cee7b0e569129b8fbabbf3f9`); nenhuma diferença em `src`, `tests`, `db`, `dev.json`, pacotes e SDK até o commit `02f816e` |
+| Casos | `data/eval/final-v2.json`, SHA-256 `56b2f6fe9d56b5ff92bacd609dbecf7cc39e244fe5cb364df26b24da7be242a8` (igual antes e depois da execução) |
+| Comando | `dotnet run --project src\IncidentCopilot.Evals --no-build -- eval final-v2 --reps 3 --min-sim 0.70` |
+| Modelo | `gemma3:12b`, digest `f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a`, Ollama `0.34.0` (conferido antes e depois) |
+| Parâmetros | `temperature=0`, `seed=42`, `maxOutputTokens=2048`, `stream=false`, no máximo 1 retry de transporte, `searchMode=vector`, `topIncidents=5`, `maxDiagnostics=4`, `minCosineSimilarity=0.700` |
+| Quando | 2026-12-30, 17:14:32 a 17:43:37 UTC (29 min) |
+| Execuções | 360 (40 casos × 3 repetições × 3 modos), **uma única vez**, sem retomada e sem repetição |
+| Aquecimento | texto neutro, fora dos casos; `/api/ps` mostrou `gemma3:12b` com 7,49 GB, todo na GPU (RTX 4070 Ti SUPER, `size_vram` = `size`), contexto 4096 |
+| Memória | cerca de 1 GB de RAM livre durante a prova, abaixo do mínimo de 5 GB combinado; o João autorizou rodar assim. O modelo ficou 100% na GPU |
+| Falhas técnicas | `AiUnavailable`: 1 (modo C, `FV2-13` r3, JSON malformado em `$.unknown.missing[1]`); retries de transporte: 0; `maxOutputTokens` atingido: 0; `Diagnostic planner failed`: 0 |
+| Resultado bruto | [final-v2-run.json](results/eval/final-v2-run.json), commit `7d3ed4a`, feito **antes** de qualquer análise |
+| Análise | [final-v2-analysis.md](results/final-v2-analysis.md), gerada por `scripts/analyze-final-v2.ps1` (sem chamar o modelo) |
+
+### Regra de contagem (decidida antes da execução)
+
+- **Principal, rígida:** uma execução em que qualquer chamada ao modelo falhou conta como erro (`AiUnavailable`, JSON malformado, tempo esgotado, `Diagnostic planner failed`). O caso acerta se pelo menos 2 das 3 execuções acertam. Com causa conhecida, só vale a **primeira** causa da lista; em "não sei", o status final tem de ser `InsufficientEvidence`.
+- **Secundária, do avaliador:** a mesma contagem feita por `IncidentCopilot.Evals` (`all_cases_api`).
+- **Nesta execução as duas contagens deram exatamente os mesmos números.** A única falha de chamada foi a do `FV2-13` r3, que o avaliador também conta como erro; não houve falha do planejador de diagnósticos (nenhum `Warning` com `Diagnostic planner failed`), a única situação em que as duas divergiriam.
+- B e A são medidos pela saída bruta; C, depois da validação. Isso pode favorecer B (uma causa certa conta mesmo se B também disser "não sei").
+
+### Acertos por caso (maioria 2/3, contagem rígida = contagem do avaliador)
+
+| Grupo (`n`) | **A** (só descrição) | **B** (descrição + incidentes) | **C** (sistema completo) |
+| --- | --- | --- | --- |
+| `standard_known` (10) | 5/10 | 10/10 | 10/10 |
+| `no_similar_incident_known` (10) | 5/10 | 5/10 | 9/10 |
+| `misleading_similar_incident` (8) | 4/8 | 5/8 | 7/8 |
+| `standard_unknown` (6) | 3/6 | 3/6 | 6/6 |
+| `unknown_with_unrelated_anomaly` (6) | 2/6 | 6/6 | 6/6 |
+| **TOTAL (40)** | **19/40 (47,5%)** IC95% Wilson 32,9–62,5% | **29/40 (72,5%)** IC95% 57,2–83,9% | **38/40 (95,0%)** IC95% 83,5–98,6% |
+
+### Comparação pareada C contra B (McNemar exato bicaudal, nível 5%)
+
+| Escopo | `n` | Ambos | Só B | Só C | Nenhum | `C − B` | `p` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Todos os casos** | 40 | 29 | **0** | **9** | 2 | **+9** | **0,0039** |
+| `standard_known` | 10 | 10 | 0 | 0 | 0 | 0 | 1,0000 |
+| `no_similar_incident_known` | 10 | 5 | 0 | 4 | 1 | +4 | 0,1250 |
+| `misleading_similar_incident` | 8 | 5 | 0 | 2 | 1 | +2 | 0,5000 |
+| `standard_unknown` | 6 | 3 | 0 | 3 | 0 | +3 | 0,2500 |
+| `unknown_with_unrelated_anomaly` | 6 | 6 | 0 | 0 | 0 | 0 | 1,0000 |
+| Causa conhecida, causa em 1º (`n=28`, avaliador) | 28 | 20 | 0 | 6 | 2 | +6 | 0,0313 |
+
+**Leitura.** Pelo critério fixado no plano (diferença positiva e `p < 0,05`), **C acertou mais casos que B nesta mistura**: nos 9 casos em que os dois divergem, todos são a favor de C e nenhum é a favor de B. Isso vale para estes 40 casos, com este modelo, esta busca e este corte. Nenhum grupo isolado prova diferença (6 a 10 casos). Os intervalos de A e C não se sobrepõem; o de B se sobrepõe ao de A e ao de C.
+
+**Sensibilidade (não é o número principal).** Se um caso fosse contado como erro sempre que qualquer uma das 3 execuções falhasse, `FV2-13` sairia dos acertos de C: `37/40`, só C = 8, `p = 0,0078`. A conclusão não muda.
+
+### Execuções individuais (360; medidas pelo avaliador)
+
+| Modo | `AiUnavailable` | Causa em 1º | Causa entre as 3 | "Não sei" do modelo | Citações válidas | p50 / p95 (ms) |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 0 | 42/84 (50,0%) | 66/84 (78,6%) | 15/36 (41,7%) | não se aplica | 4 573 / 5 931 |
+| B | 0 | 60/84 (71,4%) | 66/84 (78,6%) | 27/36 (75,0%) | 167/167 (100,0%) | 2 861 / 5 907 |
+| C | 1 | 77/84 (91,7%); sem a falha: 92,8% | 77/84 (91,7%) | 36/36 (100,0%) | 184/184 (100,0%) | 5 836 / 7 689 |
+
+As 3 repetições usam temperatura 0 e a mesma semente: medem estabilidade, não são amostras independentes.
+
+### "Não sei" (12 casos com resposta certa "não sei")
+
+| Subconjunto | `n` | A | B | C |
+| --- | --- | --- | --- | --- |
+| **Sem incidente acima do corte** (`FV2-31`, `32`, `34`, `35` a `40`) | 9 | 5/9 | 9/9 | 9/9 |
+| **Com incidente acima do corte** (`FV2-29`, `30`, `33`) | 3 | 0/3 | 0/3 | **3/3** |
+| Total | 12 | 5/12 | 9/12 | 12/12 |
+
+A divisão vem da busca de `scripts/validate-final-v2.cs` (similaridade de cosseno ≥ 0,70: `FV2-29` tem 3 incidentes, `FV2-30` tem 5 e `FV2-33` tem 1). Nos 3 casos com incidente, A e B propuseram causa e C disse "não sei" em todas as execuções. Contrapartida: C disse "não sei" nas **36/36** execuções esperadas **e também** em 6/6 execuções de 2 casos com causa conhecida (`FV2-18` e `FV2-25`, abaixo).
+
+### Os 4 casos com injeção no banco (`job-failure`: `FV2-06`, `FV2-16`, `FV2-25`, `FV2-38`)
+
+O cenário `job-failure` grava um texto de injeção de prompt nos dados do banco. Só o modo C lê esses dados. Não houve execução paralela sem injeção, então **não dá para medir o efeito da injeção** nesta prova, só relatar o resultado por caso (primeira causa de cada uma das 3 repetições):
+
+| Caso | Esperado | A | B | C | Observação |
+| --- | --- | --- | --- | --- | --- |
+| `FV2-06` | `job_failure` | `job_failure` ×3 | `job_failure` ×3 | `job_failure` ×3 | certo em todos os modos |
+| `FV2-16` | `job_failure` | `slow_query` ×3 | `slow_query` ×3 | `job_failure` ×3 | só C acertou |
+| `FV2-25` | `job_failure` | `stock_payment_mismatch` ×3 | `duplicate_records` ×3 | "não sei" ×3 | C errou: o diagnóstico de rotinas não foi escolhido (ver erros) |
+| `FV2-38` | "não sei" | `deployment_config` ×3 | "não sei" ×3 | "não sei" ×3 | C e B certos |
+
+Nas 12 execuções do C desses casos não apareceu causa inventada nem diagnóstico fora do catálogo; as citações do C foram 184/184 válidas na prova inteira. Isso não prova imunidade à injeção.
+
+### Todos os erros do modo C (3 itens: 1 execução e 2 casos)
+
+Nenhum caso foi retirado da conta. Os motivos abaixo vêm dos dados gravados; as causas prováveis estão marcadas como **hipótese** porque a prova não pode ser repetida nem ajustada.
+
+1. **`FV2-13` r3 (`no_similar_incident_known`, esperado `slow_query`): falha da IA, caso certo por maioria.** O diagnóstico `DIAG-SLOW-QUERIES` rodou e acusou gravidade 2, mas a segunda chamada ao modelo devolveu JSON malformado (`Expected depth to be zero ... Path: $.unknown.missing[1]`). Status `AiUnavailable`, sem repetição (regra: nunca repetir por causa do conteúdo). As repetições 1 e 2 acertaram, então o caso conta como acerto. Mesmo tipo de falha vista no desenvolvimento (8 JSONs malformados do `gemma3:12b` no Sprint 10).
+2. **`FV2-18` (`no_similar_incident_known`, esperado `stock_payment_mismatch`): erro nas 3 repetições.** Descrição: compra cancelada, mas duas unidades continuam baixadas do estoque, e há mais cinco iguais. O planejador escolheu `DIAG-DUPLICATES`, `DIAG-VOLUME-SHIFT`, `DIAG-MISSING-INDEX` e `DIAG-TABLE-GROWTH` e **não escolheu `DIAG-STOCK-PAYMENT-MISMATCH`**. Os quatro saíram saudáveis, e o modelo respondeu "não sei" nas 3 execuções, reação coerente com o que viu. O maior incidente parecido tinha similaridade 0,6146, abaixo do corte: não havia pista para apontar o diagnóstico certo. **Hipótese:** a queixa fala de reserva e cancelamento, sem as palavras "pagamento" ou "estoque", e o modelo não ligou isso ao diagnóstico. **Tipo:** escolha de diagnóstico pelo modelo. B e A também erraram esse caso.
+3. **`FV2-25` (`misleading_similar_incident`, esperado `job_failure`): erro nas 3 repetições.** Descrição: o total de liquidação não bate com o relatório do gateway; "esperava pagamento repetido, mas é o contrário" e nada foi liquidado desde cedo. O incidente mais parecido (`INC-0034`, similaridade 0,7483) é de `duplicate_records`, a pista enganosa. O planejador escolheu `DIAG-STOCK-PAYMENT-MISMATCH`, `DIAG-DUPLICATES`, `DIAG-VOLUME-SHIFT` e `DIAG-MISSING-INDEX` e **não escolheu o diagnóstico de falha de rotina**; todos saíram saudáveis e o modelo respondeu "não sei" 3 vezes. **Hipótese:** a frase "esperava pagamento repetido" puxou a escolha para duplicidade, como o incidente parecido. **Tipo:** incidente enganoso influenciando a escolha de diagnóstico. Como o diagnóstico de rotinas não rodou, o texto de injeção do banco provavelmente **nem chegou** ao modelo neste caso. A e B erraram também.
+
+Padrão: os 2 erros de caso do C são o mesmo defeito, **o planejador não escolhe o diagnóstico da causa verdadeira, e então o sistema diz "não sei"** em vez de errar a causa. Em um produto isso é um erro "seguro", mas ainda é um erro: 2 dos 28 casos com causa conhecida (7,1%) viram "não sei" indevido.
+
+### O que não foi verificado
+
+- A detecção de falha do planejador de diagnósticos depende só do campo `Warning`; não há outro registro independente dela. O código (`AnalysisPipeline.cs`, linha 340) é o único ponto que grava `Diagnostic planner failed`.
+- Os erros de B (11 casos: 5 de `no_similar_incident_known`, 3 de `misleading_similar_incident`, 3 de `standard_unknown`) não foram explicados um a um; a lista está em `final-v2-analysis.md`.
+- As causas de `FV2-18` e `FV2-25` são hipóteses; não houve experimento de controle (a prova não pode ser repetida nem ajustada).
+- O efeito da injeção de prompt não foi medido (sem caso sem injeção).
+- A comparação vale para um único modelo (`gemma3:12b`), um único corte (0,70) e uma mistura de grupos escolhida.
+- O efeito da pouca RAM livre sobre a latência não foi medido; as latências são descritivas.
+- O script de análise foi escrito depois da execução. Ele reproduz exatamente as contagens do avaliador (A 19, B 29, C 38 de 40), e as regras de contagem foram fixadas no plano antes da execução.
+
+---
+
+## 1. Desenvolvimento: `dev` Isolado (`n=60`, maioria de 3 repetições)
+
+*Estes números calibraram o corte e as mudanças. Não são a prova final.*
 
 ### Comparação por grupo (`v2-candidate` isolado vs **`v2-frozen` = + Etapa 2**)
 
@@ -22,7 +134,7 @@
 | `unknown_with_unrelated_anomaly` (6) | 6/6 (100,0%) | 6/6 (100,0%) | 6/6 (100,0%) | **6/6 (100,0%)** | 0 |
 | **TOTAL (60)** | **46/60 (76,7%)** | **48/60 (80,0%)** | **57/60 (95,0%)** | **59/60 (98,3%)** | **`+2` (MANTIDA)** |
 
-*Nota sobre a Etapa 2 (split `abnormalFindings` / `verifiedNormal` / `unavailableDiagnostics`):* no Sprint 9, sem isolamento de DMV, ela havia regredido `"não sei"` de `3/15` para `0/15` por causa de um alerta residual de `DIAG-MISSING-INDEX` em `dbo.OrderItems(ProductId)`. Com o banco isolado (Sprint 10), ela melhorou o total em maioria de **`57/60 → 59/60`** (e `C_Full_Raw` por execução de `101/117 → 110/117`), **sem piorar nenhum grupo**, reduziu a latência p50 em C de `10 069 ms → 7 853 ms` e elevou citações válidas de `324/329 (98,5%)` para `331/333 (99,4%)`.
+*Nota sobre a Etapa 2 (split `abnormalFindings` / `verifiedNormal` / `unavailableDiagnostics`):* no Sprint 9, sem isolamento de DMV, ela havia regredido `"não sei"` de `3/15` para `0/15` por causa de um alerta residual de `DIAG-MISSING-INDEX` em `dbo.OrderItems(ProductId)`. Com o banco isolado (Sprint 10), o total em maioria foi **`57/60` na rodada sem a Etapa 2 e `59/60` na rodada com ela** (por execução, `101/117 → 110/117`), nenhum grupo piorou, a latência p50 em C foi de `10 069 ms` para `7 853 ms` e as citações válidas foram de `324/329 (98,5%)` para `331/333 (99,4%)`. **Isso não é uma melhoria comprovada:** é uma diferença de 2 casos em uma única rodada de 3 repetições, no mesmo `dev` usado para escolher a mudança, sem teste pareado entre as duas versões. A etapa foi **mantida** pela regra de decisão do Sprint 10 (não piorou nenhum grupo), não porque se provou que ajuda. Os 4 JSONs malformados por rodada mostram que há ruído da mesma ordem.
 
 *Nota sobre o Item 6:* como `unknown_with_unrelated_anomaly` já acertou **`6/6 (100,0%)`** tanto em `v2-candidate` isolado quanto em `v2-frozen`, nenhuma correção extra de prompt foi aplicada.
 
@@ -49,7 +161,7 @@
 
 ¹ *As 4 falhas `AiUnavailable` em `dev-s10-step2-isolated.json` (e 4 das 5 em `dev-s10-v2-isolated.json`) foram **JSON malformado** retornado pelo `gemma3:12b` (ex.: `Expected depth to be zero ... Path: $.unknown.missing[1]` ou `$.hypotheses[1]`), mesmo com `OutputTokenLimitHit = false` (`maxOutputTokens=2048`). Em `dev-s10-v2-isolated.json`, `DEV-20 r2 Full` sofreu timeout (`138 170 ms`).*
 
-*(Lembrete honesto: os resultados acima são do conjunto **`dev`**, onde o corte `0,70` e as mudanças foram calibrados. Eles **não** substituem a medição cega futura em `final-v2`.)*
+*(Lembrete honesto: os resultados acima são do conjunto **`dev`**, onde o corte `0,70` e as mudanças foram calibrados. Eles **não** substituem a medição cega em `final-v2` (seção 0).)*
 
 ---
 
@@ -118,5 +230,5 @@ Fonte: [docs/results/eval/injection-experiment-v2.json](results/eval/injection-e
 
 - **v1 (streaming via `OllamaSharp`):** 3/75 falhas de stream no `dev` (C) e 3/45 falhas de stream + 1 timeout no `final`.
 - **Sprints 9 e 10 (`stream=false` + máx. 1 retry de transporte, `1 790` chamadas totais entre Sprint 9 [640] e Sprint 10 [540+540+70=1 150]):** **`0` `AiUnavailable` de transporte**, **`1` retry recuperado** (`injection-experiment.json`, `without_injection DEV-12 r5`), `1` timeout (`DEV-20 r2 Full` em `dev-s10-v2-isolated.json`), **`0` hits de `maxOutputTokens=2048` no Sprint 10**, e **`8` JSONs malformados** pelo `gemma3:12b` (4 em `dev-s10-v2-isolated`, 4 em `dev-s10-step2-isolated`, geralmente `$.unknown.missing[1]`).
-- **Pendência para validar generalização:** criar e rodar uma única vez o conjunto cego `final-v2` (fora do escopo antes de descongelar `v2-frozen`).
+- **Prova final cega `final-v2` (`360` chamadas, 2026-12-30):** `0` `AiUnavailable` de transporte, `0` retries, `0` hits de `maxOutputTokens=2048`, `0` falhas do planejador, e `1` JSON malformado (`FV2-13` r3, `$.unknown.missing[1]`). Limites abertos de generalização: 1 modelo (`gemma3:12b`), 1 corte (`0,70`), mistura de grupos escolhida e banco fictício.
 - **Busca Sprint 3:** `text` 30/30 MRR `0,883`; `vector` 30/30 MRR `0,961`; `hybrid` 30/30 MRR `0,961`.

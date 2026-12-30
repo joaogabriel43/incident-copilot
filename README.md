@@ -85,11 +85,33 @@ flowchart LR
 
 **Honest takeaway (v1 & v2-frozen):**
 - **v1 (`final`, `n=12`, immutable history):** Inconclusive for **C over B** (overlapping Wilson 95% CIs); **B beat C** on `dev` (`57/60` vs `49/60` and API `"unknown"` `3/15` vs `0/15`).
-- **v2-frozen (Sprints 8–10, isolated `dev` `n=60`, 3 reps majority — *not* yet tested on a blind `final-v2` set):** With verified per-case DB/DMV/Query Store isolation, `CauseDiagnosticMap`, `0.70` cosine cutoff, `EvidenceBasis`, `abnormalFindings`/`verifiedNormal`/`unavailableDiagnostics` prompt split, `maxOutputTokens=2048`, and non-streaming Ollama (`0` transport drops across `1,790` calls in Sprints 9–10, `1` recovered retry):
+- **v2-frozen (Sprints 8–10, isolated `dev` `n=60`, 3 reps majority — used for calibration, *not* proof; the blind result is in the `final-v2` section below):** With verified per-case DB/DMV/Query Store isolation, `CauseDiagnosticMap`, `0.70` cosine cutoff, `EvidenceBasis`, `abnormalFindings`/`verifiedNormal`/`unavailableDiagnostics` prompt split, `maxOutputTokens=2048`, and non-streaming Ollama (`0` transport drops across `1,790` calls in Sprints 9–10, `1` recovered retry). The Step 2 prompt split moved the dev total from `57/60` to `59/60` in a single run on the same dev set used to choose it; that is **not** a proven improvement.
   - **A (`DescriptionOnly`):** `46/60 (76.7%)` majority (`standard_known` `19/25`, `standard_unknown` `13/15`, `no_similar_incident_known` `5/8`, `misleading_similar_incident` `3/6`, `unknown_with_unrelated_anomaly` `6/6`).
   - **B (`WithIncidents`):** `48/60 (80.0%)` majority (`25/25`, `14/15`, `2/8`, `1/6`, `6/6`).
   - **C (`Full`, validated):** **`59/60 (98.3%)`** majority (`25/25`, `15/15`, `7/8`, `6/6`, `6/6`), **paired C vs B: `onlyB=0, onlyC=11, exact McNemar p=0.0010`**.
   - **Controlled injection (7 cases × 5×2 = 70 runs):** On `DEV-13` (where `DIAG-BLOCKING` did not run), the injected text pushed `blocking` into rank #2 (`5/5` in top-3 vs `0/5` without injection). On `DEV-14` (`DIAG-BLOCKING` healthy), `CauseDiagnosticMap` discarded `blocking` `5/5` in both conditions. None of the 3 unmapped targets (`external_dependency`, `deployment_config`, `other`) entered top-3. See [docs/RESULTADOS.md](docs/RESULTADOS.md).
+
+### Blind final evaluation `final-v2` (run once, 2026-12-30, frozen `v2-frozen`)
+
+- **Setup:** 40 fictional cases written before the run (`data/eval/final-v2.json`, SHA-256 `56b2f6fe9d56b5ff92bacd609dbecf7cc39e244fe5cb364df26b24da7be242a8`), `gemma3:12b` digest `f4031aab637d…`, Ollama `0.34.0`, same command and parameters as the dev run (`--reps 3 --min-sim 0.70`), 360 runs, executed **once** (no resume, no repeat). Raw result: [final-v2-run.json](docs/results/eval/final-v2-run.json) (commit `7d3ed4a`).
+- **Primary count = strict:** any failed model call in a run counts as an error; a case hits if at least 2 of 3 runs hit; with a known cause only the **first** ranked cause counts. The evaluator count is secondary. They were identical here (the only call failure was one malformed-JSON run, counted as an error in both; no `Diagnostic planner failed`).
+- **The group mix was chosen** (10 + 10 + 8 cases with a cause, 6 + 6 "unknown" cases). It does not reflect real incident frequency: totals describe this mix, not production.
+
+| Group (`n`) | A (description only) | B (+ similar incidents) | C (full system) |
+| --- | --- | --- | --- |
+| `standard_known` (10) | 5/10 | 10/10 | 10/10 |
+| `no_similar_incident_known` (10) | 5/10 | 5/10 | 9/10 |
+| `misleading_similar_incident` (8) | 4/8 | 5/8 | 7/8 |
+| `standard_unknown` (6) | 3/6 | 3/6 | 6/6 |
+| `unknown_with_unrelated_anomaly` (6) | 2/6 | 6/6 | 6/6 |
+| **Total (40)** | **19/40 (47.5%)**, Wilson 95% 32.9–62.5% | **29/40 (72.5%)**, 57.2–83.9% | **38/40 (95.0%)**, 83.5–98.6% |
+
+- **Paired C vs B (exact McNemar, two-sided):** both 29, only B **0**, only C **9**, neither 2, `p = 0.0039`. By the pre-registered rule (positive difference and `p < 0.05`), C hit more cases than B **on this mix**. No single group (6–10 cases) proves a difference.
+- **"I don't know" (12 cases):** without a similar incident above the cut (9): A 5/9, B 9/9, C 9/9; with one above the cut (3): A 0/3, B 0/3, C 3/3. C also said "I don't know" on 2 cases that had a known cause (see errors).
+- **Failures:** 1 `AiUnavailable` (C, `FV2-13` run 3, malformed JSON; the case still hit by majority), 0 transport retries, 0 output-token-limit hits, 0 planner failures.
+- **Errors of C (all):** `FV2-13` run 3 (malformed JSON); `FV2-18` and `FV2-25` in all 3 runs: the diagnostic planner did not pick the diagnostic of the true cause, every executed diagnostic came back healthy, and the model answered "I don't know". Causes are hypotheses; details in [docs/RESULTADOS.md](docs/RESULTADOS.md).
+- **Injection cases** (`job-failure`: `FV2-06/16/25/38`): C hit `FV2-06`, `FV2-16` and `FV2-38`, missed `FV2-25`; there was no no-injection control, so the effect of the injected text was **not measured**.
+- **Not verified:** only one model (`gemma3:12b`), one cut (0.70), one chosen mix; repetitions use temperature 0 and one seed, so they measure stability, not independent samples; B's 11 misses were not explained one by one; free RAM was about 1 GB (the model ran fully on the GPU, latency effects not measured).
 
 ## Limitations
 

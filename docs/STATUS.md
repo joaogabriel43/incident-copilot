@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-28 (**Sprints 0 a 10 concluídos e congelados nas tags `sprint-10` e `v2-frozen`**).
+Última atualização: 2026-12-30 (**Prova final cega `final-v2` executada uma única vez sobre `v2-frozen`; em verificação em clone limpo para tag `v2.0`**).
 
 ## Progresso dos Sprints
 
@@ -17,7 +17,8 @@
 | 8 | Medição e segurança | Concluído | `sprint-8` | [sprint-8.txt](evidence/sprint-8.txt) |
 | 9 | Raciocínio do modo C | Concluído | `sprint-9` / `v2-candidate` | [sprint-9.txt](evidence/sprint-9.txt) |
 | 10 | Isolamento, grupos e freeze `v2` | Concluído | `sprint-10` / `v2-frozen` | [sprint-10.txt](evidence/sprint-10.txt) |
+| Final v2 | Prova cega única (`40×3×3`) | Em verificação | `v2.0` | [v2.0.txt](evidence/v2.0.txt) |
 
 ## Próximo Passo Exato
 
-**PARADO na tag `v2-frozen`.** Nenhum código, prompt, corte ou modelo muda depois de `v2-frozen`. Próximo passo (quando João autorizar): criar o conjunto cego `final-v2` (sem copiar frases de incidentes ou `dev`) e rodá-lo **uma única vez** usando o avaliador com `FinalV2Guard`.
+Concluir a verificação em clone limpo (`docs/evidence/v2.0.txt`), atualizar este status para `Concluído` e criar a tag local `v2.0` (sem push).
