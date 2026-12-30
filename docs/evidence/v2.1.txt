@@ -1,0 +1,426 @@
+﻿=== incident-copilot v2.1 outsider install & verification ===
+DateUtc: 2026-12-30T18:12:18.0684304Z
+Commit: 3c41efd061d25b1d550a9697021c844c68baf858
+CloneDir: F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218
+ComposeProject: incident-copilot-v21-test
+SqlContainer: incident-copilot-v21-test-sql
+SqlPort: 14334
+
+>>> dotnet --version
+10.0.405
+EXIT_CODE=0
+
+>>> ollama version and models
+version=0.34.0
+nomic-embed-text:latest 0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f
+gemma3:12b f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a
+EXIT_CODE=0
+
+>>> confirm test description is outside all eval/incident datasets
+UNIQUE_DESCRIPTION=OK
+EXIT_CODE=0
+
+>>> git clone --no-hardlinks . F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218
+Cloning into 'F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218'...
+done.
+EXIT_CODE=0
+
+>>> powershell -ExecutionPolicy Bypass -File scripts/dev-up.ps1
+Created .env with random local passwords.
+ Network incident-copilot-v21-test_default  Creating
+ Network incident-copilot-v21-test_default  Created
+ Volume "incident-copilot-v21-test_sqldata"  Creating
+ Volume "incident-copilot-v21-test_sqldata"  Created
+ Container incident-copilot-v21-test-sql  Creating
+ Container incident-copilot-v21-test-sql  Created
+ Container incident-copilot-v21-test-sql  Starting
+ Container incident-copilot-v21-test-sql  Started
+Waiting for SQL Server container health (incident-copilot-v21-test-sql)...
+SQL Server is healthy.
+Creating ShopDb and CopilotDb, provisioning logins, seeding ShopDb, and initializing CopilotDb schema + 60 incidents...
+Setup complete (ShopDb seeded; CopilotDb tables created and 60 incidents seeded).
+EXIT_CODE=0
+
+>>> Start API: dotnet run --project src/IncidentCopilot.Api
+API_HEALTHY=True (pid=18708, exited=False)
+EXIT_CODE=0
+
+>>> dotnet run --project src/IncidentCopilot.Evals -- scenario on stock-mismatch
+Scenario 'stock-mismatch' enabled.
+EXIT_CODE=0
+
+>>> POST http://127.0.0.1:5080/api/analyses (Mode C, fresh description)
+Description: Warehouse staff noticed that orders paid during this morning still show unchanged shelf quantities in the catalog, leaving units available for overselling.
+{
+    "analysisId":  "ab861b12-0803-42c6-b8cf-fd94e855ce02",
+    "status":  0,
+    "warning":  null,
+    "similarIncidents":  [
+                             {
+                                 "id":  "INC-0025",
+                                 "title":  "Store background worker failed silently leaving InventorySync overdue",
+                                 "causeCode":  "job_failure",
+                                 "score":  0.762701,
+                                 "matchedBy":  [
+                                                   "vector"
+                                               ]
+                             },
+                             {
+                                 "id":  "INC-0028",
+                                 "title":  "Overselling incident traced to missing Sale entries on mobile checkout",
+                                 "causeCode":  "stock_payment_mismatch",
+                                 "score":  0.744074,
+                                 "matchedBy":  [
+                                                   "vector"
+                                               ]
+                             },
+                             {
+                                 "id":  "INC-0026",
+                                 "title":  "Paid orders lacked inventory deductions after partial commit bug",
+                                 "causeCode":  "stock_payment_mismatch",
+                                 "score":  0.738656,
+                                 "matchedBy":  [
+                                                   "vector"
+                                               ]
+                             },
+                             {
+                                 "id":  "INC-0027",
+                                 "title":  "Cancelled orders still deducted warehouse stock",
+                                 "causeCode":  "stock_payment_mismatch",
+                                 "score":  0.715773,
+                                 "matchedBy":  [
+                                                   "vector"
+                                               ]
+                             },
+                             {
+                                 "id":  "INC-0021",
+                                 "title":  "InventorySync routine failed repeatedly overnight causing stale stock display",
+                                 "causeCode":  "job_failure",
+                                 "score":  0.709305,
+                                 "matchedBy":  [
+                                                   "vector"
+                                               ]
+                             }
+                         ],
+    "diagnostics":  [
+                        {
+                            "id":  "DIAG-STOCK-PAYMENT-MISMATCH",
+                            "runId":  "fdd8d446-0426-4a35-8085-54a4a11480a4",
+                            "parameters":  {
+                                               "lookbackHours":  72
+                                           },
+                            "status":  0,
+                            "durationMs":  563,
+                            "rowCount":  18,
+                            "truncated":  false,
+                            "finding":  {
+                                            "severity":  2,
+                                            "summary":  "Found 18 stock/payment inconsistency record(s).",
+                                            "facts":  [
+                                                          "Paid orders without Sale movement: 12",
+                                                          "Cancelled orders with Sale movement: 6"
+                                                      ]
+                                        },
+                            "rows":  [
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000000,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:30:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000001,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:29:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000002,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:28:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000003,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:27:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000004,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:26:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000005,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:25:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000006,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:24:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000007,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:23:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000008,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:22:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000009,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:21:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "CancelledWithSaleMovement",
+                                             "OrderId":  9000100,
+                                             "OrderStatus":  "Cancelled",
+                                             "CreatedAt":  "2026-11-30T11:20:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000010,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:20:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "CancelledWithSaleMovement",
+                                             "OrderId":  9000101,
+                                             "OrderStatus":  "Cancelled",
+                                             "CreatedAt":  "2026-11-30T11:19:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "PaidWithoutStockMovement",
+                                             "OrderId":  9000011,
+                                             "OrderStatus":  "Paid",
+                                             "CreatedAt":  "2026-11-30T11:19:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "CancelledWithSaleMovement",
+                                             "OrderId":  9000102,
+                                             "OrderStatus":  "Cancelled",
+                                             "CreatedAt":  "2026-11-30T11:18:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "CancelledWithSaleMovement",
+                                             "OrderId":  9000103,
+                                             "OrderStatus":  "Cancelled",
+                                             "CreatedAt":  "2026-11-30T11:17:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "CancelledWithSaleMovement",
+                                             "OrderId":  9000104,
+                                             "OrderStatus":  "Cancelled",
+                                             "CreatedAt":  "2026-11-30T11:16:00.0000000"
+                                         },
+                                         {
+                                             "MismatchType":  "CancelledWithSaleMovement",
+                                             "OrderId":  9000105,
+                                             "OrderStatus":  "Cancelled",
+                                             "CreatedAt":  "2026-11-30T11:15:00.0000000"
+                                         }
+                                     ],
+                            "errorMessage":  null
+                        },
+                        {
+                            "id":  "DIAG-JOB-FAILURES",
+                            "runId":  "260f0768-d204-4b22-b246-c668dbd49116",
+                            "parameters":  {
+                                               "lookbackHours":  24,
+                                               "jobName":  ""
+                                           },
+                            "status":  0,
+                            "durationMs":  44,
+                            "rowCount":  0,
+                            "truncated":  false,
+                            "finding":  {
+                                            "severity":  0,
+                                            "summary":  "All scheduled jobs are healthy with no recent failures.",
+                                            "facts":  [
+
+                                                      ]
+                                        },
+                            "rows":  [
+
+                                     ],
+                            "errorMessage":  null
+                        },
+                        {
+                            "id":  "DIAG-MISSING-INDEX",
+                            "runId":  "d8e3eb99-8160-45d3-9055-76169519c0f1",
+                            "parameters":  {
+                                               "top":  10
+                                           },
+                            "status":  0,
+                            "durationMs":  151,
+                            "rowCount":  0,
+                            "truncated":  false,
+                            "finding":  {
+                                            "severity":  0,
+                                            "summary":  "No uncovered missing-index recommendations found.",
+                                            "facts":  [
+
+                                                      ]
+                                        },
+                            "rows":  [
+
+                                     ],
+                            "errorMessage":  null
+                        },
+                        {
+                            "id":  "DIAG-VOLUME-SHIFT",
+                            "runId":  "9833ac7f-84b2-42a3-a0c4-3f9c076aec98",
+                            "parameters":  {
+                                               "recentHours":  2,
+                                               "baselineHours":  72
+                                           },
+                            "status":  0,
+                            "durationMs":  47,
+                            "rowCount":  1,
+                            "truncated":  false,
+                            "finding":  {
+                                            "severity":  0,
+                                            "summary":  "Order volume change (3,1%) and error ratio (1,1x) are within normal range.",
+                                            "facts":  [
+
+                                                      ]
+                                        },
+                            "rows":  [
+                                         {
+                                             "RecentOrders":  859,
+                                             "BaselineOrders":  30000,
+                                             "RecentOrdersPerHour":  429.50,
+                                             "BaselineOrdersPerHour":  416.67,
+                                             "OrderChangePct":  3.08,
+                                             "RecentErrors":  3,
+                                             "BaselineErrors":  96,
+                                             "RecentErrorsPerHour":  1.50,
+                                             "BaselineErrorsPerHour":  1.33,
+                                             "ErrorSpikeRatio":  1.13
+                                         }
+                                     ],
+                            "errorMessage":  null
+                        }
+                    ],
+    "hypotheses":  [
+                       {
+                           "rank":  1,
+                           "causeCode":  "stock_payment_mismatch",
+                           "cause":  "A mismatch exists between paid orders and corresponding inventory movements, leading to inaccurate stock levels and potential overselling. This aligns with the \u0027DIAG-STOCK-PAYMENT-MISMATCH\u0027 diagnostic, which explicitly identifies 18 such inconsistencies (paid orders without Sale movements).",
+                           "confidence":  2,
+                           "citations":  [
+                                             "DIAG-STOCK-PAYMENT-MISMATCH",
+                                             "INC-0026",
+                                             "INC-0028"
+                                         ],
+                           "evidence":  "The \u0027DIAG-STOCK-PAYMENT-MISMATCH\u0027 diagnostic confirms the presence of paid orders (OrderId: 9000000, 9000001, etc.) without associated Sale movements. INC-0026 and INC-0028 describe similar past incidents involving stock/payment mismatches due to issues in the checkout and cancellation handlers.",
+                           "evidenceBasis":  "DiagnosticConfirmed"
+                       }
+                   ],
+    "unknown":  null,
+    "rejectedCitations":  [
+
+                          ],
+    "droppedDiagnostics":  [
+
+                           ],
+    "usage":  {
+                  "model":  "gemma3:12b",
+                  "inputTokens":  2187,
+                  "outputTokens":  346,
+                  "estimatedCostUsd":  0,
+                  "latencyMs":  41790,
+                  "transportAttempts":  2,
+                  "transportRetries":  0,
+                  "transportLog":  [
+                                       "2026-12-30T18:13:38.3385983+00:00 attempt=1 elapsedMs=30704 outcome=ok isRetry=False willRetry=False",
+                                       "2026-12-30T18:14:10.5124883+00:00 attempt=1 elapsedMs=5465 outcome=ok isRetry=False willRetry=False"
+                                   ],
+                  "outputTokenLimitHit":  false
+              },
+    "rawRankedCauseCodes":  [
+                                "stock_payment_mismatch"
+                            ],
+    "modelDeclaredStatus":  "Hypotheses",
+    "contradictedHypotheses":  [
+
+                               ]
+}
+SUMMARY: status=0 topCause=stock_payment_mismatch citations= similarCount=5 diagCount=4
+EXIT_CODE=0
+
+>>> GET http://127.0.0.1:5080/ (Razor Pages UI)
+HTTP_STATUS=200 LENGTH=3126
+EXIT_CODE=0
+
+>>> Stopping API process tree (pid=18708)
+ÊXITO: o processo com PID 19164 (processo filho de PID 18708) foi finalizado.
+ÊXITO: o processo com PID 18708 (processo filho de PID 11568) foi finalizado.
+
+>>> docker compose -p incident-copilot-v21-test down -v
+ Container incident-copilot-v21-test-sql  Stopping
+ Container incident-copilot-v21-test-sql  Stopped
+ Container incident-copilot-v21-test-sql  Removing
+ Container incident-copilot-v21-test-sql  Removed
+ Volume incident-copilot-v21-test_sqldata  Removing
+ Network incident-copilot-v21-test_default  Removing
+ Volume incident-copilot-v21-test_sqldata  Removed
+ Network incident-copilot-v21-test_default  Removed
+EXIT_CODE=0
+
+>>> dotnet restore --locked-mode
+  Determinando os projetos a serem restaurados...
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Core\IncidentCopilot.Core.csproj restaurado (em 519 ms).
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Evals\IncidentCopilot.Evals.csproj restaurado (em 556 ms).
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Api\IncidentCopilot.Api.csproj restaurado (em 555 ms).
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Infrastructure\IncidentCopilot.Infrastructure.csproj restaurado (em 555 ms).
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.UnitTests\IncidentCopilot.UnitTests.csproj restaurado (em 673 ms).
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.IntegrationTests\IncidentCopilot.IntegrationTests.csproj restaurado (em 673 ms).
+EXIT_CODE=0
+
+>>> dotnet build -warnaserror --no-restore
+  IncidentCopilot.Core -> F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Core\bin\Debug\net10.0\IncidentCopilot.Core.dll
+  IncidentCopilot.Infrastructure -> F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Infrastructure\bin\Debug\net10.0\IncidentCopilot.Infrastructure.dll
+  IncidentCopilot.Evals -> F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Evals\bin\Debug\net10.0\IncidentCopilot.Evals.dll
+  IncidentCopilot.UnitTests -> F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll
+  IncidentCopilot.Api -> F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\src\IncidentCopilot.Api\bin\Debug\net10.0\IncidentCopilot.Api.dll
+  IncidentCopilot.IntegrationTests -> F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll
+
+Compilação com êxito.
+    0 Aviso(s)
+    0 Erro(s)
+
+Tempo Decorrido 00:00:07.46
+EXIT_CODE=0
+
+>>> dotnet test --no-build
+Executando testes de F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll (net10.0|x64)
+Executando testes de F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll (net10.0|x64)
+F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll (net10.0|x64) aprovado (2s 900ms)
+F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll (net10.0|x64) aprovado (1m 26s 378ms)
+
+Resumo da execução de teste: Aprovado!
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.IntegrationTests\bin\Debug\net10.0\IncidentCopilot.IntegrationTests.dll (net10.0|x64) aprovado (1m 26s 378ms)
+  F:\Projetos\incident-copilot\artifacts\verify\outsider-v2.1-20261230-181218\tests\IncidentCopilot.UnitTests\bin\Debug\net10.0\IncidentCopilot.UnitTests.dll (net10.0|x64) aprovado (2s 900ms)
+
+  total: 107
+  falhou: 0
+  concluído com êxito: 107
+  ignorados: 0
+  duração: 1m 29s 737ms
+EXIT_CODE=0
+
+>>> git status --short
+EXIT_CODE=0
+

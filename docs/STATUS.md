@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-30 (**Prova final cega `final-v2` executada uma única vez sobre `v2-frozen`; verificado em clone limpo e fechado na tag `v2.0`**).
+Última atualização: 2026-12-30 (**Correções pré-publicação da auditoria da `v2.0` concluídas e testadas como pessoa de fora em clone limpo; tag local `v2.1`**).
 
 ## Progresso dos Sprints
 
@@ -18,7 +18,8 @@
 | 9 | Raciocínio do modo C | Concluído | `sprint-9` / `v2-candidate` | [sprint-9.txt](evidence/sprint-9.txt) |
 | 10 | Isolamento, grupos e freeze `v2` | Concluído | `sprint-10` / `v2-frozen` | [sprint-10.txt](evidence/sprint-10.txt) |
 | Final v2 | Prova cega única (`40×3×3`) | Concluído | `v2.0` | [v2.0.txt](evidence/v2.0.txt) |
+| Pós-auditoria | Setup `CopilotDb`, LICENSE, errata e teste externo | Concluído | `v2.1` | [v2.1.txt](evidence/v2.1.txt) |
 
 ## Próximo Passo Exato
 
-**ENCERRADO na tag `v2.0` (sem push).** Nenhum código, prompt, corte ou modelo mudou desde `v2-frozen`. `final-v2-run.json` existe e `FinalV2Guard` bloqueia nova execução.
+**ENCERRADO na tag `v2.1` (sem push).** Pronto para revisão de João antes de tornar público. `final-v2-run.json` e `docs/PLANO-FINAL-V2.md` permanecem intactos desde `v2.0`.
