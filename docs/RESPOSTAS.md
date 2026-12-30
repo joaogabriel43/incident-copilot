@@ -1,6 +1,6 @@
 # Respostas das Perguntas de Entrevista
 
-Gabarito das 15 perguntas de [docs/PARA-O-JOAO.md](PARA-O-JOAO.md).
+Gabarito das 15 perguntas de estudo para entrevista (perguntas mantidas fora do repositório público).
 
 1. **Por que não deixar o LLM escrever SQL mesmo com login somente leitura?**
    Mesmo um `SELECT` pode esgotar CPU/memória/tempdb (cross join, full scan, sort gigante), ler colunas/tabelas fora do escopo do diagnóstico e gerar consultas não parametrizadas que poluem o plan cache e dificultam auditoria. Com catálogo fechado, cada query é revisada, parametrizada, escaneada estaticamente e tem plano previsível.

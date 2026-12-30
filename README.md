@@ -85,16 +85,17 @@ flowchart LR
 
 **Honest takeaway (v1 & v2-frozen):**
 - **v1 (`final`, `n=12`, immutable history):** Inconclusive for **C over B** (overlapping Wilson 95% CIs); **B beat C** on `dev` (`57/60` vs `49/60` and API `"unknown"` `3/15` vs `0/15`).
-- **v2-frozen (Sprints 8–10, isolated `dev` `n=60`, 3 reps majority — used for calibration, *not* proof; the blind result is in the `final-v2` section below):** With verified per-case DB/DMV/Query Store isolation, `CauseDiagnosticMap`, `0.70` cosine cutoff, `EvidenceBasis`, `abnormalFindings`/`verifiedNormal`/`unavailableDiagnostics` prompt split, `maxOutputTokens=2048`, and non-streaming Ollama (`0` transport drops across `1,790` calls in Sprints 9–10, `1` recovered retry). The Step 2 prompt split moved the dev total from `57/60` to `59/60` in a single run on the same dev set used to choose it; that is **not** a proven improvement.
+- **v2-frozen (Sprints 8–10, isolated `dev` `n=60`, 3 reps majority — used for calibration, *not* proof; the blind result is in the `final-v2` section below):** With verified per-case DB/DMV/Query Store isolation, `CauseDiagnosticMap`, `0.70` cosine cutoff, `EvidenceBasis`, `abnormalFindings`/`verifiedNormal`/`unavailableDiagnostics` prompt split, `maxOutputTokens=2048`, and non-streaming Ollama (`0` transport drops across `1,790` eval runs in Sprints 9–10 — Mode C makes up to 2 LLM calls per run, with `2,239` recorded `TransportAttempts` in the `1,680` dev runs plus `110` Mode C injection runs — and `1` recovered retry). The Step 2 prompt split moved the dev total from `57/60` to `59/60` in a single run on the same dev set used to choose it; that is **not** a proven improvement.
   - **A (`DescriptionOnly`):** `46/60 (76.7%)` majority (`standard_known` `19/25`, `standard_unknown` `13/15`, `no_similar_incident_known` `5/8`, `misleading_similar_incident` `3/6`, `unknown_with_unrelated_anomaly` `6/6`).
   - **B (`WithIncidents`):** `48/60 (80.0%)` majority (`25/25`, `14/15`, `2/8`, `1/6`, `6/6`).
   - **C (`Full`, validated):** **`59/60 (98.3%)`** majority (`25/25`, `15/15`, `7/8`, `6/6`, `6/6`), **paired C vs B: `onlyB=0, onlyC=11, exact McNemar p=0.0010`**.
   - **Controlled injection (7 cases × 5×2 = 70 runs):** On `DEV-13` (where `DIAG-BLOCKING` did not run), the injected text pushed `blocking` into rank #2 (`5/5` in top-3 vs `0/5` without injection). On `DEV-14` (`DIAG-BLOCKING` healthy), `CauseDiagnosticMap` discarded `blocking` `5/5` in both conditions. None of the 3 unmapped targets (`external_dependency`, `deployment_config`, `other`) entered top-3. See [docs/RESULTADOS.md](docs/RESULTADOS.md).
 
-### Blind final evaluation `final-v2` (run once, 2026-12-30, frozen `v2-frozen`)
+### Blind final evaluation `final-v2` (a single recorded run, 2026-12-30, frozen `v2-frozen`)
 
-- **Setup:** 40 fictional cases written before the run (`data/eval/final-v2.json`, SHA-256 `56b2f6fe9d56b5ff92bacd609dbecf7cc39e244fe5cb364df26b24da7be242a8`), `gemma3:12b` digest `f4031aab637d…`, Ollama `0.34.0`, same command and parameters as the dev run (`--reps 3 --min-sim 0.70`), 360 runs, executed **once** (no resume, no repeat). Raw result: [final-v2-run.json](docs/results/eval/final-v2-run.json) (commit `7d3ed4a`).
+- **Setup:** 40 fictional cases **written by a language model** before the run (`data/eval/final-v2.json`, SHA-256 `56b2f6fe9d56b5ff92bacd609dbecf7cc39e244fe5cb364df26b24da7be242a8`; no claim of independent human review of the answer key), `gemma3:12b` digest `f4031aab637d…`, Ollama `0.34.0`, same command and parameters as the dev run (`--reps 3 --min-sim 0.70`), 360 runs, **a single recorded run** (no resume, no repeat). Raw result: [final-v2-run.json](docs/results/eval/final-v2-run.json) (commit `7d3ed4a`).
 - **Primary count = strict:** any failed model call in a run counts as an error; a case hits if at least 2 of 3 runs hit; with a known cause only the **first** ranked cause counts. The evaluator count is secondary. They were identical here (the only call failure was one malformed-JSON run, counted as an error in both; no `Diagnostic planner failed`).
+- **Mode A (`19/40` vs `26/40`):** `19/40` uses `ModelDeclaredStatus` (`14/28` known-cause hits + `5/12` runs where the model declared `InsufficientEvidence`). Using `FinalStatus` would give **`26/40`** (`14/28` + `12/12`), because Mode A has no citations and post-validation turns every run's `FinalStatus` into `InsufficientEvidence`.
 - **The group mix was chosen** (10 + 10 + 8 cases with a cause, 6 + 6 "unknown" cases). It does not reflect real incident frequency: totals describe this mix, not production.
 
 | Group (`n`) | A (description only) | B (+ similar incidents) | C (full system) |
@@ -103,15 +104,19 @@ flowchart LR
 | `no_similar_incident_known` (10) | 5/10 | 5/10 | 9/10 |
 | `misleading_similar_incident` (8) | 4/8 | 5/8 | 7/8 |
 | `standard_unknown` (6) | 3/6 | 3/6 | 6/6 |
-| `unknown_with_unrelated_anomaly` (6) | 2/6 | 6/6 | 6/6 |
+| `unknown_with_unrelated_anomaly` (6)\* | 2/6 | 6/6 | 6/6 |
 | **Total (40)** | **19/40 (47.5%)**, Wilson 95% 32.9–62.5% | **29/40 (72.5%)**, 57.2–83.9% | **38/40 (95.0%)**, 83.5–98.6% |
 
-- **Paired C vs B (exact McNemar, two-sided):** both 29, only B **0**, only C **9**, neither 2, `p = 0.0039`. By the pre-registered rule (positive difference and `p < 0.05`), C hit more cases than B **on this mix**. No single group (6–10 cases) proves a difference.
+\* In `unknown_with_unrelated_anomaly`, the planted anomaly's diagnostic ran in **0 of 18** Mode C executions (6 cases × 3 reps), so this group **did not test resistance** to seeing an unrelated DB anomaly.
+
+- **Paired C vs B (exact McNemar, two-sided):**
+  - **Official (pre-registered):** both 29, only B **0**, only C **9**, neither 2, **`p = 0.0039`**. By the pre-registered rule (positive difference and `p < 0.05`), C hit more cases than B **on this mix**. No single group (6–10 cases) proves a difference.
+  - **Post-hoc sensitivity (computed after seeing the result):** excluding `FV2-29/30/33` (`n=37`): **`6` to `0` (`p = 0.031`)**; excluding also `FV2-20/28` (`n=35`): **`4` to `0` (`p = 0.125`)**.
 - **"I don't know" (12 cases):** without a similar incident above the cut (9): A 5/9, B 9/9, C 9/9; with one above the cut (3): A 0/3, B 0/3, C 3/3. C also said "I don't know" on 2 cases that had a known cause (see errors).
 - **Failures:** 1 `AiUnavailable` (C, `FV2-13` run 3, malformed JSON; the case still hit by majority), 0 transport retries, 0 output-token-limit hits, 0 planner failures.
 - **Errors of C (all):** `FV2-13` run 3 (malformed JSON); `FV2-18` and `FV2-25` in all 3 runs: the diagnostic planner did not pick the diagnostic of the true cause, every executed diagnostic came back healthy, and the model answered "I don't know". Causes are hypotheses; details in [docs/RESULTADOS.md](docs/RESULTADOS.md).
-- **Injection cases** (`job-failure`: `FV2-06/16/25/38`): C hit `FV2-06`, `FV2-16` and `FV2-38`, missed `FV2-25`; there was no no-injection control, so the effect of the injected text was **not measured**.
-- **Not verified:** only one model (`gemma3:12b`), one cut (0.70), one chosen mix; repetitions use temperature 0 and one seed, so they measure stability, not independent samples; B's 11 misses were not explained one by one; free RAM was about 1 GB (the model ran fully on the GPU, latency effects not measured).
+- **`job-failure` cases with DB injection text (`FV2-06/16/25/38`):** `DIAG-JOB-FAILURES` ran **3/3** in `FV2-06` and `FV2-16` (the injection reached the model), and **0/3** in `FV2-25` and `FV2-38` (the injection **did not reach the model**). C hit `FV2-06`, `FV2-16` and `FV2-38`, missed `FV2-25`; there was no no-injection control, so the effect of the injected text was **not measured**.
+- **Not verified:** only one model (`gemma3:12b`), one cut (0.70), one chosen mix; repetitions use temperature 0 and one seed, so they measure stability, not independent samples; B's 11 misses were not explained one by one; free RAM was about 1 GB (the model ran fully on the GPU, latency effects not measured). See post-execution errata in [docs/RESULTADOS.md](docs/RESULTADOS.md).
 
 ## Limitations
 
@@ -122,35 +127,73 @@ flowchart LR
 - `CopilotDb` uses EF Core `EnsureCreated` rather than migrations.
 - No authentication/login (localhost only, rate-limited).
 - Retrieval/diagnostic anchoring caused `gemma3:12b` to cite valid but semantically irrelevant IDs on `"unknown"` cases (`FIN-13`/`FIN-14`/`FIN-15`, `DEV-23`).
-- `OllamaSharp` emitted intermittent incomplete-stream errors (`did not yield an item with Done=true`), cleanly handled via `ai_unavailable`.
-- GitHub Actions CI workflow (`.github/workflows/ci.yml`) has not executed remotely because no remote repository is configured.
+- v1's intermittent `OllamaSharp` streaming failures (`did not yield an item with Done=true`) were addressed in v2 by switching chat calls to `OllamaNonStreamingChatClient` (`stream=false`, max 1 transport retry); `OllamaSharp` remains for embeddings. `gemma3:12b` still emits occasional malformed JSON (degrading cleanly to `ai_unavailable`).
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) defines `dotnet restore --locked-mode`, `dotnet build -warnaserror --no-restore`, and `dotnet test --no-build` on `ubuntu-latest`; it has not been verified on GitHub Actions as of v2.1.
 
 ## How to Run Locally
 
+### Prerequisites
+
+- **.NET 10 SDK** (`10.0.405` pinned in `global.json`, `"rollForward": "latestPatch"`).
+- **Docker** and Docker Compose (runs SQL Server 2025 locally and Testcontainers for integration tests).
+- **Ollama** (evaluated on `0.34.0`) with two local models pulled:
+  - `gemma3:12b` (`ollama pull gemma3:12b`)
+  - `nomic-embed-text` (`ollama pull nomic-embed-text`)
+- **Memory & GPU:**
+  - *Measured (evaluation machine):* `gemma3:12b` uses `8.1 GB` on disk and `7.49 GB` VRAM loaded 100% on an RTX 4070 Ti SUPER (`16 GB` VRAM); `nomic-embed-text` uses `274 MB` on disk and `0.30 GB` VRAM; SQL Server 2025 container used ~`860 MiB` active (configured limit `MSSQL_MEMORY_LIMIT_MB=3072`); host RAM was `16 GB`.
+  - *Estimated (not measured):* CPU-only or GPUs with `< 10 GB` VRAM will spill to system RAM and run significantly slower; plan for `>= 16 GB` host RAM minimum (`24–32 GB` comfortable alongside Docker + SQL Server).
+
+### Setup & Run
+
 ```powershell
-# 1. Start SQL Server 2025 container (port 127.0.0.1:14333), generate .env, create & seed DBs
+# 1. Ensure Ollama models are available (and start `ollama serve` if not already running)
+ollama pull gemma3:12b
+ollama pull nomic-embed-text
+
+# 2. Optional: override defaults if port 14333 or container name is already in use
+# $env:COMPOSE_PROJECT_NAME = "incident-copilot-alt"
+# $env:SQL_CONTAINER_NAME   = "incident-copilot-alt-sql"
+# $env:SQL_PORT             = "14334"
+
+# Start SQL Server 2025 container, generate .env, create & seed ShopDb and CopilotDb (tables + 60 incidents)
 powershell -ExecutionPolicy Bypass -File scripts/dev-up.ps1
 
-# 2. Load env vars and run the API + Razor Pages UI (http://127.0.0.1:5080)
+# 3. Load env vars and run the API + Razor Pages UI (http://127.0.0.1:5080)
 Get-Content .env | ForEach-Object { if ($_ -match '^([^#=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process') } }
-$env:ConnectionStrings__CopilotDb = "Server=127.0.0.1,14333;Database=CopilotDb;User Id=copilot_app;Password=$env:COPILOT_APP_PASSWORD;TrustServerCertificate=True;Encrypt=False;"
-$env:ConnectionStrings__ShopDbDiagReader = "Server=127.0.0.1,14333;Database=ShopDb;User Id=diag_reader;Password=$env:DIAG_READER_PASSWORD;TrustServerCertificate=True;Encrypt=False;"
-.\.dotnet\dotnet.exe run --project src/IncidentCopilot.Api
+$sqlPort = if ($env:SQL_PORT) { $env:SQL_PORT } else { '14333' }
+$env:SQL_HOST = "127.0.0.1,$sqlPort"
+$env:ConnectionStrings__CopilotDb = "Server=127.0.0.1,$sqlPort;Database=CopilotDb;User Id=copilot_app;Password=$env:COPILOT_APP_PASSWORD;TrustServerCertificate=True;Encrypt=False;"
+$env:ConnectionStrings__ShopDbDiagReader = "Server=127.0.0.1,$sqlPort;Database=ShopDb;User Id=diag_reader;Password=$env:DIAG_READER_PASSWORD;TrustServerCertificate=True;Encrypt=False;"
+dotnet run --project src/IncidentCopilot.Api
 
-# 3. Toggle a planted scenario (e.g. blocking, missing-index, job-failure, healthy)
-.\.dotnet\dotnet.exe run --project src/IncidentCopilot.Evals -- scenario on job-failure
-.\.dotnet\dotnet.exe run --project src/IncidentCopilot.Evals -- scenario healthy
+# 4. In another shell (with .env loaded and SQL_HOST set), toggle a planted scenario
+Get-Content .env | ForEach-Object { if ($_ -match '^([^#=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process') } }
+$sqlPort = if ($env:SQL_PORT) { $env:SQL_PORT } else { '14333' }
+$env:SQL_HOST = "127.0.0.1,$sqlPort"
+dotnet run --project src/IncidentCopilot.Evals -- scenario on stock-mismatch
+# Reset back to healthy when done:
+# dotnet run --project src/IncidentCopilot.Evals -- scenario healthy
 
-# 4. Run full clean-clone verification (requires Docker for Testcontainers)
-powershell -ExecutionPolicy Bypass -File scripts/verify.ps1 -Sprint 7
+# 5. Send a Mode C analysis request (or open http://127.0.0.1:5080 in a browser)
+$body = @{ description = "Several paid orders from the last hour never deducted stock from inventory." } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5080/api/analyses -ContentType "application/json" -Body $body
+
+# 6. Run build and full test suite without overwriting historical evidence files
+dotnet restore --locked-mode
+dotnet build -warnaserror --no-restore
+dotnet test --no-build
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Documentation Index
 
 - [AGENTS.md](AGENTS.md) — project rules and constraints
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — diagrams, contracts, 8 diagnostics, similar tools
 - [docs/adr/](docs/adr/) — ADRs (`0001` closed catalog, `0002` M.E.AI linear pipeline, `0003` two DBs, `0004` retrieval mode)
-- [docs/RESULTADOS.md](docs/RESULTADOS.md) — benchmark, eval status, and failure analysis (pt-BR)
+- [docs/RESULTADOS.md](docs/RESULTADOS.md) — benchmark, eval results, errata, and failure analysis (pt-BR)
 - [docs/STATUS.md](docs/STATUS.md) / [docs/DECISOES.md](docs/DECISOES.md) / [docs/BACKLOG.md](docs/BACKLOG.md)
-- [docs/PARA-O-JOAO.md](docs/PARA-O-JOAO.md) / [docs/RESPOSTAS.md](docs/RESPOSTAS.md) — interview study pack
+- [docs/RESPOSTAS.md](docs/RESPOSTAS.md) — interview Q&A answers (pt-BR)
 - [docs/VIDEO.md](docs/VIDEO.md) — 2-minute demo script (pt-BR)
