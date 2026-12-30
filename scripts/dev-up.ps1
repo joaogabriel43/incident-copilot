@@ -39,9 +39,10 @@ if (-not (Test-Path $envPath)) {
 docker compose up -d
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host 'Waiting for SQL Server container health...'
+$containerName = if ($env:SQL_CONTAINER_NAME) { $env:SQL_CONTAINER_NAME } else { 'incident-copilot-sqlserver' }
+Write-Host "Waiting for SQL Server container health ($containerName)..."
 for ($i = 0; $i -lt 40; $i++) {
-    $health = docker inspect --format='{{.State.Health.Status}}' incident-copilot-sqlserver 2>$null
+    $health = docker inspect --format='{{.State.Health.Status}}' $containerName 2>$null
     if ($health -eq 'healthy') {
         Write-Host 'SQL Server is healthy.'
         break
@@ -60,6 +61,9 @@ if (-not $SkipSetup) {
             if ($_ -match '^([^#=]+)=(.*)$') {
                 [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process')
             }
+        }
+        if ($env:SQL_PORT -and -not $env:SQL_HOST) {
+            $env:SQL_HOST = "127.0.0.1,$($env:SQL_PORT)"
         }
         & $dotnet run --project $evalsProj -- setup
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

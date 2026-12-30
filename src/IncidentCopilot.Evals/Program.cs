@@ -39,14 +39,9 @@ switch (command)
         var (master, shop, copilot) = BuildConnectionStrings();
         var diagPw = GetEnvOrThrow("DIAG_READER_PASSWORD");
         var appPw = GetEnvOrThrow("COPILOT_APP_PASSWORD");
-        Console.WriteLine("Creating ShopDb and CopilotDb...");
-        await ShopDbInstaller.EnsureCreatedAsync(master, shop);
-        await ShopDbInstaller.EnsureCopilotDbCreatedAsync(master);
-        Console.WriteLine("Provisioning diag_reader and copilot_app logins...");
-        await ShopDbInstaller.ProvisionLoginsAsync(master, shop, copilot, diagPw, appPw);
-        Console.WriteLine("Seeding ShopDb (default scale)...");
-        await ShopDbSeeder.SeedAsync(shop, SeedScale.Default);
-        Console.WriteLine("Setup complete.");
+        Console.WriteLine("Creating ShopDb and CopilotDb, provisioning logins, seeding ShopDb, and initializing CopilotDb schema + 60 incidents...");
+        await ShopDbInstaller.RunFullSetupAsync(master, shop, copilot, diagPw, appPw, SeedScale.Default);
+        Console.WriteLine("Setup complete (ShopDb seeded; CopilotDb tables created and 60 incidents seeded).");
         return 0;
     }
     case "seed":

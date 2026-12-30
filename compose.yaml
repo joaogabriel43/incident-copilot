@@ -3,14 +3,14 @@ name: incident-copilot
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2025-latest
-    container_name: incident-copilot-sqlserver
+    container_name: ${SQL_CONTAINER_NAME:-incident-copilot-sqlserver}
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: "Developer"
       MSSQL_SA_PASSWORD: "${SA_PASSWORD:?SA_PASSWORD must be set in .env}"
       MSSQL_MEMORY_LIMIT_MB: "3072"
     ports:
-      - "127.0.0.1:14333:1433"
+      - "127.0.0.1:${SQL_PORT:-14333}:1433"
     volumes:
       - sqldata:/var/opt/mssql
     healthcheck:

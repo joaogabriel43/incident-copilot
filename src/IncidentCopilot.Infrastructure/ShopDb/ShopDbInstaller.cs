@@ -1,5 +1,8 @@
 using System.Reflection;
+using IncidentCopilot.Infrastructure.Persistence;
+using IncidentCopilot.Infrastructure.Retrieval;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace IncidentCopilot.Infrastructure.ShopDb;
 
@@ -127,6 +130,53 @@ public sealed class ShopDbInstaller
             await using var cmd = new SqlCommand(copilotGrants, copilot) { CommandTimeout = 30 };
             await cmd.ExecuteNonQueryAsync(cancellationToken);
         }
+    }
+
+    public static async Task EnsureCopilotDbSchemaAndSeedIncidentsAsync(
+        string copilotConnectionString,
+        string? repoRoot = null,
+        CancellationToken cancellationToken = default)
+    {
+        var resolvedRoot = repoRoot ?? DatasetLoader.FindRepoRoot();
+        var incidents = DatasetLoader.LoadIncidents(resolvedRoot);
+        var incEmbeds = DatasetLoader.LoadIncidentEmbeddings(resolvedRoot);
+
+        var options = new DbContextOptionsBuilder<CopilotDbContext>()
+            .UseSqlServer(copilotConnectionString)
+            .Options;
+
+        await using var db = new CopilotDbContext(options);
+        await db.Database.EnsureCreatedAsync(cancellationToken);
+        await HybridIncidentSearch.SeedIncidentsAsync(db, incidents, incEmbeds, cancellationToken);
+    }
+
+    public static async Task RunFullSetupAsync(
+        string masterConnectionString,
+        string shopConnectionString,
+        string copilotAdminConnectionString,
+        string diagReaderPassword,
+        string copilotAppPassword,
+        SeedScale? scale = null,
+        string? repoRoot = null,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureCreatedAsync(masterConnectionString, shopConnectionString, cancellationToken);
+        await EnsureCopilotDbCreatedAsync(masterConnectionString, cancellationToken);
+        await ProvisionLoginsAsync(
+            masterConnectionString,
+            shopConnectionString,
+            copilotAdminConnectionString,
+            diagReaderPassword,
+            copilotAppPassword,
+            cancellationToken);
+        await ShopDbSeeder.SeedAsync(shopConnectionString, scale ?? SeedScale.Default, cancellationToken);
+
+        var copilotAppConnectionString = new SqlConnectionStringBuilder(copilotAdminConnectionString)
+        {
+            UserID = "copilot_app",
+            Password = copilotAppPassword
+        }.ConnectionString;
+        await EnsureCopilotDbSchemaAndSeedIncidentsAsync(copilotAppConnectionString, repoRoot, cancellationToken);
     }
 
     private static string ReadEmbeddedSql(string resourceName)
