@@ -89,7 +89,10 @@ builder.Services.AddSingleton<IDiagnosticRunner>(sp =>
 });
 
 builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(sp =>
-    AiProviderRegistration.CreateOllamaEmbeddingGenerator(sp.GetRequiredService<AiSettings>()));
+    AiProviderRegistration.CreateOllamaEmbeddingGenerator(sp.GetRequiredService<AiSettings>())
+        .AsBuilder()
+        .UseLogging()
+        .Build(sp));
 
 builder.Services.AddSingleton<HybridIncidentSearch>(sp =>
 {
@@ -130,7 +133,7 @@ builder.Services.AddScoped<AnalysisPipeline>(sp =>
         sp.GetRequiredService<IDiagnosticRunner>(),
         sp.GetRequiredService<IChatClient>(),
         sp.GetRequiredService<IAnalysisStore>(),
-        new AnalysisPipelineOptions(ModelName: modelName, SearchMode: "vector"));
+        new AnalysisPipelineOptions(ModelName: modelName, SearchMode: "vector", TextSearchFallback: true));
 });
 
 var app = builder.Build();

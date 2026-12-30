@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.ExceptionServices;
 using System.Text.Json;
 using IncidentCopilot.Core.Abstractions;
 using IncidentCopilot.Core.Contracts;
@@ -27,7 +28,8 @@ public sealed record AnalysisPipelineOptions(
     string ModelName = "configured-model",
     float Temperature = 0f,
     long Seed = 42,
-    int MaxOutputTokens = 2048);
+    int MaxOutputTokens = 2048,
+    bool TextSearchFallback = false);
 
 public sealed class AnalysisPipeline(
     IIncidentSearch incidentSearch,
@@ -78,11 +80,29 @@ public sealed class AnalysisPipeline(
             using var searchSpan = IncidentCopilotTelemetry.ActivitySource.StartActivity("analysis.search");
             searchSpan?.SetTag("analysis.mode", mode.ToString());
 
-            similarIncidents = await incidentSearch.SearchAsync(
-                description,
-                _options.SearchMode,
-                _options.TopIncidents,
-                cancellationToken);
+            try
+            {
+                similarIncidents = await incidentSearch.SearchAsync(
+                    description,
+                    _options.SearchMode,
+                    _options.TopIncidents,
+                    cancellationToken);
+            }
+            catch (EmbeddingUnavailableException ex)
+            {
+                if (!_options.TextSearchFallback)
+                {
+                    ExceptionDispatchInfo.Throw(ex.InnerException!);
+                }
+
+                searchSpan?.SetTag("search.fallback", "text");
+                warnings.Add("Semantic search failed because the embedding service is unavailable; similar incidents come from text search and may be less relevant.");
+                similarIncidents = await incidentSearch.SearchAsync(
+                    description,
+                    "text",
+                    _options.TopIncidents,
+                    cancellationToken);
+            }
 
             var ids = similarIncidents.Select(s => s.Id).ToList();
             retrievedRecords = await incidentDetails.GetByIdsAsync(ids, cancellationToken);
@@ -168,7 +188,7 @@ public sealed class AnalysisPipeline(
             }
             catch (Exception ex)
             {
-                hypError = ex.Message;
+                hypError = DescribeAiFailure(ex);
                 hypSpan?.SetTag("hypotheses.failed", true);
             }
         }
@@ -337,7 +357,7 @@ public sealed class AnalysisPipeline(
         catch (Exception ex)
         {
             markFallback();
-            warnings.Add($"Diagnostic planner failed ({ex.Message}); falling back to relatedDiagnostics from similar incidents.");
+            warnings.Add($"Diagnostic planner failed ({DescribeAiFailure(ex)}); falling back to relatedDiagnostics from similar incidents.");
             return BuildFallbackDiagnostics(retrievedRecords);
         }
 
@@ -405,6 +425,14 @@ public sealed class AnalysisPipeline(
 
         return fallback;
     }
+
+    // Warnings reach the user, so they never carry exception text (it may hold addresses or incident data).
+    private static string DescribeAiFailure(Exception ex) => ex switch
+    {
+        OperationCanceledException => "the AI model timed out",
+        JsonException => "the AI model returned invalid JSON",
+        _ => "the AI model is unavailable"
+    };
 
     private async Task<ChatResponse> CallChatAsync(string systemPrompt, string userPrompt, CancellationToken cancellationToken)
     {

@@ -16,7 +16,7 @@ Same model and same 40 cases, with three levels of context:
 | **B:** description + similar incidents | **29/40** |
 | **A:** description only | **19/40** |
 
-**Read this with care:** the 40 cases are fictional and were written by an LLM, only one model was tested (`gemma3:12b`), and there is a single recorded run. It describes this case mix, not production. [Details and errors](#blind-final-evaluation-final-v2-a-single-recorded-run-2026-12-30-frozen-v2-frozen).
+**Read this with care:** the 40 cases are fictional and were written by an LLM, only one model was tested (`gemma3:12b`), and there is a single recorded run. It describes this case mix, not production. It was measured on tag `v2-frozen`; the text-search fallback added in `v2.2` was not evaluated. [Details and errors](#blind-final-evaluation-final-v2-a-single-recorded-run-2026-12-30-frozen-v2-frozen).
 
 ### Three technical decisions
 
@@ -39,7 +39,7 @@ Describe an incident in plain text. The system:
 1. Retrieves similar resolved incidents from SQL Server 2025 native `VECTOR(768)` storage.
 2. Chooses and executes up to 4 read-only diagnostics from a **closed 8-diagnostic catalog** with strict guardrails and before/after auditing.
 3. Returns up to 3 ranked root-cause hypotheses with **validated evidence citations** from *this* analysis.
-4. Explicitly responds with `insufficient_evidence` (and what is missing) when evidence is insufficient — or `ai_unavailable` (still returning similar incidents and executed diagnostics) if the chat model fails.
+4. Explicitly responds with `insufficient_evidence` (and what is missing) when evidence is insufficient — or `ai_unavailable` (still returning similar incidents and executed diagnostics) if the AI fails. If only the embedding service fails, the analysis continues with text search and a warning.
 
 ## Architecture
 
@@ -129,7 +129,9 @@ Full tables, settings, and caveats are in [docs/RESULTADOS.md](docs/RESULTADOS.m
 - Small retrieval corpus (60 incidents) saturates Recall@5 at 30/30 (ceiling effect), and `final` has only `n=12` diagnosable + `3` `unknown` cases (wide Wilson 95% CIs).
 - `CopilotDb` uses EF Core `EnsureCreated` rather than migrations.
 - No authentication/login (localhost only, rate-limited).
-- If Ollama is completely offline, the request fails with HTTP 500: the similar-incident search needs an embedding from Ollama and runs before the `ai_unavailable` fallback, which only covers chat-model failures.
+- **The text-search fallback (`v2.2`) was not evaluated.** The `38/40` result was measured on `v2-frozen`, always with vector search. When the embedding service fails, the API uses text search, which has no relevance cutoff and can return unrelated incidents; without the chat model, those incidents also decide which diagnostics run. The evaluation runner keeps the fallback off. Checked by hand with Ollama off and on: [docs/evidence/v2.2.txt](docs/evidence/v2.2.txt).
+- If Ollama accepts the connection but never answers, the fallback only starts after the embedding client's own HTTP timeout, so the response can be slow.
+- Numbers in diagnostic texts follow the machine's regional format (for example `3,1%` on a pt-BR machine). This is kept on purpose: the same text is sent to the model, and changing it would change the evaluated prompt input.
 - Retrieval/diagnostic anchoring caused `gemma3:12b` to cite valid but semantically irrelevant IDs on `"unknown"` cases (`FIN-13`/`FIN-14`/`FIN-15`, `DEV-23`).
 - v1's intermittent `OllamaSharp` streaming failures (`did not yield an item with Done=true`) were addressed in v2 by switching chat calls to `OllamaNonStreamingChatClient` (`stream=false`, max 1 transport retry); `OllamaSharp` remains for embeddings. `gemma3:12b` still emits occasional malformed JSON (degrading cleanly to `ai_unavailable`).
 - GitHub Actions CI workflow (`.github/workflows/ci.yml`) defines `dotnet restore --locked-mode`, `dotnet build -warnaserror --no-restore`, and `dotnet test --no-build` on `ubuntu-latest`. [First completed run](https://github.com/joaogabriel43/incident-copilot/actions/runs/52840319186) (2026-12-30, Ubuntu 26.04, commit `cd4c08e`): `0` warnings, `107/107` tests passed. CI does not call Ollama or rerun the model evaluation.

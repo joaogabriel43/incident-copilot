@@ -1,6 +1,6 @@
 # Status do Projeto
 
-Última atualização: 2026-12-30 (**Repositório público no GitHub; CI verde no Linux; tag `v2.1.2`**).
+Última atualização: 2026-12-30 (**Ollama desligado não causa mais HTTP 500; versão `v2.2`**).
 
 ## Progresso dos Sprints
 
@@ -21,7 +21,8 @@
 | Pós-auditoria | Setup `CopilotDb`, LICENSE, errata e teste externo | Concluído | `v2.1` | [v2.1.txt](evidence/v2.1.txt) |
 | Repositório privado | Limpeza de documentação e envio da `main` e das tags | Concluído, sem CI | `v2.1.1` | — |
 | Repositório público | Publicação e CI no Linux (107 testes) | Concluído | `v2.1.2` | [execução do CI](https://github.com/joaogabriel43/incident-copilot/actions/runs/52840319186) |
+| Ollama desligado | Busca reserva por texto na API (115 testes) | Concluído | `v2.2` | [v2.2.txt](evidence/v2.2.txt) |
 
 ## Próximo Passo Exato
 
-**ENCERRADO na tag `v2.1.2` (repositório público).** O CI executou no Ubuntu com 107 de 107 testes aprovados; ele não chama o Ollama nem repete a avaliação. `final-v2-run.json` e `docs/PLANO-FINAL-V2.md` permanecem intactos desde `v2.0`.
+**ENCERRADO na versão `v2.2`.** A tag só é criada depois do CI verde no commit. O caminho com busca reserva não foi avaliado. O CI não chama o Ollama nem repete a avaliação. `final-v2-run.json` e `docs/PLANO-FINAL-V2.md` permanecem intactos desde `v2.0`.

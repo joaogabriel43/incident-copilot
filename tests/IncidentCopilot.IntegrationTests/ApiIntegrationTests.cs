@@ -3,12 +3,14 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using IncidentCopilot.Core.Abstractions;
 using IncidentCopilot.Core.Analysis;
 using IncidentCopilot.Core.Contracts;
 using IncidentCopilot.Core.Domain;
 using IncidentCopilot.Core.Observability;
 using IncidentCopilot.Core.Retrieval;
+using IncidentCopilot.Infrastructure.Ai;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -73,6 +75,94 @@ public sealed class ApiIntegrationTests
 
         public object? GetService(Type serviceType, object? serviceKey = null) => null;
         public void Dispose() { }
+    }
+
+    private const string InternalError = "Connection refused (127.0.0.1:11434) CANARY_INCIDENT_TEXT";
+
+    private sealed class EmbeddingDownSearch : IIncidentSearch, IIncidentDetailsProvider
+    {
+        private readonly StubSearch _inner = new();
+
+        public Task<IReadOnlyList<SimilarIncidentResult>> SearchAsync(string query, string mode, int top, CancellationToken cancellationToken = default)
+            => mode == "text"
+                ? _inner.SearchAsync(query, mode, top, cancellationToken)
+                : throw new EmbeddingUnavailableException(new HttpRequestException(InternalError));
+
+        public Task<IReadOnlyList<IncidentRecord>> GetByIdsAsync(IReadOnlyList<string> ids, CancellationToken cancellationToken = default)
+            => _inner.GetByIdsAsync(ids, cancellationToken);
+    }
+
+    private sealed class DownChatClient : IChatClient
+    {
+        public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
+            => throw new HttpRequestException(HttpRequestError.ConnectionError, InternalError);
+
+        public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
+            => throw new NotSupportedException();
+
+        public object? GetService(Type serviceType, object? serviceKey = null) => null;
+        public void Dispose() { }
+    }
+
+    private static WebApplicationFactory<Program> CreateOllamaDownFactory()
+        => CreateFactory([]).WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<IIncidentSearch>();
+            services.RemoveAll<IChatClient>();
+            services.AddSingleton<IIncidentSearch, EmbeddingDownSearch>();
+            services.AddSingleton<IChatClient>(new TransportRetryChatClient(new DownChatClient()));
+        }));
+
+    private static void AssertNoInternalDetails(string body)
+    {
+        Assert.DoesNotContain("127.0.0.1", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("11434", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("CANARY_INCIDENT_TEXT", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("   at ", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Api_returns_ai_unavailable_instead_of_500_when_ollama_is_down()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var factory = CreateOllamaDownFactory();
+        using var client = factory.CreateClient();
+
+        var post = await client.PostAsJsonAsync("/api/analyses", new AnalysisRequest("Checkout timed out waiting for a row lock."), ct);
+        var body = await post.Content.ReadAsStringAsync(ct);
+
+        Assert.Equal(HttpStatusCode.OK, post.StatusCode);
+        var result = await post.Content.ReadFromJsonAsync<AnalysisResponse>(ct);
+        Assert.NotNull(result);
+        Assert.Equal(AnalysisStatus.AiUnavailable, result.Status);
+        Assert.NotEmpty(result.SimilarIncidents);
+        Assert.NotEmpty(result.Diagnostics);
+        Assert.Contains("text search", result.Warning, StringComparison.OrdinalIgnoreCase);
+        Assert.NotEmpty(result.Usage.TransportLog!);
+        AssertNoInternalDetails(body);
+    }
+
+    [Fact]
+    public async Task Page_shows_warning_incidents_and_diagnostics_when_ollama_is_down()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var factory = CreateOllamaDownFactory();
+        using var client = factory.CreateClient();
+        var token = Regex.Match(await client.GetStringAsync("/", ct), "__RequestVerificationToken[^>]*value=\"([^\"]+)\"").Groups[1].Value;
+
+        var post = await client.PostAsync("/", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["Description"] = "Checkout timed out waiting for a row lock.",
+            ["__RequestVerificationToken"] = token
+        }), ct);
+        var html = await post.Content.ReadAsStringAsync(ct);
+
+        Assert.Equal(HttpStatusCode.OK, post.StatusCode);
+        Assert.Contains("AiUnavailable", html, StringComparison.Ordinal);
+        Assert.Contains("text search", html, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("INC-0001", html, StringComparison.Ordinal);
+        Assert.Contains("DIAG-BLOCKING", html, StringComparison.Ordinal);
+        AssertNoInternalDetails(html);
     }
 
     private static WebApplicationFactory<Program> CreateFactory(List<Activity> exported, int permitLimit = 30)

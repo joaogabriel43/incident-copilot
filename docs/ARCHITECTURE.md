@@ -54,6 +54,9 @@ sequenceDiagram
     P->>S: 2. Search top 5 similar incidents
     S->>CDB: Query incidents (+ vectors)
     S-->>P: INC-#### results
+    opt Embedding service fails (API only, TextSearchFallback = true)
+        P->>S: 2b. Search again in text mode + add warning
+    end
     P->>L1: 3. Choose <= 4 diagnostics (structured JSON)
     alt Planner succeeds
         L1-->>P: Candidate (id, params) list
@@ -121,7 +124,7 @@ tests/
 
 - `analysisId`: GUID string.
 - `status`: `"hypotheses"` | `"insufficient_evidence"` | `"ai_unavailable"`.
-- `warning`: nullable string (populated on `ai_unavailable` or planner fallback).
+- `warning`: nullable string (populated on `ai_unavailable`, planner fallback, or text-search fallback). Never contains exception text; technical details go to the server log. Database failures are not converted to `ai_unavailable` by the search fallback.
 - `similarIncidents[]`: `{ id, title, causeCode, score, matchedBy[] }`.
 - `diagnostics[]`: `{ id, runId, parameters, status, durationMs, rowCount, truncated, finding: { severity, summary, facts[] }, rows[] }`.
   - `status`: `"ok"` | `"timeout"` | `"error"` | `"row_limit"`.

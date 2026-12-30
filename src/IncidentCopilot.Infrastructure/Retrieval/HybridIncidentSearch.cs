@@ -147,8 +147,15 @@ public sealed class HybridIncidentSearch(
         var queryVec = precomputedQueryVector;
         if (queryVec is null)
         {
-            var generated = await embeddingGenerator.GenerateAsync([QueryPrefix + query], cancellationToken: cancellationToken);
-            queryVec = generated[0].Vector.ToArray();
+            try
+            {
+                var generated = await embeddingGenerator.GenerateAsync([QueryPrefix + query], cancellationToken: cancellationToken);
+                queryVec = generated[0].Vector.ToArray();
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                throw new EmbeddingUnavailableException(ex);
+            }
         }
 
         var sqlVector = new SqlVector<float>(queryVec);

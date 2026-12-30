@@ -1,0 +1,99 @@
+=== incident-copilot v2.2 manual test: Ollama off, then on (same API process) ===
+Fictional scenario stock-mismatch, temporary Compose project incident-copilot-v22 on 127.0.0.1:14334, removed at the end.
+
+Waiting for SQL Server container health (incident-copilot-v22-sql)...
+SQL Server is healthy.
+Creating ShopDb and CopilotDb, provisioning logins, seeding ShopDb, and initializing CopilotDb schema + 60 incidents...
+Setup complete (ShopDb seeded; CopilotDb tables created and 60 incidents seeded).
+Scenario 'stock-mismatch' enabled.
+=== ollama-off ===
+port 11434 listening: False
+API: HTTP 200 status=2 (0 hypotheses, 1 insufficient evidence, 2 AI unavailable)
+API warning: Semantic search failed because the embedding service is unavailable; similar incidents come from text search and may be less relevant. | Diagnostic planner failed (the AI model is unavailable); falling back to relatedDiagnostics from similar incidents. | AI hypothesis generation failed: the AI model is unavailable
+API similarIncidents: INC-0044/text, INC-0004/text, INC-0030/text, INC-0003/text, INC-0029/text
+API diagnostics: DIAG-BLOCKING=No active blocking sessions found. ; DIAG-JOB-FAILURES=All scheduled jobs are healthy with no recent failures. ; DIAG-STOCK-PAYMENT-MISMATCH=Found 18 stock/payment inconsistency record(s).
+API hypotheses:
+API transportLog outcomes: transport_error:HttpRequestException:ConnectionError isRetry=False willRetry=True ; transport_error:HttpRequestException:ConnectionError isRetry=True willRetry=False ; transport_error:HttpRequestException:ConnectionError isRetry=False willRetry=True ; transport_error:HttpRequestException:ConnectionError isRetry=True willRetry=False
+API latencyMs: 13228
+API body leaks address/port/stack/incident text: False
+done true
+height 1501 crop 1121
+PAGE leaks address/port/stack: False
+PAGE text:
+incident-copilot
+
+Fictional BrightCart SQL Server sandbox — read-only diagnostics, validated citations, localhost only (no login).
+
+Incident description (20–4000 chars)
+Service (optional)
+ Analyze Incident
+Analysis Result AiUnavailable
+
+ID: bf57b719-be8b-4433-8d40-992af3b24cda • Model: gemma3:12b • Latency: 10452 ms
+
+Semantic search failed because the embedding service is unavailable; similar incidents come from text search and may be less relevant. | Diagnostic planner failed (the AI model is unavailable); falling back to relatedDiagnostics from similar incidents. | AI hypothesis generation failed: the AI model is unavailable
+Executed Read-Only Diagnostics (3)
+ID	Status	Severity	Rows	Summary & Facts
+DIAG-BLOCKING	Ok (67 ms)	None	0	No active blocking sessions found.
+DIAG-JOB-FAILURES	Ok (5 ms)	None	0	All scheduled jobs are healthy with no recent failures.
+DIAG-STOCK-PAYMENT-MISMATCH	Ok (59 ms)	Critical	18	Found 18 stock/payment inconsistency record(s).
+Paid orders without Sale movement: 12
+Cancelled orders with Sale movement: 6
+Similar Past Incidents (5)
+ID	Title	Cause	Score	Matched By
+INC-0044	Email receipt provider bounce spike delayed order notifications	external_dependency	12,899	text
+INC-0004	Support portal edit blocked automated order fulfillment	blocking	7,561	text
+INC-0030	Refund race condition left phantom stock deductions on cancelled items	stock_payment_mismatch	7,294	text
+INC-0003	Warehouse restock batch froze storefront cart reservation	blocking	7,186	text
+INC-0029	Payment captured after order expiration left ledger inconsistent	stock_payment_mismatch	7,160	text
+=== ollama-on ===
+port 11434 listening: True
+API: HTTP 200 status=0 (0 hypotheses, 1 insufficient evidence, 2 AI unavailable)
+API warning:
+API similarIncidents: INC-0026/vector, INC-0021/vector, INC-0036/vector, INC-0028/vector
+API diagnostics: DIAG-STOCK-PAYMENT-MISMATCH=Found 18 stock/payment inconsistency record(s). ; DIAG-JOB-FAILURES=All scheduled jobs are healthy with no recent failures. ; DIAG-VOLUME-SHIFT=Order volume change (3,1%) and error ratio (1,1x) are within normal range. ; DIAG-MISSING-INDEX=No uncovered missing-index recommendations found.
+API hypotheses: stock_payment_mismatch [DIAG-STOCK-PAYMENT-MISMATCH, INC-0026, INC-0028]
+API transportLog outcomes: ok isRetry=False willRetry=False ; ok isRetry=False willRetry=False
+API latencyMs: 40933
+API body leaks address/port/stack/incident text: False
+done true
+height 1859 crop 1411
+PAGE leaks address/port/stack: False
+PAGE text:
+incident-copilot
+
+Fictional BrightCart SQL Server sandbox — read-only diagnostics, validated citations, localhost only (no login).
+
+Incident description (20–4000 chars)
+Service (optional)
+ Analyze Incident
+Analysis Result Hypotheses
+
+ID: 0f3bd5e1-cc97-4430-b1c0-da4e0721b1c2 • Model: gemma3:12b • Latency: 8021 ms
+
+Ranked Hypotheses
+#	Cause	Confidence	Basis	Citations	Evidence
+1	stock_payment_mismatch
+Paid orders are being processed without corresponding inventory deductions, leading to overselling. This aligns with the findings from DIAG-STOCK-PAYMENT-MISMATCH, which identifies 18 such inconsistencies (12 paid orders without Sale movement).	High	DiagnosticConfirmed	DIAG-STOCK-PAYMENT-MISMATCH, INC-0026, INC-0028	DIAG-STOCK-PAYMENT-MISMATCH confirms the existence of paid orders without corresponding Sale movements. INC-0026 and INC-0028 describe similar past incidents caused by issues in the checkout handler and mobile API, respectively, where payment processing and inventory deductions were not consistently linked.
+Executed Read-Only Diagnostics (4)
+ID	Status	Severity	Rows	Summary & Facts
+DIAG-STOCK-PAYMENT-MISMATCH	Ok (65 ms)	Critical	18	Found 18 stock/payment inconsistency record(s).
+Paid orders without Sale movement: 12
+Cancelled orders with Sale movement: 6
+
+DIAG-JOB-FAILURES	Ok (3 ms)	None	0	All scheduled jobs are healthy with no recent failures.
+DIAG-VOLUME-SHIFT	Ok (16 ms)	None	1	Order volume change (3,1%) and error ratio (1,1x) are within normal range.
+DIAG-MISSING-INDEX	Ok (4 ms)	None	0	No uncovered missing-index recommendations found.
+Similar Past Incidents (4)
+ID	Title	Cause	Score	Matched By
+INC-0026	Paid orders lacked inventory deductions after partial commit bug	stock_payment_mismatch	0,719	vector
+INC-0021	InventorySync routine failed repeatedly overnight causing stale stock display	job_failure	0,716	vector
+INC-0036	Order volume plunged 95% alongside sudden checkout error spike	volume_shift	0,707	vector
+INC-0028	Overselling incident traced to missing Sale entries on mobile checkout	stock_payment_mismatch	0,705	vector
+=== server log: failures recorded for the operator ===
+2x fail: Microsoft.Extensions.AI.LoggingEmbeddingGenerator[1784604714]
+4x warn: Microsoft.Extensions.AI.OpenTelemetryChatClient[2096506843]
+server log contains incident text: False
+=== cleanup ===
+v22 containers left: 0; volumes left: 0
+ports still open: 0

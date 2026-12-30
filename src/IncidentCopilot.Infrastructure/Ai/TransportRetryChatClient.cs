@@ -42,7 +42,7 @@ public sealed class TransportRetryChatClient(
                     startedUtc,
                     attempt,
                     sw.ElapsedMilliseconds,
-                    $"transport_error:{ex.GetType().Name}:{Sanitize(ex.Message)}",
+                    DescribeTransportError(ex),
                     isRetry: attempt > 1,
                     willRetry: willRetry);
 
@@ -92,6 +92,9 @@ public sealed class TransportRetryChatClient(
             or SocketException;
     }
 
-    private static string Sanitize(string message)
-        => message.Replace('\r', ' ').Replace('\n', ' ').Trim();
+    // The log is part of the API response, so it carries the error kind but not the message (it holds the address).
+    private static string DescribeTransportError(Exception ex)
+        => ex is HttpRequestException { HttpRequestError: not HttpRequestError.Unknown } http
+            ? $"transport_error:{ex.GetType().Name}:{http.HttpRequestError}"
+            : $"transport_error:{ex.GetType().Name}";
 }
